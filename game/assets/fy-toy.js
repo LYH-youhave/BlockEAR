@@ -378,7 +378,9 @@
   function openWebLogin() {
     close();
     try {
-      if (W.__openAccount) { W.__openAccount(); return; }
+      /* 只有这里进入原版账号界面（注册 / 登录 / 账号资料） */
+      var fn = W.__openAccountWeb || W.__openAccount;
+      if (fn) { fn(); return; }
     } catch (e) {}
     toast('账号面板未加载，请刷新页面重试');
   }
@@ -416,7 +418,7 @@
       panel.innerHTML = '<div class="fyt-win" role="dialog" aria-label="B站相关功能">' +
         '<div class="fyt-head"><span class="fyt-bili">B站</span><h3>B站相关功能</h3>' +
         '<button class="fyt-x" id="fyt-close">关闭</button></div>' +
-        '<div class="fyt-tabs"><button class="fyt-tab sel" data-tab="time">游玩时长</button>' +
+        '<div class="fyt-tabs"><button class="fyt-tab sel" data-tab="time">账号与时长</button>' +
         '<button class="fyt-tab" data-tab="rank">B站排行榜</button></div>' +
         '<div class="fyt-body"></div></div>';
       D.body.appendChild(panel);
@@ -446,9 +448,29 @@
     clearInterval(ticker);
   }
 
+  /* ---------------- 账号入口 ----------------
+   * B站端：「账号」等所有账号入口都打开这个 SDK 面板（头像/昵称/等级/时长/排行），
+   * 原版注册登录界面只保留在面板里的「登录网页端账号」按钮后面。
+   * 网页端不接管，保持原样。 */
+  function hookAccountEntry(tries) {
+    if (W.__openAccount && !W.__openAccount.__fyToyEntry) {
+      W.__openAccountWeb = W.__openAccountWeb || W.__openAccount;
+      var orig = W.__openAccount;
+      var wrapped = function () {
+        try { if (enabled()) { open('time'); return; } } catch (e) {}
+        return orig.apply(W, arguments);
+      };
+      wrapped.__fyToyEntry = true;
+      W.__openAccount = wrapped;
+      return;
+    }
+    if ((tries || 0) < 20) setTimeout(function () { hookAccountEntry((tries || 0) + 1); }, 150);
+  }
+
   /* ---------------- 启动 ---------------- */
   function boot() {
     if (!enabled()) return;
+    hookAccountEntry(0);
     ensureStyle();
     if (!logged()) return;
     loadMe();
