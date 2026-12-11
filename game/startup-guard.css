@@ -1,0 +1,35 @@
+.boot-guard {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  background: #162221;
+  color: #eaf6e9;
+  font:
+    16px system-ui,
+    sans-serif;
+  text-align: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 24px) calc(env(safe-area-inset-bottom, 0px) + 24px)
+    calc(env(safe-area-inset-left, 0px) + 24px);
+}
+.boot-guard button {
+  padding: 10px 16px;
+  margin: 8px;
+  background: #63aa52;
+  color: #102310;
+  border: 0;
+  border-radius: 6px;
+}
+.boot-guard textarea {
+  display: block;
+  margin: 16px auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  height: 35vh;
+  background: #0b1615;
+  color: #eaf6e9;
+  font: 12px monospace;
+  user-select: text;
+  touch-action: pan-y;
+}

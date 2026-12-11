@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN" data-framework="react" data-version="12" ><head>
+    <meta name="asap-build-time" content="2026-10-15T15:08:55.881Z">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>方域纪元（重置版）</title>
+    <script src="./toy-env.js?v=20261212c"></script>
+    <script src="./bridge.js?v=20261211a"></script>
+    <script>window.injectInfo = { env: "PROD" };</script><script>window.publicPath = "./";</script><script id="app-manifest" type="application/json">
+{"navigationBar":{"visible":false,"title":"方域纪元（重置版）","backgroundColor":"#162221","foregroundColor":"#FFFFFF"},"orientation":"landscape","artifact":{"id":"","title":"方域纪元（重置版）","versionDescription":"V23：修复天空盒面序「顺序不对」——旧表套标准 GL cubemap 公式，与源图实际相邻关系矛盾（−Z 右侧不可能是 +X），山谷被两道石墙夹住；改为约束求解（共享棱像素匹配，24 种放置回溯，解唯一）：环 0→1→2→3 = +X→+Z→−X→−Z，f4 上（天空）、f5 下（地面）。六面各保持原始 90° 透视，远近关系正确，接缝连续。保留开关：mc.titlebg.mode=flat 回平面图、=3d 回圆柱、mc.titlebg.on=0 回动态天空","shareDescription":"创造或生存，选择模组探索方域纪元。支持多指摇杆、长按挖掘、点按放置和邀请码联机房间。","coverImage":"public/cover.jpg"},"localStorage":true}
+    </script>
+    <link rel="stylesheet" href="startup-guard.css">
+    <script>/* 语音：base.js（快应用运行时）会把 navigator.mediaDevices.getUserMedia 换成
+   「postMessage 给宿主 App 申请授权」的版本。普通浏览器里没有宿主，消息没人应答，
+   Promise 会永久挂起——表现为点了开麦既不成功也不报错。
+   这里在任何脚本执行前留一份原生实现，语音模块只用这一份。 */
+(function(){try{var m=navigator.mediaDevices;if(m&&m.getUserMedia){window.__FY_NATIVE_GUM__=m.getUserMedia.bind(m);}}catch(e){}})();</script>
+    <script defer="" src="startup-guard.js"></script>
+    <link href="https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons.css" rel="stylesheet" crossorigin="anonymous">
+    <script defer="" src="base.js"></script>
+    <script>
+(function(){
+  window.__customLogoPending=!0;
+  var img=new Image(), n=0;
+  function done(){window.__customLogoPending=!1}
+  img.onload=function(){
+    var c=document.createElement("canvas");
+    c.width=img.width; c.height=img.height;
+    c.getContext("2d").drawImage(img,0,0);
+    (function reg(){
+      var g=window.__game, sp=g&&g.gui&&g.gui.sprites;
+      if(sp&&sp.canvases&&sp.canvases.set){sp.canvases.set("custom_logo",c);done();return}
+      if(n++<32){setTimeout(reg,250);return}
+      done();
+    })();
+  };
+  img.onerror=function(){done()};
+  img.src="assets/logo-blockera.png";
+})();
+</script>
+<script type="module" crossorigin="" src="./assets/index-v2.js?v=20261211d"></script>
+    <link rel="stylesheet" crossorigin="" href="./assets/index-COZZQ6J0.css">
+<link rel="stylesheet" href="./assets/mp-ui.css">
+  <script>
+    window.artifactId = "blockear";
+    window.artifactVersion = "20";
+</script>
+<meta http-equiv="Content-Security-Policy" content="
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *.alipay.com *.alipayobjects.com  *.amap.com https://s1.hdslb.com https://*.hdslb.com https://*.bilibili.com https://*.bilibilitoy.com;
+  frame-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com https://*.bilibili.com https://*.hdslb.com;
+  connect-src 'self' data: blob: *.alipay.com *.alipayobjects.com  *.amap.com *.antgroup-inc.cn *.antgroup.com wss://*.antgroup.com https://*.bilibili.com https://*.hdslb.com https://*.bilibilitoy.com wss://*.bilibili.com wss://*.bilibilitoy.com;
+  child-src 'self' data: blob: *.alipay.com *.alipayobjects.com  *.amap.com;
+  object-src 'self' data: blob: *.alipay.com *.alipayobjects.com  *.amap.com;
+  base-uri 'self' *.alipay.com *.alipayobjects.com *.amap.com;
+  form-action 'none';
+  upgrade-insecure-requests;
+">
+
+</head>
+  <body>
+    <div id="root"></div>
+  
+
+<script src="./assets/tutorial-data.js" defer></script>
+<script src="./assets/tutorial-simple.js" defer></script>
+<script src="./assets/mp-ui.js?v=20261211b" defer></script>
+<script src="./assets/fy-admin.js?v=20261212c" defer></script>
+<script src="./assets/fy-hats.js" defer></script>
+<script src="./assets/fy-perf.js" defer></script>
+<script src="./assets/fy-turbo.js?v=20261121d"></script>
+<script src="./assets/fy-community.js?v=20261211b" defer></script>
+<script src="./assets/fy-music.js?v=20261211a" defer></script>
+<script src="./assets/fy-feedback.js?v=20261121a" defer></script>
+<script src="./assets/fy-signboard.js?v=20261211a" defer></script>
+<script src="./assets/fy-server-badge.js?v=20261211a" defer></script>
+<script src="./assets/fy-checkin.js" defer></script>
+<script src="./room-deeplink.js" defer></script>
+<script src="./assets/fy-controls.js" defer></script>
+<script src="./assets/fy-nav.js" defer></script>
+<script src="./assets/fy-voice.js?v=20261121i" defer></script>
+<script src="./assets/fy-gamepad.js" defer></script>
+<script src="./assets/fy-tv.js" defer></script>
+<script src="./assets/fy-bedwars.js" defer></script>
+<script src="./assets/fy-fps.js" defer></script>
+<script src="./assets/fy-ime-fix.js?v=20261121e" defer></script>
+<script src="./assets/fy-mods.js?v=20261211a" defer></script>
+<script src="./assets/fy-cloudsave.js?v=20261211c" defer></script>
+<script src="./assets/fy-toy.js?v=20261212b" defer></script>
+</body></html>

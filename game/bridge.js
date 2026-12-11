@@ -1,0 +1,91 @@
+/* 方域纪元 · 联机桥接层（独立服务器版，无任何第三方平台依赖）
+ * ------------------------------------------------------------------
+ * 职责（仅此三件）：
+ *   1) 声明联机中继地址：__FY_RELAY_HOST__ / __FY_RELAY_ORIGIN__ / __FY_RELAY_INFO__
+ *   2) 给发往本服务器的 /api/* 与 WebSocket 请求补齐 sharecode 查询参数
+ *   3) 保持与旧版桥接层相同的全局变量名，引擎无需改动
+ *
+ * 不含账户同步、不含任何平台 SDK、不含关注门禁。
+ * 账号体系完全由本服务器 /api/account 提供。
+ */
+(function () {
+  'use strict';
+  var W = window, D = document;
+
+  /* ---------- 1) 联机中继：网页端同源；Toy 端由 toy-env.js 预先指向自有服务器 ---------- */
+  var DEFAULT_RELAY = (location.host || 'localhost');
+  var q = '';
+  try { q = new URLSearchParams(W.location.search).get('relay') || ''; } catch (e) {}
+  var pre = String(W.__FY_RELAY_HOST__ || '');
+  var relay = (/^[A-Za-z0-9._-]+(:\d+)?$/.test(pre) ? pre
+             : /^[A-Za-z0-9._-]+(:\d+)?$/.test(q) ? q : DEFAULT_RELAY);
+  W.__FY_RELAY_HOST__ = relay;
+  var ORIGIN = location.protocol + '//' + relay;
+  W.__FY_RELAY_ORIGIN__ = ORIGIN;
+
+  /* ---------- 2) sharecode：可选的网关入口参数 ----------
+   * 只从当前页面 URL 透传（?sharecode=xxx），本仓库不内置任何平台凭证。
+   * 直接同源部署时留空即可，withCode() 原样返回。 */
+  var SHARECODE = '';
+  try { SHARECODE = new URLSearchParams(W.location.search).get('sharecode') || ''; } catch (e) {}
+
+  function withCode(u) {
+    var s = String(u);
+    if (!SHARECODE) return s;
+    try {
+      var x = new URL(s, ORIGIN);
+      if (x.host !== relay) return s;                        /* 只处理发往本服务器的 */
+      if (/(?:^|[?&])sharecode=/.test(x.search)) return s;   /* 幂等：已有则不重复 */
+      x.searchParams.set('sharecode', SHARECODE);
+      return x.toString();
+    } catch (e) { return s; }
+  }
+  W.__fyWithCode = withCode;
+
+  /* WebSocket：Toy 端先把主机名搬回自有服务器，再统一补码
+     （覆盖引擎里所有拼接点：联机 / 语音 / 好友 / 音乐同听） */
+  function repoint(u) {
+    if (!W.__FY_TOY__) return u;
+    try {
+      var x = new URL(String(u), ORIGIN);
+      if (x.host === relay || !/^wss?:$/.test(x.protocol)) return u;
+      x.protocol = 'wss:';
+      x.host = relay;
+      return x.toString();
+    } catch (e) { return u; }
+  }
+  W.__fyRepointWs = repoint;
+  try {
+    var NativeWS = W.WebSocket;
+    function FyWS(url, protocols) {
+      var u = withCode(repoint(url));
+      return protocols === undefined ? new NativeWS(u) : new NativeWS(u, protocols);
+    }
+    FyWS.prototype = NativeWS.prototype;
+    ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (k) {
+      try { Object.defineProperty(FyWS, k, { get: function () { return NativeWS[k]; } }); } catch (e) {}
+    });
+    W.WebSocket = FyWS;
+    W.__FY_SHARECODE_WS__ = true;
+  } catch (e) {}
+
+  W.__FY_RELAY_INFO__ = {
+    host: relay, origin: ORIGIN, ws: (location.protocol === 'https:' ? 'wss://' : 'ws://') + relay + '/__mp',
+    note: '联机服务器：当前服务器（同源）'
+  };
+
+  /* ---------- 3) fetch：把根绝对路径的 /api/* 请求补齐 sharecode ---------- */
+  var API_PREFIX = /^\/(?:api\/|qr(?:\?|$)|gate\/)/;
+  var rawFetch = W.fetch ? W.fetch.bind(W) : null;
+  W.__fyApiUrl = function (u) { return API_PREFIX.test(u) ? withCode(ORIGIN + u) : u; };
+  if (rawFetch) {
+    W.fetch = function (input, init) {
+      try {
+        if (typeof input === 'string' && API_PREFIX.test(input)) input = withCode(ORIGIN + input);
+        else if (input && typeof input.url === 'string' && API_PREFIX.test(input.url))
+          input = new Request(withCode(ORIGIN + input.url), input);
+      } catch (e) {}
+      return rawFetch(input, init);
+    };
+  }
+})();

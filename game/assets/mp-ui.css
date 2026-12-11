@@ -1,0 +1,928 @@
+/* 论坛大厅 / 加入审批 / 招募 —— 与游戏像素风一致的轻量 UI */
+:root {
+  --mpx-bg: #1b1b1b;
+  --mpx-panel: #2a2a2a;
+  --mpx-line: #4a4a4a;
+  --mpx-text: #e8e8e8;
+  --mpx-dim: #9a9a9a;
+  --mpx-accent: #6aa84f;
+  --mpx-accent2: #3d6fb5;
+  --mpx-danger: #a83a3a;
+}
+
+/* 按钮：与游戏内「单人游戏/多人游戏」模式界面同款设计
+   （引擎 Ht 按钮：nine-slice 灰钮 #6F6E6F，高亮 #8B8B8B，禁用 #2C2C2C，白字像素字体） */
+.mpx-btn {
+  font-family: "Game CJK", monospace;
+  font-size: 12px;
+  color: #ffffff;
+  background: #6f6e6f;
+  border: 2px solid #101010;
+  box-shadow: inset 2px 2px 0 #8b8b8b, inset -2px -2px 0 #3c3c3c;
+  padding: 3px 10px;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  text-shadow: 1px 1px 0 #1a1a1a;
+}
+.mpx-btn:hover { background: #8b8b8b; }
+.mpx-btn:active { box-shadow: inset -2px -2px 0 #8b8b8b, inset 2px 2px 0 #3c3c3c; }
+/* 语义色仅作色调倾向，保持同款描边/斜面/白字设计语言 */
+.mpx-btn.primary { background: #63795a; }
+.mpx-btn.primary:hover { background: #74896a; }
+.mpx-btn.danger { background: #7a5454; }
+.mpx-btn.danger:hover { background: #8a6262; }
+.mpx-btn:disabled { background: #2c2c2c; color: #a0a0a0; cursor: not-allowed; }
+
+/* ---------- 论坛大厅（全屏，背景铺满，内容列居中收敛） ---------- */
+#mpx-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  background: var(--mpx-bg);
+  font-family: "Game CJK", monospace;
+  color: var(--mpx-text);
+}
+#mpx-panel.open { display: flex; }
+
+.mpx-win {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--mpx-bg);
+}
+
+/* 顶栏：横跨整屏，内容与正文列对齐 */
+.mpx-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px max(14px, calc((100% - 900px) / 2));
+  background: #232323;
+  border-bottom: 2px solid #0e0e0e;
+  box-shadow: inset 0 -2px 0 #333;
+  flex: 0 0 auto;
+}
+.mpx-head h3 { margin: 0; font-size: 15px; font-weight: normal; letter-spacing: 2px; }
+.mpx-head .mpx-tip { color: var(--mpx-dim); font-size: 11px; }
+.mpx-head .spacer { flex: 1; }
+.mpx-head .mpx-live { color: #7ad06a; font-size: 11px; }
+
+/* 正文列：背景铺满全屏，内容列 900px 居中收敛 */
+.mpx-body {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mpx-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px max(12px, calc((100% - 900px) / 2));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background:
+    linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.10)),
+    repeating-linear-gradient(0deg, #222 0 2px, #202020 2px 4px);
+}
+.mpx-msg { font-size: 12px; line-height: 1.45; word-break: break-word; }
+.mpx-msg .who { color: #8fc3ff; margin-right: 6px; }
+.mpx-msg .time { color: #777; font-size: 10px; margin-left: 5px; }
+.mpx-msg.auto { color: var(--mpx-dim); font-style: normal; }
+
+.mpx-card {
+  border: 2px solid #123d1f;
+  background: rgba(60, 110, 60, .18);
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.mpx-card .ttl { color: #9fe08f; }
+.mpx-card .meta { color: var(--mpx-dim); font-size: 11px; margin-top: 1px; }
+.mpx-card .row { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.mpx-card .code {
+  background: #111; border: 1px solid #444; padding: 1px 5px; letter-spacing: 1px; color: #ffd75e;
+}
+
+/* 底部输入区 */
+.mpx-form {
+  flex: 0 0 auto;
+  border-top: 2px solid #0e0e0e;
+  box-shadow: inset 0 2px 0 #333;
+  padding: 8px max(12px, calc((100% - 900px) / 2)) 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #262626;
+}
+.mpx-form .line { display: flex; gap: 6px; align-items: center; }
+.mpx-form .line .spacer { flex: 1; }
+.mpx-form input[type="text"], .mpx-form textarea {
+  font-family: "Game CJK", monospace;
+  font-size: 12px;
+  color: var(--mpx-text);
+  background: #1b1b1b;
+  border: 2px solid #0d0d0d;
+  box-shadow: inset 2px 2px 0 #111;
+  padding: 4px 6px;
+  outline: none;
+}
+.mpx-form input[type="text"]:focus, .mpx-form textarea:focus { border-color: #4a6a4a; }
+.mpx-form textarea { flex: 1; resize: none; height: 34px; line-height: 1.35; }
+.mpx-form input.name { width: 118px; }
+.mpx-form .mpx-hint-inline { color: var(--mpx-dim); font-size: 11px; }
+.mpx-form .mpx-count { color: #666; font-size: 11px; }
+.mpx-form .err { color: #ff8080; font-size: 11px; min-height: 13px; }
+.mpx-form .ok { color: #8bdc7a; font-size: 11px; }
+
+/* ---------- 加入审批（左侧浮层，不影响游玩） ---------- */
+#mpx-ask {
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 80;
+  width: 232px;
+  display: none;
+  background: rgba(24, 24, 24, .94);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #141414, 0 6px 20px rgba(0,0,0,.5);
+  color: var(--mpx-text);
+  font-family: "Game CJK", monospace;
+  padding: 10px;
+}
+#mpx-ask.show { display: block; }
+#mpx-ask .t { font-size: 12px; color: #ffd75e; margin-bottom: 4px; }
+#mpx-ask .n { font-size: 14px; margin-bottom: 8px; word-break: break-all; }
+#mpx-ask .b { display: flex; gap: 6px; }
+#mpx-ask .b .mpx-btn { flex: 1; padding: 6px 0; text-align: center; }
+#mpx-ask .hint { color: var(--mpx-dim); font-size: 11px; margin-top: 6px; }
+
+/* 小屏适配（大厅保持全屏，仅收紧内边距与字号） */
+@media (max-width: 700px) {
+  .mpx-head { gap: 8px; padding: 8px 10px; }
+  .mpx-head h3 { font-size: 14px; letter-spacing: 1px; }
+  .mpx-head .mpx-tip { display: none; }
+  .mpx-list { padding: 10px; }
+  .mpx-form { padding: 8px 10px 12px; }
+  .mpx-form .mpx-hint-inline { display: none; }
+  .mpx-form input.name { width: 96px; }
+  .mpx-form textarea { height: 38px; }
+}
+
+/* ================= 账号 ================= */
+#mpx-account {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 8, .78);
+  font-family: "Game CJK", monospace;
+  color: var(--mpx-text);
+}
+#mpx-account.open { display: flex; }
+.mpx-acct-win {
+  width: 340px;
+  background: var(--mpx-bg);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #141414, 0 8px 32px rgba(0, 0, 0, .6);
+  padding: 14px 16px 16px;
+}
+.mpx-acct-win h3 { margin: 0 0 10px; font-size: 15px; font-weight: normal; letter-spacing: 2px; text-align: center; }
+.mpx-acct-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.mpx-acct-tabs .mpx-btn { flex: 1; text-align: center; }
+.mpx-acct-tabs .mpx-btn.sel { background: #63795a; }
+.mpx-field { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.mpx-acct-win input[type="text"], .mpx-acct-win input[type="password"] {
+  flex: 1;
+  font-family: "Game CJK", monospace;
+  font-size: 12px;
+  color: var(--mpx-text);
+  background: #1b1b1b;
+  border: 2px solid #0d0d0d;
+  box-shadow: inset 2px 2px 0 #111;
+  padding: 5px 7px;
+  outline: none;
+}
+.mpx-acct-win input:focus { border-color: #4a6a4a; }
+.mpx-acct-msg { min-height: 15px; font-size: 11px; margin: 2px 0 8px; }
+.mpx-acct-msg.err { color: #ff8080; }
+.mpx-acct-msg.ok { color: #8bdc7a; }
+.mpx-acct-me { text-align: center; padding: 6px 0 10px; }
+.mpx-acct-me .u { font-size: 15px; color: #ffd75e; }
+.mpx-acct-me .c { font-size: 11px; color: var(--mpx-dim); margin-top: 4px; }
+.mpx-acct-me .c b { color: #8fc3ff; letter-spacing: 2px; }
+.mpx-acct-ops { display: flex; gap: 6px; margin-top: 4px; }
+.mpx-acct-ops .mpx-btn { flex: 1; text-align: center; }
+.mpx-acct-note { font-size: 10px; color: #666; margin-top: 10px; text-align: center; line-height: 1.5; }
+
+/* ================= 好友面板（全屏） ================= */
+#mpx-friends {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: none;
+  flex-direction: column;
+  background: var(--mpx-bg);
+  font-family: "Game CJK", monospace;
+  color: var(--mpx-text);
+}
+#mpx-friends.open { display: flex; }
+.mpx-fr-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px max(14px, calc((100% - 900px) / 2));
+  background: #232323;
+  border-bottom: 2px solid #0e0e0e;
+  box-shadow: inset 0 -2px 0 #333;
+  flex: 0 0 auto;
+}
+.mpx-fr-head h3 { margin: 0; font-size: 15px; font-weight: normal; letter-spacing: 2px; }
+.mpx-fr-head .mpx-me { color: var(--mpx-dim); font-size: 11px; }
+.mpx-fr-head .mpx-me b { color: #ffd75e; letter-spacing: 1px; }
+.mpx-fr-head .spacer { flex: 1; }
+.mpx-fr-body { flex: 1; min-height: 0; display: flex; }
+.mpx-fr-side {
+  width: 290px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #0e0e0e;
+  background: #202020;
+  min-height: 0;
+}
+.mpx-fr-search { padding: 8px; border-bottom: 2px solid #0e0e0e; }
+.mpx-fr-search .line { display: flex; gap: 5px; }
+.mpx-fr-search input {
+  flex: 1;
+  font-family: "Game CJK", monospace;
+  font-size: 12px;
+  color: var(--mpx-text);
+  background: #1b1b1b;
+  border: 2px solid #0d0d0d;
+  box-shadow: inset 2px 2px 0 #111;
+  padding: 4px 6px;
+  outline: none;
+  min-width: 0;
+}
+.mpx-fr-search .mpx-btn { padding: 3px 8px; }
+.mpx-fr-results { max-height: 132px; overflow-y: auto; margin-top: 6px; }
+.mpx-fr-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #191919;
+}
+.mpx-fr-item:hover { background: #2a2f2a; }
+.mpx-fr-item.sel { background: #2e3a2e; }
+.mpx-fr-item .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpx-fr-item .cd { color: #777; font-size: 10px; }
+.mpx-fr-item .dot {
+  width: 8px; height: 8px; flex: 0 0 auto;
+  background: #555; border: 1px solid #000;
+}
+.mpx-fr-item .dot.on { background: #7ad06a; }
+.mpx-fr-item .badge {
+  background: var(--mpx-danger); color: #fff; font-size: 10px;
+  padding: 0 4px; border: 1px solid #000; min-width: 8px; text-align: center;
+}
+.mpx-fr-item .add { padding: 2px 7px; font-size: 11px; }
+.mpx-fr-list { flex: 1; overflow-y: auto; min-height: 0; }
+.mpx-fr-empty { color: #666; font-size: 11px; padding: 14px 10px; text-align: center; line-height: 1.6; }
+.mpx-fr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.mpx-fr-chat-head {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  background: #232323;
+  border-bottom: 2px solid #0e0e0e;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mpx-fr-chat-head .st { font-size: 11px; color: var(--mpx-dim); }
+.mpx-fr-chat-head .st.on { color: #7ad06a; }
+.mpx-fr-chat-head .spacer { flex: 1; }
+.mpx-fr-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px max(12px, calc((100% - 900px) / 2));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background:
+    linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.10)),
+    repeating-linear-gradient(0deg, #222 0 2px, #202020 2px 4px);
+}
+.mpx-fr-msg { font-size: 12px; line-height: 1.45; word-break: break-word; max-width: 78%; }
+.mpx-fr-msg .b {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 2px solid #000;
+  background: #2c2c2c;
+  box-shadow: inset 2px 2px 0 #3d3d3d, inset -2px -2px 0 #1d1d1d;
+}
+.mpx-fr-msg.me { align-self: flex-end; }
+.mpx-fr-msg.me .b { background: #33502c; box-shadow: inset 2px 2px 0 #45633a, inset -2px -2px 0 #24401f; }
+.mpx-fr-msg .t { display: block; color: #777; font-size: 10px; margin-top: 2px; }
+.mpx-fr-msg.me .t { text-align: right; }
+.mpx-fr-invite {
+  align-self: center;
+  max-width: 92%;
+  border: 2px solid #123d1f;
+  background: rgba(60, 110, 60, .18);
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.mpx-fr-invite .ttl { color: #9fe08f; }
+.mpx-fr-invite .row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+.mpx-fr-invite .code { background: #111; border: 1px solid #444; padding: 1px 5px; letter-spacing: 1px; color: #ffd75e; }
+.mpx-fr-form {
+  flex: 0 0 auto;
+  border-top: 2px solid #0e0e0e;
+  box-shadow: inset 0 2px 0 #333;
+  padding: 8px max(12px, calc((100% - 900px) / 2)) 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #262626;
+}
+.mpx-fr-form input {
+  flex: 1;
+  font-family: "Game CJK", monospace;
+  font-size: 12px;
+  color: var(--mpx-text);
+  background: #1b1b1b;
+  border: 2px solid #0d0d0d;
+  box-shadow: inset 2px 2px 0 #111;
+  padding: 5px 7px;
+  outline: none;
+  min-width: 0;
+}
+.mpx-fr-login-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--mpx-bg);
+  color: var(--mpx-dim);
+  font-size: 13px;
+}
+
+/* ================= 邀请弹窗（好友邀请进入） ================= */
+#mpx-invite {
+  position: fixed;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  z-index: 95;
+  width: 300px;
+  display: none;
+  background: rgba(24, 24, 24, .96);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #141414, 0 6px 20px rgba(0,0,0,.5);
+  color: var(--mpx-text);
+  font-family: "Game CJK", monospace;
+  padding: 12px;
+}
+#mpx-invite.show { display: block; }
+#mpx-invite .t { font-size: 12px; color: #ffd75e; margin-bottom: 4px; }
+#mpx-invite .n { font-size: 14px; margin-bottom: 4px; word-break: break-all; }
+#mpx-invite .code { background: #111; border: 1px solid #444; padding: 1px 6px; letter-spacing: 1px; color: #ffd75e; }
+#mpx-invite .b { display: flex; gap: 6px; margin-top: 10px; }
+#mpx-invite .b .mpx-btn { flex: 1; text-align: center; }
+#mpx-invite .hint { color: var(--mpx-dim); font-size: 11px; margin-top: 8px; }
+
+/* ================= 暂停菜单：邀请好友对话框 ================= */
+#mpx-invite-dlg {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 8, .72);
+  font-family: "Game CJK", monospace;
+  color: var(--mpx-text);
+}
+#mpx-invite-dlg.open { display: flex; }
+.mpx-idlg-win {
+  width: 300px;
+  background: var(--mpx-bg);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #141414, 0 8px 32px rgba(0, 0, 0, .6);
+  padding: 12px 14px 14px;
+}
+.mpx-idlg-win h3 { margin: 0 0 4px; font-size: 14px; font-weight: normal; letter-spacing: 2px; }
+.mpx-idlg-win .sub { color: var(--mpx-dim); font-size: 11px; margin-bottom: 8px; }
+.mpx-idlg-win .sub .code { color: #ffd75e; letter-spacing: 1px; }
+.mpx-idlg-list { max-height: 220px; overflow-y: auto; }
+.mpx-idlg-list .mpx-fr-item { cursor: default; }
+.mpx-idlg-list .mpx-fr-item:hover { background: transparent; }
+.mpx-idlg-msg { min-height: 14px; font-size: 11px; margin-top: 8px; color: #8bdc7a; }
+.mpx-idlg-msg.err { color: #ff8080; }
+.mpx-idlg-login { text-align: center; padding: 12px 0 6px; }
+.mpx-idlg-login .t { font-size: 13px; color: #ffd75e; margin-bottom: 6px; }
+.mpx-idlg-login .d { font-size: 11px; color: var(--mpx-dim); margin-bottom: 12px; }
+.mpx-btn.mini { font-size: 10px; padding: 2px 8px; letter-spacing: 0; }
+
+/* 小屏适配：好友面板改上下布局 */
+@media (max-width: 700px) {
+  .mpx-fr-side { width: 100%; border-right: none; border-bottom: 2px solid #0e0e0e; max-height: 42%; }
+  .mpx-fr-body { flex-direction: column; }
+  .mpx-fr-results { max-height: 96px; }
+}
+
+/* ---------------- Java 局域网房间 ----------------
+   常驻态只有一枚右上角小徽标（位置由 JS 按引擎坐标动态计算，避开原生控件）；
+   点击徽标才展开为居中模态 + 半透明遮罩，原生「多人游戏」界面始终完整可见。 */
+/* ================= Java 局域网房间（主界面独立入口） =================
+   独立的全屏界面：标题屏点「Java 房间」进入，与教程页同一层级。
+   刻意不使用浮层，避免遮挡引擎原生控件。 */
+#mpx-jr {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  background: #0f1214;
+  color: #e8edf2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
+    "WenQuanYi Micro Hei", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#mpx-jr.open { display: flex; }
+
+#mpx-jr .mpx-jr-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #161b1f;
+  border-bottom: 1px solid #2a3138;
+}
+#mpx-jr .mpx-jr-bar .spacer { flex: 1; }
+#mpx-jr .mpx-jr-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f2f5f8;
+}
+#mpx-jr .mpx-jr-btn {
+  font: inherit;
+  font-size: 13px;
+  color: #dfe6ec;
+  background: #232a31;
+  border: 1px solid #38414a;
+  border-radius: 4px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+#mpx-jr .mpx-jr-btn:hover { background: #36414b; }
+#mpx-jr .mpx-jr-btn:active { background: #222a31; }
+
+#mpx-jr .mpx-jr-host {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+#mpx-jr .mpx-jr-intro {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c3ccd4;
+  margin-bottom: 14px;
+}
+#mpx-jr .mpx-jr-dim { color: #8b939b; font-size: 12px; }
+#mpx-jr .mpx-jr-empty {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8b939b;
+  text-align: center;
+  padding: 40px 12px;
+  border: 1px dashed #2f373e;
+  border-radius: 6px;
+}
+#mpx-jr .mpx-jr-card {
+  margin-bottom: 10px;
+  padding: 11px 13px;
+  background: #171c21;
+  border: 1px solid #2a3138;
+  border-radius: 6px;
+}
+#mpx-jr .mpx-jr-card .ttl {
+  font-size: 14px;
+  color: #f2f5f8;
+  margin-bottom: 4px;
+}
+#mpx-jr .mpx-jr-card .meta {
+  font-size: 12px;
+  color: #8b939b;
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+#mpx-jr .mpx-jr-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ================= 全屏教程界面（系统字体，可滚动） =================
+   注意：本界面刻意使用系统无衬线字体栈，不引用 "Game CJK" 像素字体，
+   以保证长文可读。 */
+#ttut {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  /* 居中放置 75% 面板；半透明遮罩同时拦截背后游戏的误触点击 */
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(6, 8, 10, 0.72);
+  color: #e8edf2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
+    "WenQuanYi Micro Hei", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#ttut.open { display: flex; }
+
+/* 居中 75% 面板：缩放至视口 75%，自带边框/阴影，明确为浮层 */
+#ttut .ttut-panel {
+  width: 75vw;
+  max-width: 1080px;
+  height: 75vh;
+  max-height: 860px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0f1214;
+  border: 1px solid #2a3138;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+#ttut .ttut-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #161b1f;
+  border-bottom: 1px solid #2a3138;
+  user-select: none;
+}
+#ttut .ttut-bar .spacer { flex: 1; }
+#ttut .ttut-bar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f2f5f8;
+  letter-spacing: .2px;
+}
+#ttut .ttut-btn {
+  font-family: inherit;
+  font-size: 13px;
+  color: #e8edf2;
+  background: #2b333b;
+  border: 1px solid #3a444e;
+  border-radius: 5px;
+  padding: 6px 12px;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+}
+#ttut .ttut-btn:hover { background: #36414b; }
+#ttut .ttut-btn:active { background: #222a31; }
+
+/* ---------------- 教程选择页 ---------------- */
+#ttut .tutmenu {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 34px 20px 40px;
+}
+#ttut .tutmenu-head {
+  font-size: 20px;
+  color: #f2f5f8;
+  margin-bottom: 6px;
+  text-align: center;
+}
+#ttut .tutmenu-cards {
+  display: flex;
+  gap: 16px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+#ttut .tutcard {
+  flex: 1 1 260px;
+  min-width: 240px;
+  text-align: left;
+  background: #171c21;
+  border: 1px solid #2a3138;
+  border-radius: 8px;
+  padding: 20px 18px 16px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: border-color .15s, background .15s, transform .12s;
+}
+#ttut .tutcard:hover {
+  background: #1d242a;
+  border-color: #4a5866;
+  transform: translateY(-2px);
+}
+#ttut .tutcard:active { transform: translateY(0); }
+#ttut .tutcard .tt {
+  font-size: 17px;
+  color: #f2f5f8;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#ttut .tutcard .td {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #9aa6b2;
+  margin-bottom: 14px;
+}
+#ttut .tutcard .tl {
+  font-size: 13px;
+  color: #7fd1ff;
+}
+#ttut .tutmenu-note {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #7c8794;
+}
+
+/* ---------------- 简洁教程（文字 + 图片） ---------------- */
+#ttut .tsimple {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 26px 22px 44px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #d5dde4;
+}
+#ttut .tsimple h1 {
+  font-size: 22px;
+  color: #f2f5f8;
+  margin: 0 0 10px;
+}
+#ttut .tsimple h2 {
+  font-size: 17px;
+  color: #eaf1f7;
+  margin: 30px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2a3138;
+}
+#ttut .tsimple h3 {
+  font-size: 14.5px;
+  color: #dfe8f0;
+  margin: 20px 0 6px;
+}
+#ttut .tsimple p { margin: 10px 0; }
+#ttut .tsimple p.lead {
+  font-size: 14.5px;
+  color: #b9c5d1;
+  margin-bottom: 4px;
+}
+#ttut .tsimple b { color: #eef4f9; }
+#ttut .tsimple ol,
+#ttut .tsimple ul { margin: 10px 0; padding-left: 24px; }
+#ttut .tsimple li { margin: 7px 0; }
+#ttut .tsimple figure {
+  margin: 16px 0 20px;
+  padding: 10px;
+  background: #12171b;
+  border: 1px solid #262d34;
+  border-radius: 6px;
+}
+#ttut .tsimple figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid #1e242a;
+}
+#ttut .tsimple figure figcaption {
+  margin-top: 9px;
+  font-size: 12.5px;
+  color: #8b939b;
+  text-align: center;
+  line-height: 1.6;
+}
+#ttut .tsimple table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 13px;
+}
+#ttut .tsimple th,
+#ttut .tsimple td {
+  border: 1px solid #2a3138;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.65;
+}
+#ttut .tsimple th { background: #1b232b; color: #e6edf3; font-weight: 600; }
+#ttut .tsimple tbody tr:nth-child(even) { background: #141a1f; }
+#ttut .tsimple p.tsimple-more {
+  margin-top: 26px;
+  padding: 11px 13px;
+  background: #1a2027;
+  border-left: 3px solid #4a5866;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #9aa6b2;
+}
+#ttut .tsimple-fullbtn {
+  font: inherit;
+  font-size: 13.5px;
+  color: #7fd1ff;
+  background: #15202a;
+  border: 1px solid #2f4456;
+  border-radius: 6px;
+  padding: 9px 15px;
+  cursor: pointer;
+  outline: none;
+}
+#ttut .tsimple-fullbtn:hover { background: #1b2a36; }
+#ttut .tsimple-fullbtn:active { background: #14202b; }
+
+#ttut .ttut-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 布局：左目录（固定） + 右正文（独立滚动） */
+#ttut .ttut-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+#ttut .ttut-nav {
+  flex: 0 0 280px;
+  overflow-y: auto;
+  padding: 14px 8px 24px 16px;
+  background: #13181c;
+  border-right: 1px solid #2a3138;
+}
+#ttut .ttut-nav-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8b97a3;
+  text-transform: uppercase;
+  margin: 4px 8px 10px;
+}
+#ttut .ttut-toc { list-style: none; margin: 0; padding: 0; }
+#ttut .ttoc-li { margin: 0; }
+#ttut .ttoc-li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c4ccd4;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+#ttut .ttoc-li a:hover { background: #1c242b; color: #fff; }
+#ttut .ttoc-li a.active {
+  background: #1f2a33;
+  color: #7fd1ff;
+  border-left-color: #3d9bdc;
+}
+#ttut .ttoc-li.sub a { padding-left: 22px; font-size: 12.5px; color: #9aa6b2; }
+#ttut .ttoc-li.sub a.active { color: #7fd1ff; }
+
+#ttut .ttut-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 28px 40px 80px;
+  line-height: 1.75;
+  font-size: 15px;
+  color: #dde3ea;
+}
+#ttut .ttut-content > :first-child { margin-top: 0; }
+
+/* 正文排版（覆盖游戏像素风，统一清晰样式） */
+#ttut .ttut-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #2a3138;
+  color: #fff;
+}
+#ttut .ttut-content h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 34px 0 14px;
+  padding-top: 8px;
+  color: #f2f5f8;
+  scroll-margin-top: 12px;
+}
+#ttut .ttut-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+  color: #cfe3f5;
+  scroll-margin-top: 12px;
+}
+#ttut .ttut-content p { margin: 10px 0; }
+#ttut .ttut-content ul,
+#ttut .ttut-content ol { margin: 10px 0; padding-left: 26px; }
+#ttut .ttut-content li { margin: 5px 0; }
+#ttut .ttut-content a { color: #6db6f2; text-decoration: none; }
+#ttut .ttut-content a:hover { text-decoration: underline; }
+#ttut .ttut-content code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  background: #1b2228;
+  color: #ffd9a0;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+#ttut .ttut-content pre {
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: #11161a;
+  border: 1px solid #232c33;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+#ttut .ttut-content pre code {
+  background: none;
+  color: #d6e2ee;
+  padding: 0;
+  font-size: 13px;
+  white-space: pre;
+}
+#ttut .ttut-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #151c22;
+  border-left: 3px solid #3d9bdc;
+  color: #c2ccd6;
+  border-radius: 0 6px 6px 0;
+}
+#ttut .ttut-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13.5px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#ttut .ttut-content th,
+#ttut .ttut-content td {
+  border: 1px solid #2a323a;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+#ttut .ttut-content th { background: #1b232b; color: #e6edf3; font-weight: 600; }
+#ttut .ttut-content tbody tr:nth-child(even) { background: #141a1f; }
+#ttut .ttut-content hr { border: none; border-top: 1px solid #2a3138; margin: 26px 0; }
+#ttut .ttut-content strong { color: #fff; font-weight: 600; }
+#ttut .ttut-empty { padding: 40px; text-align: center; color: #8b97a3; }
+
+/* 窄屏（手机/竖屏）：目录收起为顶部可横向滚动条 */
+@media (max-width: 720px) {
+  #ttut .ttut-layout { flex-direction: column; }
+  #ttut .ttut-nav {
+    flex: 0 0 auto;
+    max-height: 38vh;
+    border-right: none;
+    border-bottom: 1px solid #2a3138;
+  }
+  #ttut .ttut-content { padding: 20px 16px 60px; font-size: 14.5px; }
+}

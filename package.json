@@ -1,0 +1,17 @@
+{
+  "name": "blockear",
+  "version": "2026.12.12",
+  "private": true,
+  "description": "BlockERA 联机适配版：静态托管 + WebSocket 联机中继 + 账号 / 好友 / 大厅 / 云存档",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
