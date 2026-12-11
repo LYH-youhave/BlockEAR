@@ -1,7 +1,7 @@
 "use strict";
 /* 方域纪元 · 社区功能服务端（独立权威机版）
  * 覆盖前端 fy-music / fy-mods / fy-feedback / 皮肤代理 所需的全部接口。
- * 所有数据落本机 DATA_DIR，音乐与皮肤通过官方公开源代理，绝不连接作者主服务器。
+ * 所有数据落本机 DATA_DIR；音乐与皮肤通过公开接口代理，不依赖任何第三方私有服务。
  *
  * 提供的 HTTP 接口：
  *   POST /api/music/search      {name,limit}       -> {ok,songs:[{id,name,artists,album,duration,picUrl}]}
