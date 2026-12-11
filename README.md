@@ -46,6 +46,7 @@ npm start                 # 默认 http://localhost:3000
 ├── cloudsave.js           # 账号级云存档（分槽、原子写）
 ├── forum.js               # 大厅论坛（内存 + 限流 + 审核）
 ├── bridge/gate-tunnel.js  # Java 客户端 TCP ↔ WebSocket 隧道
+├── downloads/             # 可下载资源（AI 技能包 zip，不进 Toy 包）
 ├── game/                  # 前端静态资源（index.html、引擎 bundle、fy-*.js 适配层）
 │   ├── index.html
 │   ├── bridge.js          # 联机地址与请求改写
@@ -85,6 +86,19 @@ PORT=8080 node server.js
 4. 建议设置 `FY_ALLOWED_HOSTS=你的域名`，开启反套用防护。
 
 > 静态资源与接口同源部署时无需任何额外配置；如果前端放在 CDN/对象存储、后端在另一台机器，用 `?server=api.example.com` 或 `window.__FY_SERVER_HOST__` 指定后端地址。
+
+## AI 技能包
+
+游戏内「更多选项 → AI 技能包」可直接下载 `downloads/fangyu-ai-skills-2.0.zip`，内含两个 Agent Skill：
+
+| 技能 | 作用 |
+| --- | --- |
+| 方域纪元 · AI 陪玩 | 让 AI 以普通玩家身份进房：看视野 / 坐标 / 背包，会移动、挖掘、放置、跟随、聊天，可执行 26 条游戏指令；自带服务器运行时，也能本地起服 |
+| 方域纪元 · 做模组 | 用引擎原生模组系统制作物品、方块、生物、配方与贴图，含联机同步、测试清单和发布流程 |
+
+安装：解压后把 `方域纪元-技能包/` 下的两个目录复制到 `~/.codebuddy/skills/`，对 AI 说「让 AI 陪我玩」或「给游戏加个模组」。
+
+> 技能包是二进制 zip，不放进 Toy 发布包（平台只收静态白名单后缀），由 `server.js` 的 `/download/fangyu-ai-skills-2.0.zip` 路由提供；部署时保留 `downloads/` 目录即可。
 
 ## B站 Toy 端
 

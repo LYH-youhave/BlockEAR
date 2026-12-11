@@ -1170,6 +1170,20 @@ function serveStatic(req, res) {
   }
   // 邀请二维码：把任意文本（通常是本站的 ?room=CODE 入房链接）编码成 PNG。
   // 仅本服务自用，限制长度、不做重定向，避免被当成开放短链/钓鱼服务。
+  /* AI 技能包下载：文件放在 game/ 之外，避免被打进 Toy 包（平台白名单不含 zip） */
+  if (pathname === "/download/fangyu-ai-skills-2.0.zip") {
+    fs.readFile(path.join(__dirname, "downloads", "fangyu-ai-skills-2.0.zip"), (e, buf) => {
+      if (e) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("404 技能包文件不存在"); return; }
+      res.writeHead(200, {
+        "Content-Type": "application/zip",
+        "Content-Length": buf.length,
+        "Content-Disposition": "attachment; filename=\"fangyu-ai-skills-2.0.zip\"; filename*=UTF-8''%E6%96%B9%E5%9F%9F%E7%BA%AA%E5%85%83-%E6%8A%80%E8%83%BD%E5%8C%852.0.zip",
+        "Cache-Control": "public, max-age=3600"
+      });
+      res.end(buf);
+    });
+    return;
+  }
   if (pathname === "/qr") {
     const u = new URL(req.url, "http://x");
     const text = (u.searchParams.get("text") || "").slice(0, 2000);

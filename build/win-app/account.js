@@ -529,13 +529,13 @@ async function toyLogin(body, ip) {
   for (const a of db.accounts) if (a.toyOpenId === key) { acc = a; break; }
   const existed = !!acc;
   if (!acc) {
-    let username = toyUsername(nick);
+    /* 显示名直接用 B站昵称：允许与他人同名，不再给玩家名字追加随机数字后缀。
+       唯一性只体现在内部索引键 lower 上——同名时附一段 openId 指纹，
+       玩家看不到，也不会影响登录（B站账号没有可用密码，只能凭身份令牌进入）。 */
+    const username = toyUsername(nick);
     let lower = username.toLowerCase();
     if (byName.has(lower)) {
-      for (let i = 0; i < 60; i++) {
-        const cand = (username + crypto.randomInt(1000, 9999)).slice(0, 16);
-        if (!byName.has(cand.toLowerCase())) { username = cand; lower = cand.toLowerCase(); break; }
-      }
+      lower = lower + "#" + crypto.createHash("sha1").update(String(key)).digest("hex").slice(0, 8);
     }
     const salt = crypto.randomBytes(16).toString("hex");
     /* 随机密码：该账号只能凭 B站 身份进入，不暴露可猜的口令 */
