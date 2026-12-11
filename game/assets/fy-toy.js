@@ -186,7 +186,7 @@
       if (Date.now() - switchAt > 6000) {
         switchAt = Date.now();
         var cur = (acc() && acc().username) || '当前账号';
-        toast('已登录「' + cur + '」。再点一次将切换为 B站 账号（原账号数据保留，可随时登录回来）', 4200);
+        toast('已登录「' + cur + '」。再点一次将把 B站 身份绑定到这个账号，不会新建小号', 4200);
         return;
       }
     }
@@ -199,8 +199,7 @@
           if (!T.isSupport || T.isSupport('getIdentityToken')) tokenP = T.getIdentityToken().catch(function () { return null; });
         } catch (e) { tokenP = null; }
         return Promise.resolve(tokenP).then(function (idt) {
-          return api('/api/toy/login', {
-            body: {
+          var body = {
               openId: (p && p.toyOpenId) || (function () {
                 var k = localId();
                 try { localStorage.setItem('fy-toy-local-used', k ? '1' : '0'); } catch (e) {}
@@ -210,21 +209,26 @@
               avatar: p && p.avatar,
               level: p && p.level,
               toyToken: idt && idt.token
-            }
-          }).then(function (j) {
-            if (!j || !j.ok) throw new Error((j && j.error) || '建号失败');
+          };
+          /* 已登录网页账号且尚未绑定：把会话 token 一起带上，服务端把 B站 身份
+             挂到当前账号（不新建、不改名）；未登录才走建号。 */
+          if (logged() && !isBound()) body.bindToken = tk();
+          return api('/api/toy/login', { body: body }).then(function (j) {
+            if (!j || !j.ok) { var er = new Error((j && j.error) || '建号失败'); er.biz = true; throw er; }
             try {
               localStorage.setItem('mpx-token', j.token);
               localStorage.setItem('mpx-account', JSON.stringify(j.account));
             } catch (e) {}
             var name = (j.account && j.account.username) || '玩家';
-            toast((j.created ? '已创建账号：' : '已登录：') + name + '（编号 ' + (j.account && j.account.code) + '）', 2200);
+            toast((j.bound ? '已绑定 B站 身份：' : (j.created ? '已创建账号：' : '已登录：')) +
+              name + '（编号 ' + (j.account && j.account.code) + '）', 2600);
             setTimeout(function () { try { location.reload(); } catch (e) {} }, 900);
           });
         });
       });
     }).catch(function (e) {
-      toast(sdkErr(e), 3200);
+      /* 业务错误（重名、保留名、已绑定别的账号）原样展示，SDK 错误再翻译 */
+      toast(e && e.biz ? e.message : sdkErr(e), e && e.biz ? 5600 : 3200);
     }).then(function () { busy = false; });
   }
 

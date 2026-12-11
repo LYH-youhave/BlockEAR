@@ -90,6 +90,15 @@ const byId = new Map();      // id -> account
 const byName = new Map();    // lower(username) -> id
 const byCode = new Map();    // "123456" -> id
 const byToken = new Map();   // token -> id
+
+/* ---------- 账号名唯一 ----------
+ * 一个名字只能对应一个账号：注册、B站 一键建号都先查这张表。
+ * 保留名用于防冒充（作者/管理员/官方等），任何人都不能占用；
+ * 大小写与全角字符在比较前统一（NFKC + lower）。 */
+const RESERVED_NAMES = ["作者", "管理员", "官方", "系统", "客服", "admin", "administrator", "gm", "system", "root"];
+function normName(v) { return String(v || "").normalize("NFKC").trim().toLowerCase(); }
+function nameReserved(lower) { return RESERVED_NAMES.indexOf(normName(lower)) >= 0; }
+function nameTaken(lower) { return byName.has(normName(lower)); }
 const presence = new Map();  // id -> Set<ws>
 const pairKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
 const chatKey = pairKey;
@@ -218,8 +227,10 @@ function register(body, ip) {
   const pass = String(body.password || "");
   if (!NAME_RE.test(username)) return { status: 400, json: { ok: false, error: "用户名需 2-16 位中英文、数字、_ . -" } };
   if (pass.length < 4 || pass.length > 64) return { status: 400, json: { ok: false, error: "密码需 4-64 位" } };
-  const lower = username.toLowerCase();
-  if (byName.has(lower)) return { status: 409, json: { ok: false, error: "用户名已被注册" } };
+  const lower = normName(username);
+  if (!lower) return { status: 400, json: { ok: false, error: "用户名不能为空" } };
+  if (nameReserved(lower)) return { status: 403, json: { ok: false, error: "该用户名为保留名，请换一个" } };
+  if (nameTaken(lower)) return { status: 409, json: { ok: false, error: "用户名已被注册" } };
   const salt = crypto.randomBytes(16).toString("hex");
   const acc = {
     id: newId(), username, lower, salt,
@@ -241,7 +252,7 @@ function login(body, ip) {
   if (limited(authRl, ip, AUTH_MAX)) return { status: 429, json: { ok: false, error: "操作过于频繁，请稍后再试" } };
   const username = String(body.username || "").trim();
   const pass = String(body.password || "");
-  const acc = byId.get(byName.get(username.toLowerCase()) || "");
+  const acc = byId.get(byName.get(normName(username)) || "");
   if (!acc) return { status: 401, json: { ok: false, error: "用户名或密码错误" } };
   const hash = hashPass(pass, acc.salt);
   const a = Buffer.from(hash, "hex"), b = Buffer.from(acc.hash, "hex");
@@ -298,7 +309,7 @@ function resolveUser(q) {
     const id = byCode.get(q);
     return id ? byId.get(id) : null;
   }
-  return byId.get(byName.get(q.toLowerCase()) || "") || null;
+  return byId.get(byName.get(normName(q)) || "") || null;
 }
 function addFriend(token, body) {
   const acc = auth(token);
@@ -411,7 +422,7 @@ function search(token, q) {
       }
     }
   }
-  const lower = query.toLowerCase();
+  const lower = normName(query);
   for (const a of db.accounts) {
     if (out.length >= 20) break;
     if (a.lower.includes(lower) && !out.some((x) => x.id === a.id)) {
@@ -527,15 +538,39 @@ async function toyLogin(body, ip) {
   const avatar = String(body.avatar || "").slice(0, 300);
   let acc = null;
   for (const a of db.accounts) if (a.toyOpenId === key) { acc = a; break; }
+  let bound = false;
+  /* 网页账号主动绑定：请求里带自己的登录 token（密码登录才有），
+     把 B站 身份挂到当前账号上，不新建、不改名。 */
+  if (!acc && body.bindToken) {
+    const mine = auth(body.bindToken);
+    if (mine) {
+      const other = db.accounts.find((a) => a.toyOpenId === key && a.id !== mine.id);
+      if (other) return { status: 409, json: { ok: false, error: "该 B站 账号已绑定其他玩家账号" } };
+      if (mine.toyOpenId && mine.toyOpenId !== key) {
+        return { status: 409, json: { ok: false, error: "当前账号已绑定另一个 B站 账号" } };
+      }
+      acc = mine;
+      bound = true;
+    }
+  }
   const existed = !!acc;
-  if (!acc) {
-    /* 显示名直接用 B站昵称：允许与他人同名，不再给玩家名字追加随机数字后缀。
-       唯一性只体现在内部索引键 lower 上——同名时附一段 openId 指纹，
-       玩家看不到，也不会影响登录（B站账号没有可用密码，只能凭身份令牌进入）。 */
+  if (acc && bound) {
+    acc.toyOpenId = key;
+    acc.toyNick = nick || acc.toyNick || "";
+    if (avatar) acc.toyAvatar = avatar;
+    acc.toySince = acc.toySince || Date.now();
+    acc.toyVerified = !!verifiedId;
+  } else if (!acc) {
+    /* 名字必须唯一：B站 昵称与已有账号重名时不再自动建号，也不再追加随机数字，
+       直接返回冲突，避免出现「同名不同人」。若重名的正是玩家自己的网页账号，
+       先用网页账号登录，再到「B站相关功能」里绑定 B站 身份即可合并。 */
     const username = toyUsername(nick);
-    let lower = username.toLowerCase();
-    if (byName.has(lower)) {
-      lower = lower + "#" + crypto.createHash("sha1").update(String(key)).digest("hex").slice(0, 8);
+    const lower = normName(username);
+    if (nameReserved(lower)) {
+      return { status: 403, json: { ok: false, error: "昵称「" + username + "」是保留名，请在 B站 修改昵称后再试" } };
+    }
+    if (nameTaken(lower)) {
+      return { status: 409, json: { ok: false, error: "昵称「" + username + "」已被占用。若这是你的网页账号，请先登录它，再到「B站相关功能」绑定 B站 身份" } };
     }
     const salt = crypto.randomBytes(16).toString("hex");
     /* 随机密码：该账号只能凭 B站 身份进入，不暴露可猜的口令 */
@@ -554,7 +589,7 @@ async function toyLogin(body, ip) {
   const token = crypto.randomBytes(24).toString("hex");
   byToken.set(token, acc.id);
   addSession(token, acc.id);
-  return { json: { ok: true, token, created: !existed, verified: !!verifiedId, account: publicAccount(acc) } };
+  return { json: { ok: true, token, created: !existed, bound, verified: !!verifiedId, account: publicAccount(acc) } };
 }
 
 function adminStatus(token) {
