@@ -218,8 +218,9 @@
     var scr = g.screen;
     if (scr && typeof scr.isPauseScreen === "function" && scr.isPauseScreen())
       return Math.min(user, 30);
-    /* 高刷手机默认 60，除非用户显式选了更高 */
-    if (device().mobile && user === 0) return 60;
+    /* 手机端一律按 60 帧跑：120Hz 屏上渲染 120 帧方块世界只会换来发热，
+       热降频后反而更卡。存档里的用户设置不动（saveGuard 只改运行期值）。 */
+    if (device().mobile && (user === 0 || user > 60)) return 60;
     return user;
   }
   function applyCap() {

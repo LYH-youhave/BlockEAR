@@ -18,6 +18,11 @@ function requireAny(list, fallback) {
 const account = requireAny(["./build/win-app/account.js", "./account.js"]);
 /* 社区功能（音乐 / 模组广场 / 反馈 / 皮肤代理 / 房间同听）——独立权威机本地实现 */
 const community = requireAny(["./community.js"], null);
+
+/* 账号数据目录兜底：直接 `node server.js` 启动时不带 FANGYU_DATA_DIR，
+ * account.js 会退回 build/win-app/data，进程重启后容易写出"分身"数据。
+ * 统一固定为服务端同级的 data 目录；显式传入的环境变量仍然优先。 */
+if (!process.env.FANGYU_DATA_DIR) process.env.FANGYU_DATA_DIR = path.join(__dirname, "data");
 if (community && typeof community.setAccount === "function") community.setAccount(account);
 /* 云存档（账号级云端世界备份） */
 const cloudsave = requireAny(["./cloudsave.js"], null);

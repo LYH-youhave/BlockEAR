@@ -1,0 +1,20 @@
+{
+  "name": "方域纪元 · BlockERA",
+  "short_name": "方域纪元",
+  "description": "创造或生存，选择模组探索方域纪元。支持多指摇杆、长按挖掘、点按放置和邀请码联机房间。",
+  "lang": "zh-CN",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#0f1716",
+  "theme_color": "#162221",
+  "categories": ["games"],
+  "icons": [
+    { "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "public/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "public/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

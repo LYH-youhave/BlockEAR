@@ -309,6 +309,7 @@
     try {
       var g = W.__game;
       if (on) {
+        W.__fyMusicDuck = true;   /* 告诉音频守卫：播放器占用中，后台 BGM 一律清掉 */
         if (!g) return;
         if (bgmSavedVolume !== null && bgmOwner === g) return;   // 已在压制同一实例
         if (bgmSavedVolume !== null && bgmOwner !== g) {          // 游戏实例已换新，旧记录作废
@@ -318,12 +319,17 @@
         bgmSavedVolume = (g.opts && typeof g.opts.musicVolume === "number") ? g.opts.musicVolume : 1;
         if (g.sound && typeof g.sound.stopMusic === "function") { try { g.sound.stopMusic(); } catch (e) {} }
         if (g.opts) g.opts.musicVolume = 0;
-      } else if (bgmSavedVolume !== null) {
+      } else {
+        W.__fyMusicDuck = false;
         var owner = bgmOwner, vol = bgmSavedVolume;
         bgmSavedVolume = null; bgmOwner = null;
         if (owner && owner.opts) {
           owner.opts.musicVolume = vol;
           try { if (typeof owner.saveOptions === "function") owner.saveOptions(); } catch (e) {}
+        }
+        /* 暂停/收回播放器后把游戏 BGM 交还给引擎：stopMusic 会重置调度，约 1.6 秒后自然起新曲 */
+        if (owner && owner.sound && typeof owner.sound.stopMusic === "function") {
+          try { owner.sound.stopMusic(); } catch (e) {}
         }
       }
     } catch (e) {}

@@ -495,6 +495,20 @@
   };
   window.__openTutorialSimple = openTutorialSimple;
   window.__openTutorialFull = openTutorialFull;
+  /** 通用入口：用同一个全屏容器显示任意 HTML（标题界面的新手引导等） */
+  window.__openTutorialHtml = function (title, html, after) {
+    ensureTutorial();
+    try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {}
+    tutMode = "intro";
+    if (tutScroll) { tutScroll.removeEventListener("scroll", syncTutActive); tutScroll = null; }
+    tutNav = null; tutCur = null;
+    tutContent.innerHTML = html || '<div class="ttut-empty">内容加载失败</div>';
+    tutScroll = tutContent.querySelector(".tsimple") || tutContent;
+    setTutTitle(title || "教程");
+    if (tutScroll) tutScroll.scrollTop = 0;
+    tutBox.classList.add("open");
+    if (typeof after === "function") { try { after(tutContent); } catch (e) {} }
+  };
 
   function closeTutorial() {
     if (!tutBox) return;
@@ -585,10 +599,10 @@
   /* #7：多人游戏玩家名默认取账号用户名。
    * 引擎加入屏通过 N9t("mc-mp-name")（sessionStorage 优先，再 localStorage）读默认名，
    * 且仅当通过名字正则才采用。这里在登录成功后把账号用户名写入两处存储。 */
-  /* 管理员专属标识：以服务端返回的 isAuthor 为准（不硬编码编号） */
-  function isAdminAcc(a) { return !!(a && a.isAuthor === true); }
+  /* 管理员专属标识：作者/管理员编号（与服务端 AUTHOR_CODES 白名单一致）都加黄色星星 */
+  var ADMIN_STARS = String(window.__FY_ADMIN_CODES__ || "").split(",").map(function (v) { return v.trim(); }).filter(Boolean);
   function starSpan(a) {
-    return isAdminAcc(a)
+    return a && ADMIN_STARS.indexOf(String(a.code)) >= 0
       ? ' <span style="color:#ffd700;text-shadow:0 0 6px #ffb300;font-size:1.05em" title="网站作者 · 管理员">★</span>'
       : "";
   }
@@ -706,7 +720,7 @@
       if (j && j.ok) {
         saveSession(j.token, j.account);
         acctPass.value = "";
-        tip("欢迎，" + j.account.username + (isAdminAcc(j.account) ? " ★" : "") + "（编号 " + j.account.code + "）");
+        tip("欢迎，" + j.account.username + (ADMIN_STARS.indexOf(String(j.account.code)) >= 0 ? " ★" : "") + "（编号 " + j.account.code + "）");
         closeAccount();
         connectWs();
         refreshMe(true);

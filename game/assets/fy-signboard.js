@@ -30,6 +30,8 @@
   var asked = 0, hidden = true;
   var mode = "sign", dropT0 = 0, closeT0 = 0, from = null, vw = 0, vh = 0;
   var rows = [], contentH = 0, scroll = 0, drag = null, list = null, listAt = 0;
+  var expanded = {}, moreHits = [];   /* 已展开的版本号 / 本帧「展开·收起」按钮的点击区 */
+  var press = null;                   /* 按下时的位置与命中条目，用于「轻点展开」 */
 
   function ls(k, v) {
     try {
@@ -163,6 +165,18 @@
       if (inRect(p.x, p.y, hitBoard())) { e.preventDefault(); e.stopPropagation(); open("log"); return; }
       if (inRect(p.x, p.y, hitBtn())) { e.preventDefault(); e.stopPropagation(); open("checkin"); }
     }, { passive: false });
+    /* 轻点某条日志正文也能展开 / 收起（拖动超过 8px 视为滚动，不误触） */
+    el.addEventListener("pointerup", function (e) {
+      var p = local(e);
+      if (mode === "open" && press && Math.abs(p.y - press.y) < 8 && press.row) {
+        var k = press.row.key;
+        if (expanded[k]) delete expanded[k]; else expanded[k] = 1;
+        fillRows();
+        scroll = Math.max(0, Math.min(maxScroll(), scroll));
+      }
+      press = null; drag = null;
+    });
+    el.addEventListener("pointercancel", function () { press = null; drag = null; });
     el.addEventListener("wheel", function (e) {
       if (mode !== "open") return;
       e.preventDefault();
@@ -485,19 +499,36 @@
     for (var i = 0; i < list.entries.length; i++) {
       var e = list.entries[i];
       var body = String(e.text || "").replace(/\s+/g, " ").trim();
-      if (body.length > 240) body = body.slice(0, 240) + "…";
-      var lines = wrap(body, W2, 10).slice(0, 4);
-      var h = 23 + lines.length * 10 + 2;
-      arr.push({ e: e, y: y, lines: lines, h: h, isNew: i === 0 });
+      var key = String(e.version || i);
+      var open = !!expanded[key];
+      var all = wrap(body, W2, 10);
+      var lines = open ? all : all.slice(0, 4);
+      var hasMore = all.length > 4;
+      var h = 23 + lines.length * 10 + ((hasMore || open) ? 14 : 2);
+      arr.push({ e: e, y: y, lines: lines, h: h, isNew: i === 0,
+                 key: key, open: open, hasMore: hasMore });
       y += h + 8;
     }
     rows = arr; contentH = y;
   }
   function maxScroll() { var a = panelRect(); return Math.max(0, contentH - (a.h - 36)); }
 
+  /* 屏幕坐标 → 命中的日志条目（用于「轻点展开」） */
+  function rowAt(x, y) {
+    var p = panelRect();
+    var a = { x: p.x + 24, y: p.y + 28, w: p.w - 32, h: p.h - 36 };
+    if (x < a.x || x > a.x + a.w || y < a.y || y > a.y + a.h) return null;
+    var ly = y - a.y + scroll;
+    for (var i = 0; i < rows.length; i++) {
+      if (ly >= rows[i].y && ly <= rows[i].y + rows[i].h) return rows[i];
+    }
+    return null;
+  }
+
   function drawList(r) {
     var c = ctx, a = { x: r.x + 24, y: r.y + 28, w: r.w - 32, h: r.h - 36 };
     if (!rows.length) fillRows();
+    moreHits = [];
     c.save(); c.beginPath(); c.rect(a.x, a.y, a.w, a.h); c.clip();
     var x0 = a.x + 4, W2 = a.w - 10;
     if (!rows.length) {
@@ -514,6 +545,16 @@
       lt(String(e.date || ""), x0, y + 14, 9, "#9A8464");
       var ly = y + 25;
       for (var j = 0; j < row.lines.length; j++) { lt(row.lines[j], x0, ly, 10, "#3A2A18"); ly += 10; }
+      /* 长条目：默认只显示前 4 行，点这里展开全文 / 收起 */
+      if (row.hasMore || row.open) {
+        var by = y + 25 + row.lines.length * 10 + 4;
+        var label = row.open ? "收起 ▴" : "展开全文 ▾";
+        var bw = measure(label, 10) + 2;
+        lt(label, x0, by, 10, "#8A5A2A", true);
+        c.fillStyle = "rgba(138,90,42,.55)";
+        c.fillRect(x0, by + 6, bw, 0.8);
+        moreHits.push({ x: x0 - 8, y: by - 10, w: bw + 16, h: 22, key: row.key, open: row.open });
+      }
       var sy = y + row.h + 3;
       c.fillStyle = "rgba(150,120,80,.42)"; c.fillRect(x0, sy, W2, 1);
       c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x0, sy + 1, W2, 1);
@@ -633,6 +674,7 @@
   }
 
   function onPanelDown(e) {
+    press = null;
     if (mode === "drop") { dropT0 = performance.now() - NT.drop - NT.grow; return; }
     if (mode !== "open") return;
     var r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, p = panelRect();
@@ -642,8 +684,22 @@
       setTimeout(function () { try { W.__fyCheckin && W.__fyCheckin.open(); } catch (er) { } }, 60);
       return;
     }
+    /* 「展开全文 / 收起」：命中就切换并重排，不进拖拽逻辑 */
+    for (var i2 = 0; i2 < moreHits.length; i2++) {
+      var b = moreHits[i2];
+      if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
+        if (b.open) delete expanded[b.key]; else expanded[b.key] = 1;
+        fillRows();
+        scroll = Math.max(0, Math.min(maxScroll(), scroll));
+        return;
+      }
+    }
     var a = { x: p.x + 8, y: p.y + 28, w: p.w - 16, h: p.h - 36 };
-    if (x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) { drag = { y: y, s: scroll }; return; }
+    if (x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) {
+      drag = { y: y, s: scroll };
+      press = { y: y, row: rowAt(x, y) };
+      return;
+    }
     if (x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) closeBoard();
   }
   function onPanelMove(e) {
@@ -780,7 +836,8 @@
     el: function () { return el; },
     layout: layout,
     state: function () {
-      return { hot: hot, canClaim: canClaim, latest: latest, seen: seen, hover: hover, rect: rect, mode: mode, scroll: scroll, rows: rows.length };
+      return { hot: hot, canClaim: canClaim, latest: latest, seen: seen, hover: hover, rect: rect, mode: mode, scroll: scroll,
+               rows: rows.length, contentH: contentH, expanded: Object.keys(expanded), hits: moreHits.slice(0, 4) };
     },
     markSeen: markSeen,
     open: open,

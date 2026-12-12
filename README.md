@@ -2,7 +2,7 @@
 
 《BlockERA / 方域纪元》网页版的**联机适配工程**：在 OpusCraft 引擎之上补齐房间联机、语音、房间同听、账号与云存档、好友与大厅、随机匹配、B站 Toy 容器适配等能力，前后端都可独立部署。
 
-- **网页端（在线体验）**：[https://abcd1a8fe60c9f746.app.workbuddy.host/?sharecode=DJUOJS3T4B](https://abcd1a8fe60c9f746.app.workbuddy.host/?sharecode=DJUOJS3T4B)
+- **网页端（在线体验）**：用作者分享的邀请链接打开即可玩（本仓库不内置服务器地址；自部署时用同源域名即可）。
 - **B站端（Toy 小游戏）**：[https://bili2233.cn/kCIZRLw](https://bili2233.cn/kCIZRLw)
 - **原项目（上游引擎）**：[https://github.com/Oppenheimerism/OpusCraft](https://github.com/Oppenheimerism/OpusCraft)
 

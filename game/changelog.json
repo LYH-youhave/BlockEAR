@@ -2,9 +2,34 @@
  "title": "更新日志",
  "subtitle": "方域纪元 · 每一次改动都记在这里",
  "generatedFrom": "VERSIONS.md",
- "latest": "2026.12.12.15",
- "count": 86,
+ "latest": "2026.12.12.20",
+ "count": 87,
  "entries": [
+  {
+   "version": "2026.12.12.20",
+   "date": "2026-12-12",
+   "text": "主界面顶部多了一块「教程」牌子：新手点开就能看懂这游戏怎么玩、有什么特色、怎么和朋友联机，鼠标放上去牌子还会发光。另外把标题 Logo 显示偏小的问题修好了。"
+  },
+  {
+   "version": "2026.12.12.19",
+   "date": "2026-12-12",
+   "text": "帧率更稳了：画质自适应默认打开，会按你的设备自动调清晰度，中配手机也能稳在 60 帧；手机端帧率上限收到 60，不再空转发热。另外修好了标题界面 Logo 显示偏小的问题。"
+  },
+  {
+   "version": "2026.12.12.18",
+   "date": "2026-12-12",
+   "text": "打开更快了：第二次进游戏不用把资源重新下载一遍，几乎是秒开；手机和电脑上都能把游戏装到桌面，像 App 一样全屏启动。没网的时候也能进单机先玩着。"
+  },
+  {
+   "version": "2026.12.12.17",
+   "date": "2026-12-12",
+   "text": "背景音乐不会再叠成两首了：以前切换场景、进出世界或打开音乐播放器时，偶尔会有两首曲子同时响，而且先前那首怎么都停不下来。现在旧的那一路会被立刻掐掉，只保留你正在听的一首；在播放器里暂停后，游戏背景音乐也会自己回来。"
+  },
+  {
+   "version": "2026.12.12.16",
+   "date": "2026-12-12",
+   "text": "更新日志可以看全文了：书页上每条较长的日志下面多了「展开全文」，点一下展开、再点「收起」折回；直接轻点那条日志也能开关。以前只显示前四行、后面的内容被截掉，现在不会再丢字。"
+  },
   {
    "version": "2026.12.12.15",
    "date": "2026-12-12",
@@ -233,12 +258,12 @@
   {
    "version": "2026.11.13.4",
    "date": "2026-11-14",
-   "text": "手机端「点麦克风没反应」排查工具 + 三处兜底：①新增独立自检页 ?voicetest=1（renderVoiceTest）——手机没有控制台，打开即显示地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，下面一个大按钮直接 getUserMedia，成功/失败（含 NotAllowedError / NotFoundError / NotReadableError / OverconstrainedError 的中文解释）都写在屏上，一屏截图即可定位。②点击后立即提示「正在请求麦克风…」（原来要等 2.6s 才有反馈，用户会以为按钮坏了）；micReq 加 8 秒兜底——部分微信/老安卓 WebView 的 getUserMedia 既不 resolve 也不 reject，Promise 永远挂着会把后续点击全部静默吞掉，现在超时强制解锁并弹诊断。③micReq 时的早退分支不再静默，改为提示「正在等待麦克风授权…」。④聊天界面右上角新增「开麦/关麦」按钮（第二个入口）：聊天输入框本身是 DOM，事件链路必定通，主界面按钮被引擎热区挡住时可用。⑤手机端按钮 42→50px、图标 21→25px，place() 改用 offsetWidth 适配；按钮自身补 touchend 监听（window 捕获被吞时兜底）；hitMic/hitSpk 增加按下缩放反馈并写入 __fyVoiceLog。验证：iPhone 390×844 @3x 下按钮 50×50、tap → getUserMedia 1 次、诊断面板正常；自检页正确显示环境并返回 NotFoundError（headless 无设备）；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
+   "text": "手机端「点麦克风没反应」排查工具 + 三处兜底：①新增独立自检页 ?voicetest=1（renderVoiceTest）——手机上打不开开发者工具，打开即显示地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，下面一个大按钮直接 getUserMedia，成功/失败（含 NotAllowedError / NotFoundError / NotReadableError / OverconstrainedError 的中文解释）都写在屏上，一屏截图即可定位。②点击后立即提示「正在请求麦克风…」（原来要等 2.6s 才有反馈，用户会以为按钮坏了）；micReq 加 8 秒兜底——部分微信/老安卓 WebView 的 getUserMedia 既不 resolve 也不 reject，Promise 永远挂着会把后续点击全部静默吞掉，现在超时强制解锁并弹诊断。③micReq 时的早退分支不再静默，改为提示「正在等待麦克风授权…」。④聊天界面右上角新增「开麦/关麦」按钮（第二个入口）：聊天输入框本身是 DOM，事件链路必定通，主界面按钮被引擎热区挡住时可用。⑤手机端按钮 42→50px、图标 21→25px，place() 改用 offsetWidth 适配；按钮自身补 touchend 监听（window 捕获被吞时兜底）；hitMic/hitSpk 增加按下缩放反馈并写入 __fyVoiceLog。验证：iPhone 390×844 @3x 下按钮 50×50、tap → getUserMedia 1 次、诊断面板正常；自检页正确显示环境并返回 NotFoundError（headless 无设备）；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
   },
   {
    "version": "2026.11.13.3",
    "date": "2026-11-13",
-   "text": "定位「网页上唤不醒麦克风」的真因 + 三条可靠入口：①根因一：指针锁定。进世界后引擎立刻 requestPointerLock（实测 document.pointerLockElement === canvas#gl），光标隐藏、鼠标事件 clientX/clientY 固定为 0，左上角的麦克风/扬声器按钮在物理上点不到——不管 pointer-events 怎么设。按引擎未占用的 V（开麦）/ B（静音别人）注册 window 捕获快捷键，stopImmediatePropagation 吃掉按键不再传给游戏，按钮右下角加 V/B 角标，首次进游戏提示一次「按 V 开麦」。②根因二：状态跨刷新错位。loadPrefs() 原本把 fy.voice.mic=1 还原成「开」，但页面重载后并没有真实音频流，按钮显示绿色、点一下就只执行 stopMic()（关麦），表现正是「点了没反应」。改为麦克风永不跨刷新恢复，扬声器/语音转文字照常恢复。③根因三：音频约束过严。部分安卓 WebView 不支持 echoCancellation/noiseSuppression/autoGainControl，直接抛 OverconstrainedError；改为失败后退化到 {audio:true} 重试一次。④新增失败诊断面板（灰面板原版风）：显示错误名、地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，可一键复制 / 关闭，iframe 场景额外给「在新窗口打开」；__fyVoice.env() / __fyVoice.diag() 可在控制台直接查。⑤server.js 所有响应补 Permissions-Policy: microphone=(self), camera=(), geolocation=(self)，避免被网关策略覆盖成 microphone=()。⑥根因四：按钮被自己的显示条件藏掉了。上一版用 g.screen 判断「是否打开菜单」，但引擎进世界后 g.screen 常驻一个 UI 层对象（gGe，带 title/widgets/render），导致 shouldShow() 永远返回 false——按钮在游戏里根本不出现。改为探测真正的全屏 DOM 浮层（复用 __fyNav.panelOpen()），实测进世界 display:flex、打开起床战争商店 display:none。验证：桌面 pointerLockElement===gl 时按 V → getUserMedia 调用 1 次、B → 扬声器 true→false；移动端 412×915 触摸 tap → getUserMedia 调用 1 次；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
+   "text": "定位「网页上唤不醒麦克风」的真因 + 三条可靠入口：①根因一：指针锁定。进世界后引擎立刻 requestPointerLock（实测 document.pointerLockElement === canvas#gl），光标隐藏、鼠标事件 clientX/clientY 固定为 0，左上角的麦克风/扬声器按钮在物理上点不到——不管 pointer-events 怎么设。按引擎未占用的 V（开麦）/ B（静音别人）注册 window 捕获快捷键，stopImmediatePropagation 吃掉按键不再传给游戏，按钮右下角加 V/B 角标，首次进游戏提示一次「按 V 开麦」。②根因二：状态跨刷新错位。loadPrefs() 原本把 fy.voice.mic=1 还原成「开」，但页面重载后并没有真实音频流，按钮显示绿色、点一下就只执行 stopMic()（关麦），表现正是「点了没反应」。改为麦克风永不跨刷新恢复，扬声器/语音转文字照常恢复。③根因三：音频约束过严。部分安卓 WebView 不支持 echoCancellation/noiseSuppression/autoGainControl，直接抛 OverconstrainedError；改为失败后退化到 {audio:true} 重试一次。④新增失败诊断面板（灰面板原版风）：显示错误名、地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，可一键复制 / 关闭，iframe 场景额外给「在新窗口打开」；__fyVoice.env() / __fyVoice.diag() 可在诊断页直接查。⑤server.js 所有响应补 Permissions-Policy: microphone=(self), camera=(), geolocation=(self)，避免被网关策略覆盖成 microphone=()。⑥根因四：按钮被自己的显示条件藏掉了。上一版用 g.screen 判断「是否打开菜单」，但引擎进世界后 g.screen 常驻一个 UI 层对象（gGe，带 title/widgets/render），导致 shouldShow() 永远返回 false——按钮在游戏里根本不出现。改为探测真正的全屏 DOM 浮层（复用 __fyNav.panelOpen()），实测进世界 display:flex、打开起床战争商店 display:none。验证：桌面 pointerLockElement===gl 时按 V → getUserMedia 调用 1 次、B → 扬声器 true→false；移动端 412×915 触摸 tap → getUserMedia 调用 1 次；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
   },
   {
    "version": "2026.11.13.2",
@@ -253,7 +278,7 @@
   {
    "version": "2026.11.13",
    "date": "2026-11-13",
-   "text": "起床战争原版化 + 人机可见性 + 房间语音 + 手柄界面导航：①起床战争 UI 全部改回 经典原版语言——灰面板 #c6c6c6 + 2px 黑描边 + 内斜面、原版灰钮三态、Game CJK 像素字体、圆角一律归零、14 种物品图标改为 16×16 SVG 像素画；队伍条改成「羊毛方块 + 床图标 + 存活数」的原版计分板样式，商店改成箱子 GUI（槽位内凹、名称与价格分行、买不起压暗），结算 / 加载 / 提示统一同款。②修复「人机看不见」：根因是同队 AI 与玩家出生点完全重合（岛心同一个网格点，第一人称下 AI 在自己身体里），改为按黄金角把 AI 摊到岛心外圈，并给实体写队伍名；HUD 增加「人机 7/7」存活计数、开局提示写明 7 名 AI 对手。③新增 assets/fy-voice.js 房间实时语音：聊天按钮正下方半透明圆形麦克风按钮（默认关闭，点击开/关）、其下方圆形扬声器按钮（默认打开，关掉即静音队友），媒体走 WebRTC P2P mesh、服务器只转发 SDP/ICE（server.js 新增 /__voice role=voice 信令房间，与游戏二进制中继完全隔离），聊天界面右上角新增「语音转文字」开关（浏览器本地识别，说话自动作为 [语音] … 聊天发出，不上传音频）。④新增 assets/fy-nav.js 通用界面导航并接入手柄：方向键按「投影优先」移动焦点、A/OK 激活、B/Esc 返回，面板探测改为通用浮层扫描（皮肤库 / 控制台 / 教程 / 签到 / 起床战争商店都不必再登记 id），引擎设置界面的滑块从「只认 onPress 被过滤掉」改为可聚焦 + 左右直接调值，并画白色像素焦点框。⑤顺带修低帧率下规则时钟被 0.06s 截断导致复活倒计时差最后一格的抖动。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12、test_controls.py 21/21、test_ui.py 全过；8 份交付副本 + Toy 包同步一致"
+   "text": "起床战争原版化 + 人机可见性 + 房间语音 + 手柄界面导航：①起床战争 UI 全部改回 经典原版语言——灰面板 #c6c6c6 + 2px 黑描边 + 内斜面、原版灰钮三态、Game CJK 像素字体、圆角一律归零、14 种物品图标改为 16×16 SVG 像素画；队伍条改成「羊毛方块 + 床图标 + 存活数」的原版计分板样式，商店改成箱子 GUI（槽位内凹、名称与价格分行、买不起压暗），结算 / 加载 / 提示统一同款。②修复「人机看不见」：根因是同队 AI 与玩家出生点完全重合（岛心同一个网格点，第一人称下 AI 在自己身体里），改为按黄金角把 AI 摊到岛心外圈，并给实体写队伍名；HUD 增加「人机 7/7」存活计数、开局提示写明 7 名 AI 对手。③新增 assets/fy-voice.js 房间实时语音：聊天按钮正下方半透明圆形麦克风按钮（默认关闭，点击开/关）、其下方圆形扬声器按钮（默认打开，关掉即静音队友），媒体走 WebRTC P2P mesh、服务器只转发 SDP/ICE（server.js 新增 /__voice role=voice 信令房间，与游戏二进制中继完全隔离），聊天界面右上角新增「语音转文字」开关（浏览器本地识别，说话自动作为 [语音] … 聊天发出，不上传音频）。④新增 assets/fy-nav.js 通用界面导航并接入手柄：方向键按「投影优先」移动焦点、A/OK 激活、B/Esc 返回，面板探测改为通用浮层扫描（皮肤库 / 教程 / 签到 / 起床战争商店都不必再登记 id），引擎设置界面的滑块从「只认 onPress 被过滤掉」改为可聚焦 + 左右直接调值，并画白色像素焦点框。⑤顺带修低帧率下规则时钟被 0.06s 截断导致复活倒计时差最后一格的抖动。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12、test_controls.py 21/21、test_ui.py 全过；8 份交付副本 + Toy 包同步一致"
   },
   {
    "version": "2026.11.08.7",
@@ -268,12 +293,12 @@
   {
    "version": "2026.11.08.5",
    "date": "2026-11-08",
-   "text": "帽子改成真正的 3D 不规则模型（不再盖住整颗头）+ 公告牌在面板之上乱浮乱点的问题：用户反馈「帽子把整个头都盖住了，根本不是不规则模型」「公告和签到按钮在论坛大厅/皮肤库/控制台等界面仍显示在顶部还能点，导致 UI 错位」。几何与贴图全部改为本项目自绘：①帽子：旧实现把帽子像素涂进 64×64 皮肤第二层头的六个面（那张图正好是整张脸），于是无论什么帽子都像戴了个头盔。改为多盒子 3D 模型——苔岩兜帽＝帽檐 14×1×14（y=5）+ 帽冠 8×4×8（y=6，inflate .65，顶面 8×8 螺旋编织、第二行 #8A1E1E/#701515 帽带、双色棋盘 #ECBF57/#D8B45E），紫檀礼冠＝帽檐 12×1×12（y=8.6）+ 帽冠 7×7×7（y=9.6，#1C1C22 帽身、#9A1A2C/#7A1020 暗红带、#34343F 一侧高光），界碑之冠＝四段 10×2×1、1×2×8 冠带（y=7.5）+ 8 个尖角（y=9.5，四角 1×1×1、四边中点 1×2×1），金 #F2C94C / 亮 #FFE27A / 暗 #C8961E，正面两颗红宝石、两侧绿宝石；另有晶目护额/绒雪角帽/星穹罗盘/晶轨环四顶按同一套几何与配色补齐。实现上把帽子做成引擎 class tt 的独立部件挂到 head 骨骼下（帽冠高过头顶 -8 到 -10），每顶帽子按本引擎 UV 布局烘一张 64×64 贴图（顶面在 u+d、底面在 u+d+w、四侧在下一行），渲染时在 renderPlayer 之后按 head 变换单独画一遍，脸完整露出；②联机不再靠改皮肤：合成皮肤只往 64×64 里没用到的 (56,16) 写 3 字节魔数 F1 48 41 + 1 字节帽子编号，随既有 ee.SkinData / ft.SkinData 广播，对方在 setCustomRemote 时解出编号并画同一套模型（本地/3D 预览直接读 state.hat），切换帽子即时同步、卸下即恢复原始皮肤；③公告牌：层级由 z-index:9998 降到 120（在 #gl/#ui 之上、皮肤库 210 / 论坛 200 / 控制台 410 之下），并新增全屏面板探测——遍历 position:fixed|absolute、z-index≥200、覆盖视口 ≥30% 的可见元素，命中即 hide() 且不再接收点击；展开中的木牌遇到面板打开会被强制收回，面板关闭后自动回到右上角；④回归：test_community_ui 42/42（C25–C29 改为验证「只写标记像素、脸部 overlay 不动、3D 模型 2 个盒子、预览真的画出帽子」）、test_signboard 25/25（新增 S14a 层级、S14b 皮肤库打开时隐藏且点不到、S14c 关闭恢复、S14d 全屏浮层让位、S14e/f 真实「Java 联机房间」面板开合）、test_community_consistency 22/22、test_skins.py 33/33、test_skins_v2 30/30、test_author_ui 46/46；进世界第三人称实测帽子绘制 18 帧无报错"
+   "text": "帽子改成真正的 3D 不规则模型（不再盖住整颗头）+ 公告牌在面板之上乱浮乱点的问题：用户反馈「帽子把整个头都盖住了，根本不是不规则模型」「公告和签到按钮在论坛大厅/皮肤库等界面仍显示在顶部还能点，导致 UI 错位」。几何与贴图全部改为本项目自绘：①帽子：旧实现把帽子像素涂进 64×64 皮肤第二层头的六个面（那张图正好是整张脸），于是无论什么帽子都像戴了个头盔。改为多盒子 3D 模型——苔岩兜帽＝帽檐 14×1×14（y=5）+ 帽冠 8×4×8（y=6，inflate .65，顶面 8×8 螺旋编织、第二行 #8A1E1E/#701515 帽带、双色棋盘 #ECBF57/#D8B45E），紫檀礼冠＝帽檐 12×1×12（y=8.6）+ 帽冠 7×7×7（y=9.6，#1C1C22 帽身、#9A1A2C/#7A1020 暗红带、#34343F 一侧高光），界碑之冠＝四段 10×2×1、1×2×8 冠带（y=7.5）+ 8 个尖角（y=9.5，四角 1×1×1、四边中点 1×2×1），金 #F2C94C / 亮 #FFE27A / 暗 #C8961E，正面两颗红宝石、两侧绿宝石；另有晶目护额/绒雪角帽/星穹罗盘/晶轨环四顶按同一套几何与配色补齐。实现上把帽子做成引擎 class tt 的独立部件挂到 head 骨骼下（帽冠高过头顶 -8 到 -10），每顶帽子按本引擎 UV 布局烘一张 64×64 贴图（顶面在 u+d、底面在 u+d+w、四侧在下一行），渲染时在 renderPlayer 之后按 head 变换单独画一遍，脸完整露出；②联机不再靠改皮肤：合成皮肤只往 64×64 里没用到的 (56,16) 写 3 字节魔数 F1 48 41 + 1 字节帽子编号，随既有 ee.SkinData / ft.SkinData 广播，对方在 setCustomRemote 时解出编号并画同一套模型（本地/3D 预览直接读 state.hat），切换帽子即时同步、卸下即恢复原始皮肤；③公告牌：层级由 z-index:9998 降到 120（在 #gl/#ui 之上、皮肤库 210 / 论坛 200 / 管理面板 410 之下），并新增全屏面板探测——遍历 position:fixed|absolute、z-index≥200、覆盖视口 ≥30% 的可见元素，命中即 hide() 且不再接收点击；展开中的木牌遇到面板打开会被强制收回，面板关闭后自动回到右上角；④回归：test_community_ui 42/42（C25–C29 改为验证「只写标记像素、脸部 overlay 不动、3D 模型 2 个盒子、预览真的画出帽子」）、test_signboard 25/25（新增 S14a 层级、S14b 皮肤库打开时隐藏且点不到、S14c 关闭恢复、S14d 全屏浮层让位、S14e/f 真实「Java 联机房间」面板开合）、test_community_consistency 22/22、test_skins.py 33/33、test_skins_v2 30/30、test_author_ui 46/46；进世界第三人称实测帽子绘制 18 帧无报错"
   },
   {
    "version": "2026.11.08.4",
    "date": "2026-11-08",
-   "text": "签到 / 帽子 / 公告 UI 重做 + 帽子并入皮肤库 + 皮肤库全屏：用户要求「重做签到 UI、帽子模型与公告 UI；把帽子合并到皮肤库里面；把皮肤库改为全屏」。全部按本项目自绘实现：①新增 game/assets/fy-checkin.js 签到场景——440×270 逻辑坐标按 k=max(0.82,min(2,屏宽/460,屏高/286)) 随屏缩放，夜空三段渐变 #081230/#1C3266/#3F5E9C + 46 颗星 + 月牙遮罩 + 双层极光 + 雪山雪顶、坡地与 7 级台阶、7 个礼盒（7 组纸/缎带配色、盒盖 -1.15 旋转、蝴蝶结、今日箭头、第 7 天旗）、CHK_PENGUIN 9×8 像素企鹅（k/W/o/r）、70 片飘雪，领取动画四段时序（0.55–0.9 闪晶轨环 / 0.55–1.35 迸射 / 0.65–1.25 贝塞尔飞行 / 1.25–2.05 落点迸射）；②fy-hats.js 帽子图标改为 16×16 rows+pal 自绘像素画（7 顶），未解锁用 grey(c)=round(luma*0.5+20) 灰化，PAINT 三色配方（苔岩兜帽 #ECBF57/#D8B45E/#8A1E1E 棋盘 + 螺旋顶、紫檀礼冠 #1C1C22/#9A1A2C/#34343F、王冠 #F2C94C + 红/绿宝石）；③fy-signboard.js 公告牌换成悬挂木牌——640×480 平铺木纹、4px 一节正/侧交替铁链、NT={fall:340,b1:170,b2:100,grow:220,shrink:120,fly:260} 掉落→展开→收起→飞走全时序、面板 min(w-12,320)×min(h-12,400)、滚动列表与 NEW 标记；④帽子并入皮肤库：标题屏删掉「帽子」按钮（桌面只剩 皮肤/控制台/画质引导），皮肤库新增 sk-tabs「皮肤 / 帽子」双页，帽子页 7 顶（含「不戴」）图标网格 + 未解锁徽标，点击 H.set 并 POST /api/cosmetics/wear；⑤皮肤库全屏：#skinPicker 改 fixed;inset:0，100vw×100vh 三段式 flex（106px 标签栏 + 弹性卡片区 + min(38vw,420px) 3D 预览），@media(max-width:640px) 收为 72px 卡片 / 34vw 预览。回归 test_community_ui 41/41（C9/C11 三按钮、C22/C23 帽子页）、test_signboard 19/19（S11/S12 全屏、S15 签到场景 7 项）、test_community_consistency 22/22（新增 fy-checkin 副本断言）、test_skins_v2 30/30、test_author_ui 46/46；8 份模块副本字节级一致；build_toy.py 校验扩到 35 项（含签到场景常量/帽子像素画/公告时序）"
+   "text": "签到 / 帽子 / 公告 UI 重做 + 帽子并入皮肤库 + 皮肤库全屏：用户要求「重做签到 UI、帽子模型与公告 UI；把帽子合并到皮肤库里面；把皮肤库改为全屏」。全部按本项目自绘实现：①新增 game/assets/fy-checkin.js 签到场景——440×270 逻辑坐标按 k=max(0.82,min(2,屏宽/460,屏高/286)) 随屏缩放，夜空三段渐变 #081230/#1C3266/#3F5E9C + 46 颗星 + 月牙遮罩 + 双层极光 + 雪山雪顶、坡地与 7 级台阶、7 个礼盒（7 组纸/缎带配色、盒盖 -1.15 旋转、蝴蝶结、今日箭头、第 7 天旗）、CHK_PENGUIN 9×8 像素企鹅（k/W/o/r）、70 片飘雪，领取动画四段时序（0.55–0.9 闪晶轨环 / 0.55–1.35 迸射 / 0.65–1.25 贝塞尔飞行 / 1.25–2.05 落点迸射）；②fy-hats.js 帽子图标改为 16×16 rows+pal 自绘像素画（7 顶），未解锁用 grey(c)=round(luma*0.5+20) 灰化，PAINT 三色配方（苔岩兜帽 #ECBF57/#D8B45E/#8A1E1E 棋盘 + 螺旋顶、紫檀礼冠 #1C1C22/#9A1A2C/#34343F、王冠 #F2C94C + 红/绿宝石）；③fy-signboard.js 公告牌换成悬挂木牌——640×480 平铺木纹、4px 一节正/侧交替铁链、NT={fall:340,b1:170,b2:100,grow:220,shrink:120,fly:260} 掉落→展开→收起→飞走全时序、面板 min(w-12,320)×min(h-12,400)、滚动列表与 NEW 标记；④帽子并入皮肤库：标题屏删掉「帽子」按钮（桌面只剩 皮肤/画质引导），皮肤库新增 sk-tabs「皮肤 / 帽子」双页，帽子页 7 顶（含「不戴」）图标网格 + 未解锁徽标，点击 H.set 并 POST /api/cosmetics/wear；⑤皮肤库全屏：#skinPicker 改 fixed;inset:0，100vw×100vh 三段式 flex（106px 标签栏 + 弹性卡片区 + min(38vw,420px) 3D 预览），@media(max-width:640px) 收为 72px 卡片 / 34vw 预览。回归 test_community_ui 41/41（C9/C11 三按钮、C22/C23 帽子页）、test_signboard 19/19（S11/S12 全屏、S15 签到场景 7 项）、test_community_consistency 22/22（新增 fy-checkin 副本断言）、test_skins_v2 30/30、test_author_ui 46/46；8 份模块副本字节级一致；build_toy.py 校验扩到 35 项（含签到场景常量/帽子像素画/公告时序）"
   },
   {
    "version": "2026.11.08.3",
@@ -308,7 +333,7 @@
   {
    "version": "2026.11.07.3",
    "date": "2026-11-07",
-   "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连沙箱）：用户要求「把方域纪元接入哔哩哔哩 toy，申请调用账户功能，联机服务器还是连上这个沙箱」，并附 toy-js-sdk-abilities.md / toy.d.ts。先装好 Toy CLI（v0.6.5）并完成 OAuth 登录（作者账号）。实现：build_toy.py 生成独立发布包 方域纪元-Toy/（48 文件 / 15.1 MB，不改原项目）——①index.html 引入 toy-sdk.js + toy-bridge.js，页面自带 CSP（原 connect-src 只有蚂蚁系白名单）放行 s1.hdslb.com/*.bilibili.com/沙箱 wss+https；②entry-v2.js/entry-BnTeGC8A.js/mp-ui.js 三处 WebSocket 构造改为优先 window.__FY_RELAY_HOST__（Toy 为 https → 固定 wss），两处邀请链接由 location.origin 改为当前页面 URL（Toy 在 /toy/<slug>/ 子路径）；③关键补全：排查发现 mp-ui.js 13 个同源 /api/...（房间目录/账号/好友/论坛/聊天）与 room-deeplink.js 的 /qr 在 Toy 域名下会打到 bilibili 全 404，故桥接层集中重写根绝对路径到沙箱绝对地址（包内相对资源不动），并由 patch_toy_cors.py 给 server.js 的 serveStatic 补 CORS 头 + OPTIONS 预检 204（纯附加，WebSocket 走独立 upgrade 不受影响，独立端口 3904 实测 OPTIONS 204 / Allow-Origin:* / GET /api/rooms 200 / wss 101）；④账户功能：window.__fyToy 封装 isSupport('getUserProfile') + 用户手势触发的 getUserProfile()，B站 昵称按 ^[A-Za-z0-9_]{3,16}$ 清洗、不合规用 toyOpenId FNV-1a 派生 Bili_xxxxxxxx，写入 mpx-name/mc-mp-name，toyOpenId 不写日志；像素风账户角标，非 Toy 环境降级游客。能力申请：toy CLI 无 ability/permission/apply 命令，申请在创作中心网页端、结果走 toy notify --category 2；实测预览页 isSupport('getUserProfile') 已为 true，当前即可直接用。新增 tests/test_toy_pack.py（29/29，含 Playwright 路由拦截 Toy SDK 验证 getUserProfile 调用→中文昵称安全映射→昵称落盘）。发布按官方两段式：仅跑 toy create --json（不带 --yes）生成预览 https://www.bilibili.com/toy/preview/author_Z6fV6e1L/index.html，未提交审核（待用户确认）。真机验证：预览页外壳 + www.bilibilitoy.com iframe、window.toy 真实存在、跨域 wss 到沙箱 open 成功、CSP 放行生效、游戏 canvas 与账户角标均渲染；跨站 fetch('/api/rooms') 被 CORS 拦因公网 3000 仍是旧进程，备好 restart_server_cors.sh 一键重启（联机 WebSocket 不受 CORS 限制，不重启也能联机）。原项目 game/、4 份 build bundle、技能包 runtime 零改动"
+   "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连沙箱）：用户要求「把方域纪元接入哔哩哔哩 toy，申请调用账户功能，联机服务器还是连上这个沙箱」，并附 toy-js-sdk-abilities.md / toy.d.ts。先装好 Toy CLI（v0.6.5）并完成 OAuth 登录。实现：build_toy.py 生成独立发布包 方域纪元-Toy/（48 文件 / 15.1 MB，不改原项目）——①index.html 引入 toy-sdk.js + toy-bridge.js，页面自带 CSP（原 connect-src 只有蚂蚁系域名的允许列表）放行 s1.hdslb.com/*.bilibili.com/沙箱 wss+https；②entry-v2.js/entry-BnTeGC8A.js/mp-ui.js 三处 WebSocket 构造改为优先 window.__FY_RELAY_HOST__（Toy 为 https → 固定 wss），两处邀请链接由 location.origin 改为当前页面 URL（Toy 在 /toy/<slug>/ 子路径）；③关键补全：排查发现 mp-ui.js 13 个同源 /api/...（房间目录/账号/好友/论坛/聊天）与 room-deeplink.js 的 /qr 在 Toy 域名下会打到 bilibili 全 404，故桥接层集中重写根绝对路径到沙箱绝对地址（包内相对资源不动），并由 patch_toy_cors.py 给 server.js 的 serveStatic 补 CORS 头 + OPTIONS 预检 204（纯附加，WebSocket 走独立 upgrade 不受影响，独立端口 3904 实测 OPTIONS 204 / Allow-Origin:* / GET /api/rooms 200 / wss 101）；④账户功能：window.__fyToy 封装 isSupport('getUserProfile') + 用户手势触发的 getUserProfile()，B站 昵称按 ^[A-Za-z0-9_]{3,16}$ 清洗、不合规用 toyOpenId FNV-1a 派生 Bili_xxxxxxxx，写入 mpx-name/mc-mp-name，toyOpenId 不写日志；像素风账户角标，非 Toy 环境降级游客。能力申请：toy CLI 无 ability/permission/apply 命令，申请在创作中心网页端、结果走 toy notify --category 2；实测预览页 isSupport('getUserProfile') 已为 true，当前即可直接用。新增 tests/test_toy_pack.py（29/29，含 Playwright 路由拦截 Toy SDK 验证 getUserProfile 调用→中文昵称安全映射→昵称落盘）。发布按官方两段式：仅跑 toy create --json（不带 --yes）生成预览 https://www.bilibili.com/toy/preview/author_Z6fV6e1L/index.html，未提交审核（待用户确认）。真机验证：预览页外壳 + www.bilibilitoy.com iframe、window.toy 真实存在、跨域 wss 到沙箱 open 成功、CSP 放行生效、游戏 canvas 与账户角标均渲染；跨站 fetch('/api/rooms') 被 CORS 拦因公网 3000 仍是旧进程，备好 restart_server_cors.sh 一键重启（联机 WebSocket 不受 CORS 限制，不重启也能联机）。原项目 game/、4 份 build bundle、技能包 runtime 零改动"
   },
   {
    "version": "2026.11.07.2",
