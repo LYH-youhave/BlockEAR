@@ -91,6 +91,8 @@
   function writeInstalled(o) { try { localStorage.setItem(KEY_INSTALLED, JSON.stringify(o)); } catch (e) {} }
   function getToken() { try { return localStorage.getItem(KEY_TOKEN) || ""; } catch (e) { return ""; } }
   function setToken(t) { try { localStorage.setItem(KEY_TOKEN, t || ""); } catch (e) {} }
+  /* 玩家登录态（个人模组空间用），与管理员审核 token 分开 */
+  function getPlayerToken() { try { return localStorage.getItem("mpx-token") || ""; } catch (e) { return ""; } }
 
   /* ---------- 服务端 API ---------- */
   function api(path, opt, cb) {
@@ -109,6 +111,33 @@
   }
   function fetchCode(id, cb) {
     var url = "/api/mods/code?id=" + encodeURIComponent(id) + (getToken() ? "&token=" + encodeURIComponent(getToken()) : "");
+    fetch(url).then(function (r) {
+      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { cb(null, j); });
+      return r.text().then(function (t) { cb(t, null); });
+    }).catch(function (e) { cb(null, { error: String(e) }); });
+  }
+
+  /* ---------- 个人私有模组空间（按账号隔离，不进广场） ---------- */
+  function myList(cb) {
+    var tk = getPlayerToken();
+    if (!tk) return cb({ ok: false, error: "尚未登录游戏账号，请先在游戏中登录。" });
+    api("/api/mymods?token=" + encodeURIComponent(tk), { method: "GET" }, cb);
+  }
+  function myUpload(meta, cb) {
+    var tk = getPlayerToken();
+    if (!tk) return cb({ ok: false, error: "尚未登录游戏账号，请先在游戏中登录。" });
+    api("/api/mymods", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: tk, id: meta.id, name: meta.name, version: meta.version,
+        desc: meta.desc, shared: meta.shared, code: meta.code }) }, cb);
+  }
+  function myDelete(id, cb) {
+    var tk = getPlayerToken();
+    api("/api/mymods?id=" + encodeURIComponent(id) + "&token=" + encodeURIComponent(tk), { method: "DELETE" }, cb);
+  }
+  function myFetchCode(id, owner, cb) {
+    var tk = getPlayerToken();
+    var url = "/api/mymods/code?id=" + encodeURIComponent(id) + "&token=" + encodeURIComponent(tk) +
+      (owner ? "&owner=" + encodeURIComponent(owner) : "");
     fetch(url).then(function (r) {
       if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { cb(null, j); });
       return r.text().then(function (t) { cb(t, null); });
@@ -164,6 +193,7 @@
     var title = D.createElement("div"); title.className = "fymod-title";
     title.innerHTML = '<span>模组广场 · 方域纪元</span><span class="sp"></span>' +
       '<button class="fymod-btn" data-act="view" data-v="mods">模组市场</button>' +
+      '<button class="fymod-btn" id="fymod-my-btn" data-act="view" data-v="mine">我的模组</button>' +
       '<button class="fymod-btn" id="fymod-admin-btn" data-act="view" data-v="admin">审核管理</button>' +
       '<button class="fymod-btn" data-act="close">×</button>';
     var bar = D.createElement("div"); bar.className = "fymod-bar";
@@ -191,6 +221,12 @@
       else if (act === "installed") toggleInstalled(b.dataset.id);
       else if (act === "approve" || act === "reject") doReview(b.dataset.id, act);
       else if (act === "del") doDelete(b.dataset.id);
+      else if (act === "my-add") showUploadDialog();
+      else if (act === "my-install") myInstall(b.dataset.id, b.dataset.owner);
+      else if (act === "my-del") myRemove(b.dataset.id);
+      else if (act === "my-share") myToggleShare(b.dataset.id, b.dataset.cur);
+      else if (act === "my-upload-do") doMyUpload();
+      else if (act === "my-upload-cancel") hideUploadDialog();
     });
     var q = $("#fymod-q");
     if (q) q.addEventListener("input", function () { query = q.value.toLowerCase(); render(); });
@@ -200,12 +236,23 @@
   function close() { if (root) root.classList.remove("open"); }
   function refresh() {
     if (!build) return;
+    var ab = $("#fymod-admin-btn"), mb = $("#fymod-my-btn");
+    if (ab) ab.classList.toggle("on", view === "admin");
+    if (mb) mb.classList.toggle("on", view === "mine");
     if (view === "admin") {
-      var ab = $("#fymod-admin-btn"); if (ab) ab.classList.add("on");
       if (!getToken()) { listBox.innerHTML = '<div class="fymod-empty">请在下方填入管理员 token 后审核。<br>（token 存本机 localStorage["fy.token"]）</div>'; return; }
       listPending(function (r) { cache = r.pending || []; renderAdmin(); });
+    } else if (view === "mine") {
+      var foot = $(".fymod-foot");
+      if (foot && !$("#fymod-add-btn")) {
+        var add = D.createElement("button"); add.id = "fymod-add-btn"; add.className = "fymod-btn primary";
+        add.dataset.act = "my-add"; add.textContent = "+ 上传我的模组"; foot.insertBefore(add, foot.firstChild);
+      }
+      myList(function (r) {
+        if (!r.ok) { listBox.innerHTML = '<div class="fymod-empty">' + esc(r.error || "读取失败") + '</div>'; return; }
+        cache = r.mods || []; renderMine(r.account);
+      });
     } else {
-      var ab2 = $("#fymod-admin-btn"); if (ab2) ab2.classList.remove("on");
       listMods(function (r) { cache = r.mods || []; render(); });
     }
   }
@@ -288,6 +335,110 @@
   function doDelete(id) {
     if (!confirm("删除模组 " + id + "？")) return;
     deleteMod(id, function (r) { if (r.ok) { msg("已删除 " + id); refresh(); } else msg(r.error || "删除失败", true); });
+  }
+
+  /* ---------- 个人私有模组：渲染 / 上传 / 安装 / 分享 ---------- */
+  function renderMine(account) {
+    if (!cache.length) {
+      listBox.innerHTML = '<div class="fymod-empty">你还没有自己的模组。<br>点上方「+ 上传我的模组」，把写好的 JS 存到账号私有空间。<br>（只有你能看到；开启分享后同房间玩家可加载）</div>';
+      return;
+    }
+    var inst = readInstalled(), html = "";
+    html += '<div class="fymod-empty" style="padding:8px 10px;text-align:left;color:#8ec">账号 ' +
+      esc(account ? (account.username || account.code) : "我") + ' · 私有空间（不进广场）</div>';
+    cache.forEach(function (m) {
+      var key = m.id; // 用真实 mod id，保证 requiredMod 门控与模组列表 flag 一致
+      var isInst = !!inst[key];
+      html += '<div class="fymod-card"><div class="fymod-icon">' + esc((m.name || "?").charAt(0)) + '</div>' +
+        '<div class="fymod-info"><div class="fymod-name">' + esc(m.name) +
+        ' <span class="fymod-badge">' + esc(m.version || "1.0.0") + '</span>' +
+        (m.shared ? ' <span class="fymod-badge">已分享</span>' : '') + '</div>' +
+        '<div class="fymod-meta">id=' + esc(m.id) + ' · ' + new Date(m.updatedAt || 0).toLocaleString() + '</div>' +
+        '<div class="fymod-desc">' + esc(m.desc || "（无简介）") + '</div></div>' +
+        '<div class="fymod-actions">' +
+        '<button class="fymod-btn ' + (isInst ? "on" : "primary") + '" data-act="my-install" data-id="' + esc(m.id) + '"' +
+        (account ? ' data-owner="' + esc(account.code) + '"' : '') + '>' + (isInst ? "已装" : "安装") + '</button>' +
+        '<button class="fymod-btn" data-act="my-share" data-id="' + esc(m.id) + '" data-cur="' + (m.shared ? "1" : "0") + '">' + (m.shared ? "取消分享" : "分享") + '</button>' +
+        '<button class="fymod-btn warn" data-act="my-del" data-id="' + esc(m.id) + '">删除</button>' +
+        '</div></div>';
+    });
+    listBox.innerHTML = html;
+  }
+  function myInstall(id, owner) {
+    msg("正在加载 " + id + " …");
+    myFetchCode(id, owner, function (code, err) {
+      if (err || !code) { msg("加载失败：" + ((err && err.error) || "无源码"), true); return; }
+      var meta = cache.find(function (m) { return m.id === id; }) || {};
+      var inst = readInstalled();
+      var key = id; // 真实 mod id：模组列表 flag / requiredMod 门控都按它
+      inst[key] = { code: code, name: meta.name || id, version: meta.version || "1.0.0",
+                    desc: meta.desc || "", src: "mine:" + (owner || "me") };
+      writeInstalled(inst);
+      loaded[key] = false; loadScript(key, code);
+      var sc = W.__game && W.__game.screen;
+      if (sc && sc.constructor.name === "BG") injectInstalledInto(sc);
+      msg("已安装 " + id + "，到模组列表勾选启用", false);
+      refresh();
+    });
+  }
+  function myRemove(id) {
+    if (!confirm("删除私有模组 " + id + "？（同时从本机卸载）")) return;
+    myDelete(id, function (r) {
+      if (!r.ok) { msg(r.error || "删除失败", true); return; }
+      myList(function (rr) {
+        var inst = readInstalled(); delete inst[id]; writeInstalled(inst);
+        msg("已删除 " + id); refresh();
+      });
+    });
+  }
+  function myToggleShare(id, cur) {
+    myUploadMeta(id, cur === "1" ? false : true, function (r) {
+      if (!r.ok) { msg(r.error || "操作失败", true); return; }
+      msg(r.shared ? "已开启分享（同房间玩家可加载）" : "已取消分享"); refresh();
+    });
+  }
+  /* 只改分享标志：先取回源码再重传 */
+  function myUploadMeta(id, shared, cb) {
+    myFetchCode(id, null, function (code, err) {
+      if (err || !code) return cb({ ok: false, error: "取回源码失败" });
+      var tk = getPlayerToken();
+      api("/api/mymods", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: tk, id: id, name: id, version: "1.0.0", shared: shared, code: code }) }, cb);
+    });
+  }
+  function showUploadDialog() {
+    hideUploadDialog();
+    var d = D.createElement("div"); d.id = "fymod-upload"; d.className = "fymod-win";
+    d.style.cssText = "position:fixed;inset:6% 12%;z-index:470;border:2px solid #123d1f;box-shadow:0 8px 40px #000";
+    d.innerHTML = '<div class="fymod-title"><span>上传我的模组</span><span class="sp"></span>' +
+      '<button class="fymod-btn" data-act="my-upload-cancel">×</button></div>' +
+      '<div style="padding:10px;font-size:12px;color:#ddd;display:flex;flex-direction:column;gap:8px">' +
+      '<label>id（英文/数字/-/_）：<input id="mu-id" class="fymod-search" placeholder="my_awesome_mod"></label>' +
+      '<label>名称：<input id="mu-name" class="fymod-search" placeholder="我的模组"></label>' +
+      '<label>版本：<input id="mu-ver" class="fymod-search" value="1.0.0"></label>' +
+      '<label>简介：<input id="mu-desc" class="fymod-search" placeholder="一句话介绍"></label>' +
+      '<label><input type="checkbox" id="mu-share"> 分享给同房间玩家</label>' +
+      '<label style="flex:1;display:flex;flex-direction:column">JS 源码：<textarea id="mu-code" style="flex:1;min-height:180px;background:#111;color:#9fe08f;border:2px solid #123d1f;font-family:monospace;font-size:12px"></textarea></label>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+      '<button class="fymod-btn" data-act="my-upload-cancel">取消</button>' +
+      '<button class="fymod-btn primary" data-act="my-upload-do">上传</button></div></div>';
+    D.body.appendChild(d);
+  }
+  function hideUploadDialog() { var d = $("#fymod-upload"); if (d) d.remove(); }
+  function doMyUpload() {
+    var id = ($("#mu-id") || {}).value || "";
+    var meta = {
+      id: id, name: ($("#mu-name") || {}).value || "", version: ($("#mu-ver") || {}).value || "1.0.0",
+      desc: ($("#mu-desc") || {}).value || "", shared: !!($("#mu-share") && $("#mu-share").checked),
+      code: ($("#mu-code") || {}).value || "",
+    };
+    if (!meta.id.trim()) { msg("请填写 id", true); return; }
+    if (!meta.code.trim()) { msg("请填写 JS 源码", true); return; }
+    msg("上传中…");
+    myUpload(meta, function (r) {
+      if (!r.ok) { msg(r.error || "上传失败", true); return; }
+      hideUploadDialog(); msg("已上传 " + r.id + "（私有，到「我的模组」安装）"); refresh();
+    });
   }
 
   /* ---------- token 输入（审核用） ---------- */

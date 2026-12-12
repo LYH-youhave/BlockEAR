@@ -1,464 +1,479 @@
 {
- "title": "更新日志",
- "subtitle": "方域纪元 · 每一次改动都记在这里",
- "generatedFrom": "VERSIONS.md",
- "latest": "2026.12.12.20",
- "count": 87,
- "entries": [
-  {
-   "version": "2026.12.12.20",
-   "date": "2026-12-12",
-   "text": "主界面顶部多了一块「教程」牌子：新手点开就能看懂这游戏怎么玩、有什么特色、怎么和朋友联机，鼠标放上去牌子还会发光。另外把标题 Logo 显示偏小的问题修好了。"
-  },
-  {
-   "version": "2026.12.12.19",
-   "date": "2026-12-12",
-   "text": "帧率更稳了：画质自适应默认打开，会按你的设备自动调清晰度，中配手机也能稳在 60 帧；手机端帧率上限收到 60，不再空转发热。另外修好了标题界面 Logo 显示偏小的问题。"
-  },
-  {
-   "version": "2026.12.12.18",
-   "date": "2026-12-12",
-   "text": "打开更快了：第二次进游戏不用把资源重新下载一遍，几乎是秒开；手机和电脑上都能把游戏装到桌面，像 App 一样全屏启动。没网的时候也能进单机先玩着。"
-  },
-  {
-   "version": "2026.12.12.17",
-   "date": "2026-12-12",
-   "text": "背景音乐不会再叠成两首了：以前切换场景、进出世界或打开音乐播放器时，偶尔会有两首曲子同时响，而且先前那首怎么都停不下来。现在旧的那一路会被立刻掐掉，只保留你正在听的一首；在播放器里暂停后，游戏背景音乐也会自己回来。"
-  },
-  {
-   "version": "2026.12.12.16",
-   "date": "2026-12-12",
-   "text": "更新日志可以看全文了：书页上每条较长的日志下面多了「展开全文」，点一下展开、再点「收起」折回；直接轻点那条日志也能开关。以前只显示前四行、后面的内容被截掉，现在不会再丢字。"
-  },
-  {
-   "version": "2026.12.12.15",
-   "date": "2026-12-12",
-   "text": "问题反馈开始逐条跟进：游戏里提交的每条反馈都会记录处理状态，修好后在更新日志里标注对应版本；此前积压的测试留言已归档，反馈箱重新计数。"
-  },
-  {
-   "version": "2026.12.12.14",
-   "date": "2026-12-12",
-   "text": "① B站端进入即自动登录：打开游戏直接用 B站 身份登录，不再需要手动点「一键创建 B站 账号」；主动退出登录后本次会话不再自动顶回，下次进入恢复。② 背景音乐叠音兜底：新增播放守卫，换曲/切场景时只保留最新一路 BGM，检测到旧实例或重复声部同时发声会自动停掉，避免两首音乐叠在一起。"
-  },
-  {
-   "version": "2026.12.12.13",
-   "date": "2026-12-12",
-   "text": "修复浏览器本地缓存与账号真实信息不一致时，部分界面按钮和装饰不显示的问题；页面启动会自动向服务端核对账号并刷新一次，无需手动退出重登。"
-  },
-  {
-   "version": "2026.12.12.12",
-   "date": "2026-12-12",
-   "text": "修复平台自动重启后账号数据写错目录、导致同一玩家出现多个账号的问题；账号数据现已固定写入 runtime/data，重启不再分身。今早产生的重复账号已合并，游玩时长、签到、帽子外观与登录会话全部保留；另一个 B站 游客账号的进度也完整迁回主数据，没有丢失。"
-  },
-  {
-   "version": "2026.12.12.10",
-   "date": "2026-12-11",
-   "text": "修复「B站相关功能」界面里的「登录网页端账号」又跳回 B站 账号面板的问题；该按钮现在直达原版网页账号的登录/注册界面。"
-  },
-  {
-   "version": "2026.12.12.9",
-   "date": "2026-12-11",
-   "text": "B站端账号入口改为 B站 账号面板：点标题屏「账号」或任何需要账号的地方，直接打开带 B站 头像、昵称、等级、游玩时长与排行榜的账号面板；原版注册/登录界面只从面板里的「登录网页端账号」进入，避免在 B站 容器里出现两套账号界面。"
-  },
-  {
-   "version": "2026.12.12.8",
-   "date": "2026-12-11",
-   "text": "账号体系调整：全站账号名唯一，注册与 B站 一键建号都不允许重名（「作者 / 管理员 / 官方」等保留名也不可占用）。B站 昵称已被占用时不再自动加数字后缀建小号，而是提示先用原账号登录、再在「B站相关功能」里绑定 B站 身份；绑定不会新建账号，也不会改名。重复产生的同名账号已合并，游玩时长、签到、外观与云端存档全部保留。"
-  },
-  {
-   "version": "2026.12.12.7",
-   "date": "2026-12-11",
-   "text": "「更多选项」新增「AI 技能包」：可下载 2 个 AI Agent 技能——「AI 陪玩」让 AI 以普通玩家身份进房，能看视野/坐标/背包，会走、挖、放、跟随、聊天、发指令，自带服务器运行时可本地起服；「做模组」用引擎原生模组系统做物品、方块、生物、配方、贴图，含联机同步、测试与发布流程。面板内附安装三步、依赖说明与一键复制命令。"
-  },
-  {
-   "version": "2026.12.12.6",
-   "date": "2026-12-11",
-   "text": "修复 B站端一键建号名字后面多出随机数字后缀的问题：显示名现在直接使用 B站昵称，允许同名玩家同名，唯一性只放在玩家看不到的内部标识里；同时清理了历史遗留的模拟测试账号。"
-  },
-  {
-   "version": "2026.12.12.5",
-   "date": "2026-12-11",
-   "text": "游戏源代码现已开源：GitHub 仓库 LYH-youhave/BlockEAR（BlockERA 联机适配版），包含客户端联机适配层与可自建的服务器源码，已移除私有机密与账号数据；「更多选项 → 源代码」按钮已指向新仓库，仓库说明中保留了上游 OpusCraft 的原始链接。"
-  },
-  {
-   "version": "2026.12.12.4",
-   "date": "2026-12-11",
-   "text": "多人游戏新增「随机匹配」：点一下从当前可加入的房间里随机进一个，不用再翻列表；没填名称或暂时没有房间会在底部提示。服务器启用反套用防护：只接受本游戏域名的访问，接口与联机通道校验来源，第三方网站既不能反代本服务器，也不能用 iframe 套壳或跨站调用联机/账号/云存档接口；正常玩家、B站 Toy 端与平台预览不受影响。"
-  },
-  {
-   "version": "2026.12.12.3",
-   "date": "2026-12-11",
-   "text": "修复后台玩家列表一直停在「加载中…」：服务端补上 /api/admin/players 接口（全站账号、等级、累计时长、在线状态、B站绑定昵称），前端加载失败时给出可重试提示，不再无限转圈；B站 页面关闭前补一次时长心跳，减少最后一段游玩时长丢失。"
-  },
-  {
-   "version": "2026.12.12.2",
-   "date": "2026-12-11",
-   "text": "B站 Toy 端适配：标题屏「退出游戏」下方新增「B站相关功能」入口（仅 B站 容器内出现，网页端不受影响），点开是与单人/多人一致的土方块半透明界面，内含「一键创建B站账号」「登录网页端账号」「我的游玩时长」「B站排行榜」。一键建号直接取 B站 昵称与头像，用平台身份令牌在服务端验签后建号，不需要再手填用户名密码；同一 B站 账号换设备进入会自动找回原账号。排行榜走 B站 官方榜单（榜位 1），分数口径为累计游玩分钟数，支持总榜/本周/今日与我的名次。Toy 包托管在 bilibili.com，联机与账号接口已自动指回自有服务器。"
-  },
-  {
-   "version": "2026.12.12.1",
-   "date": "2026-12-11",
-   "text": "服务端新增 B站 身份登录接口 /api/toy/login：接收 B站 用户信息与短期身份令牌（JWT），用官方 verify 接口验签后按 toy_open_id 建立或复用账号；验签不可用时降级为平台下发的匿名标识。账号新增 B站 头像与绑定信息，登录返回等级、时长与云存档槽位，跨设备同账号可直接续用。"
-  },
-  {
-   "version": "2026.12.11.3",
-   "date": "2026-12-11",
-   "text": "修复「点开某个界面却整页变回原版」：根因是光影与材质、联机房间、任务进度等模块仍 import 旧运行时 index-C8VK6eR5.js，而该文件末尾会把原版 React 应用挂到 #root 上，一旦加载就把当前页面整个替换掉。现已把这些模块全部切到当前运行时，光影界面改为直接取当前引擎的屏幕/按钮/列表基类；未随服务器分发的两个材质包（经典细节、自然写实）先隐藏，不再点出 404。顺带修复公告牌与签到在视频设置、更多选项、存档列表等非标题屏界面误显示——旧判据是「按钮数≥6」或「命中常用按钮名」，现改用引擎标题屏的 isTitle 精确判定。"
-  },
-  {
-   "version": "2026.12.11.2",
-   "date": "2026-12-11",
-   "text": "服务器状态面板上线（内部运维用）：实时查看进程 CPU 占用、常驻内存与堆内存、系统负载、磁盘剩余、运行时长、在线玩家与连接数、活动房间数，以及今日请求量与平均响应耗时。普通账号不可访问。"
-  },
-  {
-   "version": "2026.12.11.1",
-   "date": "2026-12-11",
-   "text": "云存档上线：单人游戏存档列表底栏新增「上传到云存档」，与「用所选世界开房」各占一半宽度，选中世界单击即可备份到账号云端。槽位随等级增长（Lv.1 四格、Lv.3 五格、Lv.5 七格、Lv.8 八格、Lv.10 十格），存档存在服务器上，换设备登录同一账号即可下载、改名、覆盖或删除，单档上限 512MB。全屏云存档界面沿用论坛大厅的深色像素风格，含槽位卡片、容量条与升级进度。主界面同时改版：教程、Java 联机房间、音乐播放器、源代码等收纳进 200px 的「更多选项…」长条按钮，点开后是与单人游戏同款的土方块菜单背景。"
-  },
-  {
-   "version": "2026.11.22.1",
-   "date": "2026-11-22",
-   "text": "正版皮肤查询改走服务端代理，根治国内移动网络连不上境外域名导致「合法昵称也报查询失败」：新增同域 /api/skin/query，服务端代查 官方皮肤数据、下载皮肤 PNG、归一化为 64x64 RGBA 返回；前端优先走代理、无后端端回退旧直连；修正不存在玩家被误报网络超时的判定，提示区分「未找到玩家」与「网络故障」；全端同步，缓存版本升 d；新增代理端到端测试 9/9，皮肤回归全绿"
-  },
-  {
-   "version": "2026.11.22",
-   "date": "2026-11-22",
-   "text": "皮肤库接入正版 Java 皮肤查询：新增「正版」页签，输入正版玩家名经 官方皮肤数据源公开镜像(playerdb+crafatar，均带 CORS)查询皮肤，下载归一化 64×64 后加入皮肤库并自动预览，联机互见自动继承；纯前端实现全端通用，无需服务端；新增 8 项测试，回归全绿"
-  },
-  {
-   "version": "2026.11.21.21",
-   "date": "2026-11-21",
-   "text": "房间内按 Tab 查看在线人数与每人延迟面板 + iOS Safari 启动崩溃修复（aim 循环变量改名）+ 进场提示与星星显示整理；全端同步、新增 3 套测试并回归通过"
-  },
-  {
-   "version": "2026.11.21.20",
-   "date": "2026-11-21",
-   "text": "手机端触屏增强：F3 调试键 + 准星左右键拆分，并取消反馈定时收集任务。① F3 功能键：为弥补手机端无物理 F3，在聊天按钮正下方新增原版同风格小按钮（nineSlice），点击 toggle 引擎原生 showDebug（复用 renderDebug/YPt，含 XYZ/Block/Chunk 区块坐标，等价于玩家原诉求「自定义块刷新/区块坐标显示」）；作为触屏键 debug 加入 TOUCH_KEYS，默认显示，可在可视化拖拽屏/精确调整里改位、缩放、隐藏。② 准星左右键拆分：control 设置新增可选开关 splitActions（默认关闭，关闭时行为与旧版完全一致），开启后在 F3 键下方出现「挖」「放」两个独立长按按钮；命中 dig/place → role/holding/buttons[0或2]/clicks 正确，补 aim() 使 dig/place 手指返回屏幕中心（否则 tap 模式挖不动），end() 加松手清理防卡住；可视化拖拽屏右上角「准星拆分：关/开」开关。③ 取消每日反馈收集 automation（id 16109225），反馈改为按需汇总，collect 接口保留供手动汇总。补丁脚本 patch_touch_f3.py / patch_split_buttons.py 幂等，逐份同步 11 份 entry-v2.js + 10 份 fy-controls.js。回归：新增 test_touch_actions 静态16+动态 Probe12=28/28、touch_aim 26/26、controls 21/21、multi_dig_lock 11/11、dig_lock_fixes 7/7、place_bb 6/6、feedback 后端13+前端7 全通过。注：沙箱无 WebGL，真机手感（按钮位置/长按手感/F3屏遮挡）需实玩确认。"
-  },
-  {
-   "version": "2026.11.21.19",
-   "date": "2026-11-21",
-   "text": "挖掘/放置 bug 修复 + 问题反馈功能。① 挖土链式挖到石头/人走远仍挖/准星移开仍挖旧块：根因是此前为修「手机端边转视角边挖」加的 __TCH_I__ 把 hit 钉死在 dX/dY/dZ 且 face 硬编码 1；重作为 __FY_DIGLOCK2__——6 tick 宽限保住转视角不打断（原修复），走远即停、准星持续偏离(>6tick)放弃锁定、挖穿不链式、sameAim 用真实 face。② 脚底放方块卡住滑出：placeBlock 只用 s.bb AABB 快照校验碰撞，快照滞后于实时坐标时误判不相交把方块放进身体被物理引擎推出；新增 __FY_PLACEBB__ 用实时坐标 s.x/s.y/s.z 重算 liveBB 联合校验，任一相交即拒放。③ 新增问题反馈功能：标题屏音乐播放器右侧「问题反馈」按钮，弹出原版风格面板（问题/建议/其他三类），POST /api/feedback 写独立 feedback.json（原子写、脱敏、上限2000条）；/api/feedback/list 需登录，定时收集用 /api/feedback/collect?key= 只读脱敏接口；新增 fy-feedback.js（11 份）+ index.html 引入 + 后端 account.js/server.js 全副本同步；创建 automation 每日 08:30 拉取线上反馈汇总任务（id 16109225）。回归：挖掘原 11/11+专项 7/7、放置 6/6、反馈后端 13/13+前端 7/7、全量核心组通过。注：test_community_ui C36、test_community_consistency K7/S2、test_music_server 门面WS 为本批前既有基线失败，与本批无关。"
-  },
-  {
-   "version": "2026.11.21.18",
-   "date": "2026-11-21",
-   "text": "下界联机重构——每玩家独立维度。原引擎为「房主单世界」架构：房主进下界会广播 ChangeDimension 给全员强制跟随，成员踩传送门被 refuse，无法自己进下界。现改造为多世界分片：Game 维护 worldStates（每维度独立 YEe+JEe+worker pool，非活跃维度用 no-op 渲染器只生成并推块）；房主切维度不再广播、不再丢弃旧世界地形；成员踩传送门走 server.teleportPlayerToDimension 单播定向切换（支持进/出下界与末地，坐标按维度缩放因子换算）；session.dimension 固化 + tickChunks/hooks.setTicket 按维度路由区块；主循环 updateAllDimensions 驱动所有有成员维度的地形生成；玩家跨维度互相不可见（trackPlayers 维度过滤 + soloTravel 防坐标覆盖）；存档/末地龙暂沿用原逻辑。实施审查另修复 5 个致命缺陷（var/const 重复声明白屏、切维度误删旧世界 chunk、第二维度 pool 未驱动、初始维度漂移、comeIn 房主坐标覆盖）。全 11 份 entry-v2.js 同步（平台补丁标记保留）；门面 javagate.js 无需改（已支持单帧切维）。回归：维度结构门禁 23/23、门面 test-translate 64/64、11 副本 ESM 语法全通过、真实 Chromium 加载零 JS 错误。注意：沙箱无 WebGL，未能做真实多人进房实测，需真机验证。"
-  },
-  {
-   "version": "2026.11.21.17",
-   "date": "2026-11-21",
-   "text": "热修音乐播放器：① 房间同听内置曲目无法播放——根因是 sendState 设置了 localUrl 但 wsSend 漏传，服务端转发 state 又丢弃 localUrl，房客把内置曲目当在线歌走 /api/music/url 解析失败；现前端补传、服务端转发保留 localUrl 并加 songIsLocal 双保险，房客用各自本地音频对齐。② 退出播放器界面即停播——close() 移除 pauseAudio，改为后台继续播放。同步 11 份 fy-music.js + 6 份 server.js。回归：音乐同听专项 49/49，公网 WS 实测 localUrl 透传通过，music UI 58/58、music server 8/8。另同步 Java 互联模组：此前 GateTunnel 源码已带 sharecode 补丁但分发的 jar 仍是 11-01 旧包（不含码、连官网会 403），现用 Gradle8.9+JDK21 重编译，jar（sha256 967ebf3c…）同步到根目录/releases/一键包三处并重建一键包 zip，常量池实测含 &sharecode=5DYBEFMWFY。"
-  },
-  {
-   "version": "2026.11.21.16",
-   "date": "2026-11-21",
-   "text": "修复联机报错「Someone called Player is already playing here.」：房主与客人默认昵称都是 Player，两人都不设昵称即撞名被拒。默认名改为设备唯一的 Player_XXXX（localStorage 持久化、符合昵称正则），房主 profileName 与客人 hello 均取该值；已设昵称者不受影响，同步 11 份 entry-v2.js + 11 份旧引擎。另新增「内置默认曲目」：随游戏分发本地《雨爱》mp3，打开播放器即有歌、不依赖在线解析 API，点播与房间同听均走各自本地音频，在线搜索保留为补充。回归：默认名端到端 25/25、music UI 58/58、music server 8/8。"
-  },
-  {
-   "version": "2026.11.21.15",
-   "date": "2026-11-21",
-   "text": "修复音乐播放器音源失效：原 ffapi.cn 解析服务已不可用，改用 meting 协议音源（api.qijieya.cn），实测可拿到网易云真实音频直链（320kbps MP3）、完整 LRC 歌词、专辑封面；搜索带 limit 参数并对偶发限流空结果自动重试。前端接口契约不变（fy-music.js 未改），房间同听 WS 不受影响。SECRET 签名机制移除。回归：test_music_server 8/8、test_music_ui 36/36、端到端实测 search→url→下载真实 MP3 全通过。此后每次更新同步 B站端。"
-  },
-  {
-   "version": "2026.11.21.14",
-   "date": "2026-11-21",
-   "text": "修复平台强制 sharecode 校验导致的联机/下载全面 403「链接不完整」：B站端 toy-bridge 对 WebSocket/API 跨源请求自动追加 sharecode；门面服务器（服务器二/三）转发到权威机时自动带码；Java 模组、bridge-pack、APK/桌面入口、源码包更新链路（version.json 的 sourceUrl/authorVersionUrl）全部带码；网页版本身带码访问后同源放行不变。回归：test_toy_pack 29/29（含 WS/API 带码断言）、server.js 语法 4/4、门面转发实测 403→200、B站端实测 403→200。此后每次更新同步 B站端。"
-  },
-  {
-   "version": "2026.11.21.13",
-   "date": "2026-11-21",
-   "text": "新增「音乐播放器」：主界面原「画质引导」位置改为「音乐播放器」，暂停游戏菜单也加入口；画质引导入口移入视频设置页。播放器用原版 UI 风格做全屏界面，可搜索歌曲（网易云解析）并收听、看歌词。联机房内房主播放可通过 /__music WebSocket 让全房间同步听（房主广播 state + 服务端时间戳对齐进度，房客自动播放受限时给「点此继续播放」降级钮）。音乐接口走服务端代理 /api/music/search、/api/music/url，签名密钥只在服务端，门面机自动转发到权威机。加好友从「添加了就立即生效」改为「申请→对方同意」双向流程（搜索结果「申请」按钮、收到的申请列表、同意/拒绝，WS 实时推送），服务端申请能力原已具备、仅改前端。回归：音乐服务端 8/8、音乐UI 36/36、好友UI 23/23、node好友流程16/16、voice_stt 39/39、turbo60 31/31、touch_aim 26/26、multi_dig_lock 11/11、custom_quality 23/23、super_smooth 39/39、skill 19/19；浏览器实测播放器与好友流程通过。此后每次更新同步 B站端。"
-  },
-  {
-   "version": "2026.11.21.12",
-   "date": "2026-11-21",
-   "text": "删除游戏内麦克风/扬声器两个圆形按钮，仅保留聊天界面的「语音转文字」（说话自动变文字发到聊天）：语音转文字不依赖开麦按钮（服务端识别走 WebSocket PCM、浏览器识别走 SpeechRecognition），停 P2P 语音收发、提示语改为转文字说明、识别连接不再受旧「隐藏按钮」偏好影响。流畅度继续优化：区块网格上传预算改用帧耗时 EMA（0.65 旧 + 0.35 新），抑制单帧尖峰导致的上传预算 0↔7 跳变，消除「一阵流畅一阵卡」的上传抖动，画质三参数不变。"
-  },
-  {
-   "version": "2026.11.21.11",
-   "date": "2026-11-21",
-   "text": "根治联机「Bad data from the host: packet 47: bad field 0」断线：皮肤包 field 0（uuid）非 hex 时接收侧宽容跳过不再踢人、发送侧校验 uuid 合法性不发脏包（皮肤为装饰功能，坏包丢弃不影响联机）。"
-  },
-  {
-   "version": "2026.11.21.10",
-   "date": "2026-11-21",
-   "text": "根治电脑端中文输入法：引擎 rp() 在鼠标设备返回 false 导致 lI() 不创建 DOM 输入框、中文 composition 无处触发，改为桌面端也创建透明 DOM input 承载拼音组合、经引擎原生 tT() 同步回游戏文本框；暂停菜单服务器标签新增识别「服务器三」。"
-  },
-  {
-   "version": "2026.11.21.9",
-   "date": "2026-11-21",
-   "text": "联机暂停菜单底部新增「当前服务器」原版字体标签（服务器一/二、B站端、本地，仅辨识入口不影响互通）；修复打开更新公告时闪一下（公告书本 drop→open 转换帧空白，改为当帧立即重绘）。"
-  },
-  {
-   "version": "2026.11.21.8",
-   "date": "2026-11-21",
-   "text": "根治联机端「转视角打断挖掘」（房主会话 SNe.pick 挖掘中锁定目标，房客按住转视角不再中断）；电脑端中文输入法二次修复（引擎放行 229/输入框/contentEditable + 退出指针锁后主动聚焦）；此后每次版本更新同步 B站端。"
-  },
-  {
-   "version": "2026.11.21.7",
-   "date": "2026-11-21",
-   "text": "修复电脑端中文输入法无法唤醒；帧率调速防抖（EMA+尖峰隔离，消除分辨率锯齿）。"
-  },
-  {
-   "version": "2026.11.21.6",
-   "date": "2026-11-21",
-   "text": "双服务器互通：服务器二改为权威机门面，两个网址共享同一世界（账号/好友/论坛/大厅/开房全互通）。"
-  },
-  {
-   "version": "2026.11.21.5",
-   "date": "2026-11-21",
-   "text": "修复「房客一进房房主就崩 / fingerAims is not a function」。"
-  },
-  {
-   "version": "2026.11.21.4",
-   "date": "2026-11-21",
-   "text": "修复「所有房间都显示版本不兼容」（门禁只校验 protocol）。"
-  },
-  {
-   "version": "2026.11.21.2",
-   "date": "2026-11-21",
-   "text": "修复移动端「转视角打断挖掘」（补丁 A~F，目标 pin 机制）。"
-  },
-  {
-   "version": "2026.11.21.1",
-   "date": "2026-11-21",
-   "text": "画质三 · 稳 60 帧：引擎级开销削减 + 60 帧动态闭环。"
-  },
-  {
-   "version": "2026.11.20.2",
-   "date": "2026-11-20",
-   "text": "修复联机断连 / 「版本不兼容」误报 / 手机端无法边转视角边挖。"
-  },
-  {
-   "version": "2026.11.14.7",
-   "date": "2026-11-14",
-   "text": "房间语音「对面听不到」+ 语音转文字不出字 根因修复。"
-  },
-  {
-   "version": "2026.11.14.5",
-   "date": "2026-11-14",
-   "text": "联机握手根因修复 + 语音按钮四项改造。"
-  },
-  {
-   "version": "2026.11.14.4",
-   "date": "2026-11-14",
-   "text": "公告改为书本 + 翻书动画重做 + 语音转文字修复。"
-  },
-  {
-   "version": "2026.11.14.3",
-   "date": "2026-11-14",
-   "text": "修复更新后「麦克风和扬声器按钮不见了」。"
-  },
-  {
-   "version": "2026.11.14.2",
-   "date": "2026-11-14",
-   "text": "安卓端麦克风权限修复，手机专版 APK 重新打包。"
-  },
-  {
-   "version": "2026.11.13.4",
-   "date": "2026-11-14",
-   "text": "手机端「点麦克风没反应」排查工具 + 三处兜底：①新增独立自检页 ?voicetest=1（renderVoiceTest）——手机上打不开开发者工具，打开即显示地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，下面一个大按钮直接 getUserMedia，成功/失败（含 NotAllowedError / NotFoundError / NotReadableError / OverconstrainedError 的中文解释）都写在屏上，一屏截图即可定位。②点击后立即提示「正在请求麦克风…」（原来要等 2.6s 才有反馈，用户会以为按钮坏了）；micReq 加 8 秒兜底——部分微信/老安卓 WebView 的 getUserMedia 既不 resolve 也不 reject，Promise 永远挂着会把后续点击全部静默吞掉，现在超时强制解锁并弹诊断。③micReq 时的早退分支不再静默，改为提示「正在等待麦克风授权…」。④聊天界面右上角新增「开麦/关麦」按钮（第二个入口）：聊天输入框本身是 DOM，事件链路必定通，主界面按钮被引擎热区挡住时可用。⑤手机端按钮 42→50px、图标 21→25px，place() 改用 offsetWidth 适配；按钮自身补 touchend 监听（window 捕获被吞时兜底）；hitMic/hitSpk 增加按下缩放反馈并写入 __fyVoiceLog。验证：iPhone 390×844 @3x 下按钮 50×50、tap → getUserMedia 1 次、诊断面板正常；自检页正确显示环境并返回 NotFoundError（headless 无设备）；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
-  },
-  {
-   "version": "2026.11.13.3",
-   "date": "2026-11-13",
-   "text": "定位「网页上唤不醒麦克风」的真因 + 三条可靠入口：①根因一：指针锁定。进世界后引擎立刻 requestPointerLock（实测 document.pointerLockElement === canvas#gl），光标隐藏、鼠标事件 clientX/clientY 固定为 0，左上角的麦克风/扬声器按钮在物理上点不到——不管 pointer-events 怎么设。按引擎未占用的 V（开麦）/ B（静音别人）注册 window 捕获快捷键，stopImmediatePropagation 吃掉按键不再传给游戏，按钮右下角加 V/B 角标，首次进游戏提示一次「按 V 开麦」。②根因二：状态跨刷新错位。loadPrefs() 原本把 fy.voice.mic=1 还原成「开」，但页面重载后并没有真实音频流，按钮显示绿色、点一下就只执行 stopMic()（关麦），表现正是「点了没反应」。改为麦克风永不跨刷新恢复，扬声器/语音转文字照常恢复。③根因三：音频约束过严。部分安卓 WebView 不支持 echoCancellation/noiseSuppression/autoGainControl，直接抛 OverconstrainedError；改为失败后退化到 {audio:true} 重试一次。④新增失败诊断面板（灰面板原版风）：显示错误名、地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，可一键复制 / 关闭，iframe 场景额外给「在新窗口打开」；__fyVoice.env() / __fyVoice.diag() 可在诊断页直接查。⑤server.js 所有响应补 Permissions-Policy: microphone=(self), camera=(), geolocation=(self)，避免被网关策略覆盖成 microphone=()。⑥根因四：按钮被自己的显示条件藏掉了。上一版用 g.screen 判断「是否打开菜单」，但引擎进世界后 g.screen 常驻一个 UI 层对象（gGe，带 title/widgets/render），导致 shouldShow() 永远返回 false——按钮在游戏里根本不出现。改为探测真正的全屏 DOM 浮层（复用 __fyNav.panelOpen()），实测进世界 display:flex、打开起床战争商店 display:none。验证：桌面 pointerLockElement===gl 时按 V → getUserMedia 调用 1 次、B → 扬声器 true→false；移动端 412×915 触摸 tap → getUserMedia 调用 1 次；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
-  },
-  {
-   "version": "2026.11.13.2",
-   "date": "2026-11-13",
-   "text": "修语音按钮显示范围 + 点击失效（不弹麦克风授权）：①按钮改为只在「已进入世界且没有全屏面板」时出现——标题屏、主菜单、背包、设置、结算里一律 display:none；此前是启动即创建、无条件跟随定位，所以非游戏界面也挂着两个圆钮。②点击失效有两个根因：一是上一版「菜单打开时压暗」用了 opacity:.38 + pointer-events:none + z-index:60，按钮看得见却点不着；二是引擎在 window 捕获阶段就取走 pointerdown 并 preventDefault（实测事件 target 始终是 canvas #gl，DOM 按钮连 click 都收不到）。改为在 window 捕获阶段按按钮矩形坐标自行判定（inRect + stopImmediatePropagation），不再依赖 DOM hit-test；同时把「先点亮再申请」改成「先 getUserMedia、拿到流再点亮」，避免权限弹窗期间闪烁。③按错误类型给出可读提示：拒绝 / 无设备 / 被占用 / 非安全上下文（需 HTTPS 或 localhost）。回归：test_controls.py 21/21（含 C20 零页面错误）；实测标题屏 display:none、进世界 flex、派发点击后 getUserMedia 调用 +1、扬声器点击 true→false；9 份副本一致"
-  },
-  {
-   "version": "2026.11.13.1",
-   "date": "2026-11-13",
-   "text": "商店箱子 GUI 收口 + 低帧率时钟兜底：①商店布局改六列货架（min(700px,96vw)），商品不足整行时补空槽填满，名称一行居中、价格一行居中，五个分类（方块/武器/工具/护甲/道具）在 720p 下一屏全见、零滚动；队伍升级页签的同款排版，状态从名称后缀改为槽内角标（✓ 已购 / ! 需前置）。②规则时钟改为「真实帧间隔累加、单帧最多补 1s / 20 步」，高负载或 1fps 极端掉帧下复活倒计时仍按真实时间走完，不再停在最后一格。③菜单 / 背包等全屏界面打开时，语音按钮自动降到 38% 透明度并让出层级（聊天界面例外，可边聊边开麦），避免压在面板上被误触。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12（连跑 3 次稳定）、test_controls.py 21/21；9 处副本（8 交付 + Toy）字节级一致"
-  },
-  {
-   "version": "2026.11.13",
-   "date": "2026-11-13",
-   "text": "起床战争原版化 + 人机可见性 + 房间语音 + 手柄界面导航：①起床战争 UI 全部改回 经典原版语言——灰面板 #c6c6c6 + 2px 黑描边 + 内斜面、原版灰钮三态、Game CJK 像素字体、圆角一律归零、14 种物品图标改为 16×16 SVG 像素画；队伍条改成「羊毛方块 + 床图标 + 存活数」的原版计分板样式，商店改成箱子 GUI（槽位内凹、名称与价格分行、买不起压暗），结算 / 加载 / 提示统一同款。②修复「人机看不见」：根因是同队 AI 与玩家出生点完全重合（岛心同一个网格点，第一人称下 AI 在自己身体里），改为按黄金角把 AI 摊到岛心外圈，并给实体写队伍名；HUD 增加「人机 7/7」存活计数、开局提示写明 7 名 AI 对手。③新增 assets/fy-voice.js 房间实时语音：聊天按钮正下方半透明圆形麦克风按钮（默认关闭，点击开/关）、其下方圆形扬声器按钮（默认打开，关掉即静音队友），媒体走 WebRTC P2P mesh、服务器只转发 SDP/ICE（server.js 新增 /__voice role=voice 信令房间，与游戏二进制中继完全隔离），聊天界面右上角新增「语音转文字」开关（浏览器本地识别，说话自动作为 [语音] … 聊天发出，不上传音频）。④新增 assets/fy-nav.js 通用界面导航并接入手柄：方向键按「投影优先」移动焦点、A/OK 激活、B/Esc 返回，面板探测改为通用浮层扫描（皮肤库 / 教程 / 签到 / 起床战争商店都不必再登记 id），引擎设置界面的滑块从「只认 onPress 被过滤掉」改为可聚焦 + 左右直接调值，并画白色像素焦点框。⑤顺带修低帧率下规则时钟被 0.06s 截断导致复活倒计时差最后一格的抖动。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12、test_controls.py 21/21、test_ui.py 全过；8 份交付副本 + Toy 包同步一致"
-  },
-  {
-   "version": "2026.11.08.7",
-   "date": "2026-11-08",
-   "text": "7 顶帽子款式全部焕新为原创新设计：苔岩兜帽 / 紫檀礼冠 / 晶目护额 / 绒雪角帽 / 星穹罗盘 / 晶轨环 / 界碑之冠；重做 94 个盒子的 3D 几何、程序化贴图与 16×16 像素图标，全部不遮脸；槽位 ID 与签到顺序不变，存档与联机标记继续可用；新增款式标记与自检接口。"
-  },
-  {
-   "version": "2026.11.08.6",
-   "date": "2026-11-08",
-   "text": "WebGPU 真正接管引擎渲染流水线（不再是「另画一套」）+ 公告牌换紫檀暗金 / 签到换暮紫雪晶：用户反馈「webgpu 一点作用都没有，根本不能正常游玩，使用它之后可以和正常的 webgl2 一样运行，把它当做正常引擎」。①旧版问题定位：assets/fy-webgpu.js 自己解码区块、实体画成灰盒子、手持用 DOM 图片、天空自造，本质是「在旁边另开一块画布做演示」，和原版观感完全是两个游戏；②改为同源接管——直接吃引擎自己的三份数据：world.upload(cx,si,cz,layers) 的 16B 原始顶点（3×u16 pos / 2×u8 light / 2×u16 uv / 4×u8 color，WGSL 端解码 local=pos/2048-8 再 +sectionOrigin-u.cam）、batch.flush() 的 64B 批处理顶点与 15 项状态（texture / cutoff / blend / additive / cull / lit / useLightmap / depthWrite / depthTest / depthEqual / colorWrite / polygonOffset / uvOffset）、renderer.viewProj + lightmap(16×16) + atlas(1024²)；③绘制顺序与引擎逐帧严格一致（cull → drawOpaque 三档 cutoff -1/0.5/0.1 → renderEntities → flush → drawTranslucent → 粒子/天气 → flush），alphaCutoff 用 pipeline-overridable constant 传（同帧多 pass 不互相覆盖），WebGL clip z∈[-w,w] → WebGPU [0,w] 自动 remap；④实体 / 其他玩家 / 第一人称手持 / 选中框全部走同一套 batch 重放与 line-list 线框，不再是灰盒子和 DOM 替身；⑤gl 侧只抑制 3D 阶段的颜色写入（挂 colorMask / clearColor / bindFramebuffer），HUD / 准星 / 快捷栏 / 聊天 / 菜单原样叠在上层；⑥贴图镜像挂 texImage2D / texSubImage2D / texStorage2D（bytesPerRow 按 256 对齐），lightmap 首次非全 0 才允许上传（否则整个世界全黑）；⑦版本锁 CORE_ASSETS 强制 entry-v2.js 与 fy-webgpu.js 全局同版，避免旧副本拿新后端；⑧公告牌换紫檀木纹（#4B2C56/#42254C/#55315F/#3A2044、板缝 #1E1026）+ 暗金回纹内框与四角折角（rgba(232,192,116,.55) / rgba(244,210,138,.66)），内容区改 rgba(28,12,36,.62) + 顶部淡紫渐变；签到天空改暮紫（#0A0726 → #2A1A5C → #5C479E）+ 12 个六角雪晶底纹，雪山改紫调（#463C86 → #2B2462）。沙箱内 requestAdapter() 仍返回 null（装了 mesa-vulkan-drivers + lavapipe 亦无适配器），故除 mock 断言调用链（draw / bufferSize / writeBuffer / indexFormat）外，另写 CPU 软件光栅化脚本回放同一批顶点做画面验收：截图可见连续地形、草地/树干/树叶/石头、雾渐变、亮度正常、无错乱三角形。回归 test_webgpu_engine 23/23、test_webgpu_world 23/23、test_render_backend 52/52、test_author_consistency 59/59、test_author_ui 46/46、test_community_consistency 22/22、test_community_ui 42/42、test_signboard 25/25、test_skins 33/33、test_skins_v2 30/30、test_toy_pack 29/29、test_skill_pack 15/15；build_toy.py 校验扩到 37 项（新增「区块原始顶点直达 GPU」「批处理重放」两条防回退）"
-  },
-  {
-   "version": "2026.11.08.5",
-   "date": "2026-11-08",
-   "text": "帽子改成真正的 3D 不规则模型（不再盖住整颗头）+ 公告牌在面板之上乱浮乱点的问题：用户反馈「帽子把整个头都盖住了，根本不是不规则模型」「公告和签到按钮在论坛大厅/皮肤库等界面仍显示在顶部还能点，导致 UI 错位」。几何与贴图全部改为本项目自绘：①帽子：旧实现把帽子像素涂进 64×64 皮肤第二层头的六个面（那张图正好是整张脸），于是无论什么帽子都像戴了个头盔。改为多盒子 3D 模型——苔岩兜帽＝帽檐 14×1×14（y=5）+ 帽冠 8×4×8（y=6，inflate .65，顶面 8×8 螺旋编织、第二行 #8A1E1E/#701515 帽带、双色棋盘 #ECBF57/#D8B45E），紫檀礼冠＝帽檐 12×1×12（y=8.6）+ 帽冠 7×7×7（y=9.6，#1C1C22 帽身、#9A1A2C/#7A1020 暗红带、#34343F 一侧高光），界碑之冠＝四段 10×2×1、1×2×8 冠带（y=7.5）+ 8 个尖角（y=9.5，四角 1×1×1、四边中点 1×2×1），金 #F2C94C / 亮 #FFE27A / 暗 #C8961E，正面两颗红宝石、两侧绿宝石；另有晶目护额/绒雪角帽/星穹罗盘/晶轨环四顶按同一套几何与配色补齐。实现上把帽子做成引擎 class tt 的独立部件挂到 head 骨骼下（帽冠高过头顶 -8 到 -10），每顶帽子按本引擎 UV 布局烘一张 64×64 贴图（顶面在 u+d、底面在 u+d+w、四侧在下一行），渲染时在 renderPlayer 之后按 head 变换单独画一遍，脸完整露出；②联机不再靠改皮肤：合成皮肤只往 64×64 里没用到的 (56,16) 写 3 字节魔数 F1 48 41 + 1 字节帽子编号，随既有 ee.SkinData / ft.SkinData 广播，对方在 setCustomRemote 时解出编号并画同一套模型（本地/3D 预览直接读 state.hat），切换帽子即时同步、卸下即恢复原始皮肤；③公告牌：层级由 z-index:9998 降到 120（在 #gl/#ui 之上、皮肤库 210 / 论坛 200 / 管理面板 410 之下），并新增全屏面板探测——遍历 position:fixed|absolute、z-index≥200、覆盖视口 ≥30% 的可见元素，命中即 hide() 且不再接收点击；展开中的木牌遇到面板打开会被强制收回，面板关闭后自动回到右上角；④回归：test_community_ui 42/42（C25–C29 改为验证「只写标记像素、脸部 overlay 不动、3D 模型 2 个盒子、预览真的画出帽子」）、test_signboard 25/25（新增 S14a 层级、S14b 皮肤库打开时隐藏且点不到、S14c 关闭恢复、S14d 全屏浮层让位、S14e/f 真实「Java 联机房间」面板开合）、test_community_consistency 22/22、test_skins.py 33/33、test_skins_v2 30/30、test_author_ui 46/46；进世界第三人称实测帽子绘制 18 帧无报错"
-  },
-  {
-   "version": "2026.11.08.4",
-   "date": "2026-11-08",
-   "text": "签到 / 帽子 / 公告 UI 重做 + 帽子并入皮肤库 + 皮肤库全屏：用户要求「重做签到 UI、帽子模型与公告 UI；把帽子合并到皮肤库里面；把皮肤库改为全屏」。全部按本项目自绘实现：①新增 game/assets/fy-checkin.js 签到场景——440×270 逻辑坐标按 k=max(0.82,min(2,屏宽/460,屏高/286)) 随屏缩放，夜空三段渐变 #081230/#1C3266/#3F5E9C + 46 颗星 + 月牙遮罩 + 双层极光 + 雪山雪顶、坡地与 7 级台阶、7 个礼盒（7 组纸/缎带配色、盒盖 -1.15 旋转、蝴蝶结、今日箭头、第 7 天旗）、CHK_PENGUIN 9×8 像素企鹅（k/W/o/r）、70 片飘雪，领取动画四段时序（0.55–0.9 闪晶轨环 / 0.55–1.35 迸射 / 0.65–1.25 贝塞尔飞行 / 1.25–2.05 落点迸射）；②fy-hats.js 帽子图标改为 16×16 rows+pal 自绘像素画（7 顶），未解锁用 grey(c)=round(luma*0.5+20) 灰化，PAINT 三色配方（苔岩兜帽 #ECBF57/#D8B45E/#8A1E1E 棋盘 + 螺旋顶、紫檀礼冠 #1C1C22/#9A1A2C/#34343F、王冠 #F2C94C + 红/绿宝石）；③fy-signboard.js 公告牌换成悬挂木牌——640×480 平铺木纹、4px 一节正/侧交替铁链、NT={fall:340,b1:170,b2:100,grow:220,shrink:120,fly:260} 掉落→展开→收起→飞走全时序、面板 min(w-12,320)×min(h-12,400)、滚动列表与 NEW 标记；④帽子并入皮肤库：标题屏删掉「帽子」按钮（桌面只剩 皮肤/画质引导），皮肤库新增 sk-tabs「皮肤 / 帽子」双页，帽子页 7 顶（含「不戴」）图标网格 + 未解锁徽标，点击 H.set 并 POST /api/cosmetics/wear；⑤皮肤库全屏：#skinPicker 改 fixed;inset:0，100vw×100vh 三段式 flex（106px 标签栏 + 弹性卡片区 + min(38vw,420px) 3D 预览），@media(max-width:640px) 收为 72px 卡片 / 34vw 预览。回归 test_community_ui 41/41（C9/C11 三按钮、C22/C23 帽子页）、test_signboard 19/19（S11/S12 全屏、S15 签到场景 7 项）、test_community_consistency 22/22（新增 fy-checkin 副本断言）、test_skins_v2 30/30、test_author_ui 46/46；8 份模块副本字节级一致；build_toy.py 校验扩到 35 项（含签到场景常量/帽子像素画/公告时序）"
-  },
-  {
-   "version": "2026.11.08.3",
-   "date": "2026-11-08",
-   "text": "修复「签到用不了」：①未登录 / 登录态失效时签到按钮被 disabled，点击毫无反应 → 改为可点，文案「登录后即可签到 · 点击登录」/「登录已失效 · 点击重新登录」，点击即关面板并拉起账号登录；/api/checkin/claim 返回 401 或「请先登录」时自动清掉本地过期 mpx-token/mpx-account 再引导重登，不再反复失败；②公告牌主循环依赖 window.__game，而它由启动函数最后一步才赋值——游戏加载中 / WebGL2 创建失败 / 启动卡住时公告牌整块 display:none，签到的唯一入口随之消失 → 新增 ghostGame() 用 #ui 画布兜底定位，引擎未就绪也照常显示并可点开签到；③修 claim 成功后 info 先置空导致 catalog 丢失（帽子衣柜预览短暂空白）。新增 C8b/C8c 两条防回退断言（test_community_ui 41/41）、test_signboard 19/19、test_community_consistency 20/20、test_author_ui 46/46 全过；8 份模块副本字节级一致，静态资源 no-cache 已热更新"
-  },
-  {
-   "version": "2026.11.08.2",
-   "date": "2026-11-08",
-   "text": "签到与公告牌移到右上角，材质与动画重做：用户要求「签到和公告牌都放在右上角，材质与动画要精致；画质引导放到主界面皮肤按钮下方」。①新增 game/assets/fy-signboard.js：右上角悬挂式公告牌，逐帧 2D canvas 绘制，自绘材质与动画 —— 深色橡木横板（16×16 程序化木纹平铺：四行板、近黑板缝、木纹斑点）+ 深边 #140A04 + 内侧暗描边 + 顶部 1px 高光 + 两个铁链挂点 #2A2D34；两条铁链自屏幕顶垂下，4px 一节、正/侧链环交替（#9AA2B3/#4B505C/#5E6574/#A9B1C1）；整块牌子绕链顶摆动 ang = sin(t·2π/3.4)·(有未读?0.06:0.022) + 未读时 sin(t·2π/1.3)·0.01；有未读公告时亮起 5 层金色脉冲光晕 0.55+0.45·sin(t·2π/1.4) 并挂红色「!」徽标；下方 4px 是同材质签到小牌，可签到时右上角脉动红点（0.75+0.25·sin(now/260)）。三档位置适配（宽屏贴顶 26、中屏短链 96、竖屏收起宽度 104），只在标题屏显示，面板打开时自动让位，进世界后隐藏。②标题屏按钮重排：画质引导留在「皮肤」正下方（e-100 列 · r(7) 行），帽子移到画质引导右侧同一行；「更新日志 / 签到」不再占用按钮行。③读过即写 fy-log-seen，未读光晕/徽标自动熄灭。新增 tests/test_signboard.py(19/19) 覆盖材质像素（棕色 17278 / 金属灰 884 / 徽标红 674）、摆动两帧差异、点击打开两个面板、手机档位；test_community_ui.py 39/39、test_community_consistency.py 20/20（K7/K8 扩到 4 个模块、新增 BUNDLE_BAN 断言）、test_author_ui.py 46/46、test_author_consistency.py 58/58、test_render_backend.py 52/52、test_webgpu_world.py 23/23、test_webgpu_engine.py 23/23、画质 23/23+39/39+38/38、全屏 12/12、账号 33/33、皮肤 30/30、作者服务端 29/29、社区服务端 27/27、房间目录 51/51、test_relay.js 全过；build_toy.py 校验扩到 32 项（含公告牌木纹/铁链/摆动/光晕）。8 份 fy-signboard.js 字节级一致，Toy 源码 zip(7.4MB, 零 README) 与技能包 zip(8.1MB) 重打；线上静态资源已生效（/assets/fy-signboard.js 200、index 已引入），前端改动无需重启服务"
-  },
-  {
-   "version": "2026.11.08.1",
-   "date": "2026-11-08",
-   "text": "WebGPU 从「覆盖式地形演示」升级为「可游玩的渲染引擎」+ F3 帧时间图：用户要求把 WebGPU 当作可正常游玩的渲染引擎。根因：旧版 WebGPU 覆盖并隐藏原 WebGL canvas，而引擎的准星/快捷栏/血量/触摸摇杆/菜单全部画在该 canvas 上 → 只能看地形、不能游玩。①game/assets/fy-webgpu.js 重写为完整 3D 引擎：WGSL 程序化天空（渐变/日月/云带/雨，随 dayTime 与转头变化）+ 真实区块几何（保留 world.upload 截获与 1024² 真实图集）+ 实体/其他玩家体素模型（decodeEntities）+ 准星选中框（decodeOutline，12 边线框）+ 名字牌 + 第一人称手持物品；②分层合成：运行时挂接 gl.clearColor/gl.colorMask/gl.bindFramebuffer 并包装 renderer.render，仅在 3D 阶段且绑定默认帧缓冲时强制清屏透明 + 不写颜色，返回后恢复，于是原版全部 HUD/UI 原样叠在 WebGPU 画面之上；原 this.render(r) 恒不短路（相机/区块/实体动画/HUD 状态实时）；③菜单/暂停打开时让位、Esc 与 HUD 按钮一键退出、代际令牌防复活；WebGL 上下文非 alpha 时自动降级为覆盖模式 + DOM 极简 HUD（准星/快捷栏/生命饥饿/手持），绝不白屏；④新增 F3 帧时间图：HUD 点击展开近 90 帧帧时间柱状图 + 16.7ms 基准线 + quad/实体/分辨率统计。签到/公告/伙伴/披风/全景图/命令系统等需服务端或大改 UI，留待后续按优先级接入。新增 patch_webgpu_engine.py（7 副本字节级同步 + 16 项能力防回退）、tests/test_webgpu_engine.py(23/23)；回归 test_webgpu_world.py 23/23、test_author_ui.py 46/46、test_render_backend.py 52/52、test_author_consistency.py 58/58（副本数 6→7，补齐技能包交付目录缺失的 fy-webgpu.js）、Toy 29/29、技能包 15/15、画质 23/23+39/39+38/38、全屏 12/12、账号 33/33、皮肤 30/30、房间目录 51/51、作者服务端 29/29、test_relay.js 全过；build_toy.py 校验扩到 23 项。Toy 源码 zip(7.3MB, 零 README) 与技能包 zip(8.0MB) 重打，线上静态资源已生效（/assets/fy-webgpu.js 命中新引擎 marker）。已知边界：沙箱 requestAdapter 仍为 NO_ADAPTER，真实 GPU 画面未肉眼验收；实体为简化体素模型（非原版皮肤模型）、粒子/天气/破坏裂纹/第三人称自模型暂由原版 UI 之外的层处理，不影响完整游玩"
-  },
-  {
-   "version": "2026.11.07.6",
-   "date": "2026-11-07",
-   "text": "画质设置整理归纳 + WebGPU 随时可退出：①视频设置重排为「① 推荐·自动优化 / ② 手动·锁定画质档位 / ③ 高级·极低配与渲染方式 / ④ 显示·画面与效果」四组，附大白话说明，保留全部历史 marker 与回归断言；②修复切换 WebGPU 后「退不出来」——根因是覆盖 canvas 未设 pointer-events:none 吃掉触摸/鼠标、打开菜单时原 canvas 仍被 visibility:hidden 隐藏导致全部游戏 UI 不可见、动态 import 晚到会让已废弃后端「复活」。修复：输入穿透、菜单打开时 WebGPU canvas 让位（仍逐帧更新真实世界与相机，不冻结）、HUD 常驻「切换渲染方式」按钮、Esc 一键退出、generation token + renderFrame 兜底销毁；回归 test_render_backend.py 52/52、test_webgpu_world.py 23/23、画质 39/39+38/38+23/23、test_fullscreen.py 12/12。"
-  },
-  {
-   "version": "2026.11.07.5",
-   "date": "2026-11-07",
-   "text": "WebGPU 从\"演示方块场景\"改为渲染「游戏真实世界几何」：用户要求「必须要真正」。实测引擎运行时可拿到 world.meshes（52 区块 / 3 万 quad 真实网格）、renderer.viewProj（实时相机矩阵）、world.cullCamera、game.atlas.pixels（1024² RGBA 真实方块图集）、world.upload()（chunk 原始顶点缓冲）。重写 assets/fy-webgpu.js：①包装 world.upload 截获每区块 layers（16B/顶点：3×uint16 pos / 2×uint8 light / 2×uint16 UV / 4×uint8 color），复制防 worker detach，触发 remeshAll() 补齐已加载区块；②导出纯函数 decodeWorld() 解出世界坐标 + UV + 顶点色，合并成单一 VBO/IBO（quad 索引 0,1,2,0,2,3），仅在 meshRevision 变化时重建；③WGSL 着色器 p = worldPos - cam; clip = viewProj·p，采样真实图集 + 顶点色 + 雾；④remapDepth() 自适应 WebGL [-1,1]→WebGPU [0,1] 深度，实测引擎 quick 模式本身已是 0..1 故保持不变。关键修正：renderFrame 由「短路替换原 render」改为恒放行不短路——短路会让 viewProj/cullCamera 冻结在最后一帧、玩家转头画面不动；现在原 this.render(r) 每帧照常执行，WebGPU 仅用独立 canvas 覆盖显示，相机/网格实时同步，回退无缝。新增 tests/webgpu_mock.js（伪造 device 记录 create/draw/writeBuffer/writeTexture）与 tests/test_webgpu_world.py（23/23：mock 下跑通 create→attach→截获 upload→decodeWorld→drawIndexed，实测提交 111786 索引 = 18631 quad×6、顶点缓冲 2384768B = 74524 顶点×32B、索引缓冲 447144B 精确吻合、图集 1024×1024×4=4194304B 与 game.atlas 一致、uniform 前 16 float 与引擎 viewProj 逐值相等、转头后相机矩阵跟随变化、切回标准 upload 恢复/canvas 移除）。8 份 entry-v2.js + 8 份 fy-webgpu.js 全点同步、ESM 语法全过、补丁幂等；build_toy.py 加「真实世界几何 / renderFrame 不短路」两条防回退校验（12 项全过）。回归：新增 23/23、test_render_backend.py 52/52、3 套画质 39/39+38/38+23/23、Toy 29/29、test_rooms_dir.js 51/51；全量 34 个 Python 测试 32 通过，2 个既有失败经 A/B 对照确认与本次无关（教程陈旧断言 / 端口竞争，单独重跑通过）。Toy 源码 zip / 技能包 zip / 发布副本全部重打同步。已知边界：沙箱无 WebGPU adapter，真机画面用 mock device 验证全链路但未在真实 GPU 上肉眼验收；0~2 档仍走原 WebGL2，WebGPU 为可选实验后端"
-  },
-  {
-   "version": "2026.11.07.4",
-   "date": "2026-11-07",
-   "text": "0.5 档画质 + 渲染方式选择 + WebGPU 渲染后端 + 移动端流畅度（patch_render_backend.py 单脚本收口，同步 5 份 entry-v2.js）：①0.5 档画质——独立于既有 6 档 ladder（测试硬断言 6 档/45 帧不破），锁 30 帧、视距 2、分辨率 .35、全关特效与离屏后处理，极低配/无 GPU 软件渲染亦可稳 30 帧；②渲染方式可选——标准 / 低开销 / 软件极简 / WebGPU 四选一，前三条是同一 WebGL2 引擎内真实生效的参数路径（关 EASU/RCAS 全屏 pass、降 DPR、降 mipmap），HUD 实时显示；③WebGPU 作为渲染后端——独立 assets/fy-webgpu.js（自带 WGSL 着色器 + 实例化立方体 + 独立 canvas），仅在用户主动选择且浏览器支持时动态 import，未就绪/失败自动回退原 WebGL2 渲染，原渲染器代码一行未改；④移动端优化——resize 节流（250ms/最多延迟 30 帧）、DPR 钳制、避免掉帧时反复重建 FBO；⑤跨刷新安全——覆盖值用 mc.options.fybak 备份，并针对引擎 Oz(n,cb) 先 saveOptions() 再回调的时序主动回写，修复「关闭后刷新画质被污染」隐患（A/B 复现确认）。新增 tests/test_render_backend.py（52/52，含 WebGPU NO_ADAPTER 回退链路与跨刷新断言）；回归 31 个 Python 测试 + test_rooms_dir.js 51/51 全绿（2 个既有失败经 A/B 对照确认与本次无关：test_tutorial_menu.py 为 mp-ui 改版后陈旧断言、test_stray_frame.py 为 8904 端口竞争，单独重跑通过）。build_toy.py 串联校验并剔除重建带回的 README；Toy 包/源码 zip/发布副本三处同步为 48 文件、零 README、零平台字样、含新模块"
-  },
-  {
-   "version": "2026.11.07.3",
-   "date": "2026-11-07",
-   "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连沙箱）：用户要求「把方域纪元接入哔哩哔哩 toy，申请调用账户功能，联机服务器还是连上这个沙箱」，并附 toy-js-sdk-abilities.md / toy.d.ts。先装好 Toy CLI（v0.6.5）并完成 OAuth 登录。实现：build_toy.py 生成独立发布包 方域纪元-Toy/（48 文件 / 15.1 MB，不改原项目）——①index.html 引入 toy-sdk.js + toy-bridge.js，页面自带 CSP（原 connect-src 只有蚂蚁系域名的允许列表）放行 s1.hdslb.com/*.bilibili.com/沙箱 wss+https；②entry-v2.js/entry-BnTeGC8A.js/mp-ui.js 三处 WebSocket 构造改为优先 window.__FY_RELAY_HOST__（Toy 为 https → 固定 wss），两处邀请链接由 location.origin 改为当前页面 URL（Toy 在 /toy/<slug>/ 子路径）；③关键补全：排查发现 mp-ui.js 13 个同源 /api/...（房间目录/账号/好友/论坛/聊天）与 room-deeplink.js 的 /qr 在 Toy 域名下会打到 bilibili 全 404，故桥接层集中重写根绝对路径到沙箱绝对地址（包内相对资源不动），并由 patch_toy_cors.py 给 server.js 的 serveStatic 补 CORS 头 + OPTIONS 预检 204（纯附加，WebSocket 走独立 upgrade 不受影响，独立端口 3904 实测 OPTIONS 204 / Allow-Origin:* / GET /api/rooms 200 / wss 101）；④账户功能：window.__fyToy 封装 isSupport('getUserProfile') + 用户手势触发的 getUserProfile()，B站 昵称按 ^[A-Za-z0-9_]{3,16}$ 清洗、不合规用 toyOpenId FNV-1a 派生 Bili_xxxxxxxx，写入 mpx-name/mc-mp-name，toyOpenId 不写日志；像素风账户角标，非 Toy 环境降级游客。能力申请：toy CLI 无 ability/permission/apply 命令，申请在创作中心网页端、结果走 toy notify --category 2；实测预览页 isSupport('getUserProfile') 已为 true，当前即可直接用。新增 tests/test_toy_pack.py（29/29，含 Playwright 路由拦截 Toy SDK 验证 getUserProfile 调用→中文昵称安全映射→昵称落盘）。发布按官方两段式：仅跑 toy create --json（不带 --yes）生成预览 https://www.bilibili.com/toy/preview/author_Z6fV6e1L/index.html，未提交审核（待用户确认）。真机验证：预览页外壳 + www.bilibilitoy.com iframe、window.toy 真实存在、跨域 wss 到沙箱 open 成功、CSP 放行生效、游戏 canvas 与账户角标均渲染；跨站 fetch('/api/rooms') 被 CORS 拦因公网 3000 仍是旧进程，备好 restart_server_cors.sh 一键重启（联机 WebSocket 不受 CORS 限制，不重启也能联机）。原项目 game/、4 份 build bundle、技能包 runtime 零改动"
-  },
-  {
-   "version": "2026.11.07.2",
-   "date": "2026-11-07",
-   "text": "重制 AI 陪玩技能包 2.0（自包含网站运行时）：用户反馈「AI 有时会说没有 server.js 之类的文件」。根因是旧技能包只带薄客户端，却让 AI 执行 python3 agent.py --server <站点地址> 并假设工作区存在 方块世界-联机版/ 项目（含 server.js / agent.py / ai-bridge.js），且线上站点地址只写在仓库 README、技能包里只字未提，端口示例还停留在过时的 8902。重制后：skills/方域纪元-AI陪玩/ 自带 runtime/ 精简网站运行时（server.js + forum.js + build/win-app/account.js + bridge/gate-tunnel.js + 完整 game/ 静态资源 + ws/qrcode 依赖闭包共 30 包，约 18 MB / zip 压缩后 7.89 MB），隔离目录实测可独立启动（首页 200、entry-v2.js 4.4 MB、/__mp WebSocket 101，gate-runner.js 缺失自动跳过不影响网页联机）；新增 scripts/bootstrap.py（check/serve/play/stop，线上优先、不可达自动本地，stop 会补 SIGKILL 因为 server.js 捕获 SIGTERM 只置标志不退出）、路径自解析版 scripts/agent.py（资源按 环境变量→runtime→scripts 平铺→工作区项目 顺序查找，默认站点改为线上）与平铺的 ai-bridge.js/gl_stub.js；重写 SKILL.md（第 0 节直接列出每个文件的确切位置并明确「严禁回答没有 server.js」，消除全部 <占位符> 与 8902）、新增 STARTUP.md（进入网站三条路径、server.js 启动/环境变量/健康检查/停止坑/排错 Q&A）、补齐 LANGUAGES.md；更新 skills-pack-README.md 并重打 方域纪元-技能包.zip（384 文件）。新增 tests/test_skill_pack.py（15/15：文件清单、语法、无占位符、隔离副本不引用工作区、无 runtime 时回退、隔离启动 server.js + WebSocket 握手）。三处（项目源 / 已安装 ~/.codebuddy/skills/ / zip）关键文件 md5 完全一致，线上 3000 主服务未受影响"
-  },
-  {
-   "version": "2026.11.07.1",
-   "date": "2026-11-07",
-   "text": "修复标题屏皮肤 3D 预览全黑：用户反馈「皮肤 3D 模型是黑的」。根因是实体片元着色器 c.rgb *= texture(u_lightmap, v_lm).rgb（jAe.state() 默认 useLightmap:!0），而 class FJ(renderer.batch) 的 lightmap 初值 null，只在进世界后由 renderEntities 赋 this.lightmap.texture；标题屏复用引擎 class kBe 离屏 FBO 渲染时 TEXTURE1 未绑定 → 采样黑色 → 整个模型 ×0 全黑（物品栏小人不黑正是因已进世界）。此前 tests/gl_stub.js 的 readPixels 恒填固定蓝色、测试只断言 canvas 尺寸（240×320），从未覆盖像素内容，故 30/30 全过却漏掉此问题。修复：patch_skins_v2.py 的 __skinPreview.get() 新增 ensureLightmap()，渲染前 if(!x.lightmap) 补一张全白 16×16 lightmap（Ge(gl,16,16,全255)），渲染后 x.lightmap=sv.lm 恢复原值不污染主渲染；进世界后自带 lightmap 则完全不介入。同时增强 gl_stub.js：__glStubLightmapMode 忠实模拟 u_lightmap 采样（TEXTURE1 空→readPixels 输出全黑），默认行为不变不影响既有回归；新增 activeTexture/texImage2D/按纹理单元记录绑定。新增 tests/test_skins_3d_light.py（8/8）：用 Playwright 请求拦截分别加载修复前(/tmp/fy-backup6)/修复后 bundle 做像素对照——修复前 76800 像素全黑/TEXTURE1 未绑定/无全白上传，修复后 76800 像素全彩色/TEXTURE1 已绑定/上传全白 16×16/渲染后恢复 null/仍 240×320 无报错。4 份 bundle 干净基线重放、幂等、ESM 语法、marker、md5 校验通过；全量回归无退化"
-  },
-  {
-   "version": "2026.11.07",
-   "date": "2026-11-07",
-   "text": "皮肤库 2.0：可视化皮肤面板 + 自定义皮肤上传 + 联机全量同步（patch_skins_v2.py 单脚本收口，同步 4 份 entry-v2.js）：按用户反馈把 1.0「逐个调的枚举界面」整体换成可视化选择——①主界面「皮肤」按钮移到「教程」正下方（桌面标题屏行距改 7 行、Android 变体整段重排，均不超屏）；②新面板 window.__skinPicker（注入 bundle 顶层，不改 4 份内容不一致的 mp-ui.js/css）：左侧 2D 网格为纯 <canvas> 预览卡片（全部纯图、无任何皮肤名，1.0 的「苍穹/星砂/守望/默认皮肤」艺名彻底删除），点卡片直接选中；右侧 3D 可旋转预览复用引擎原生 class kBe 离屏 FBO + readPixels（标题屏无 g.player，改用 new pt() 造原型 + Object.defineProperties 锁朝向 + Proxy 兜底补齐 renderPlayer 所需字段，实测返回真实 240×320 canvas）；③支持上传 64×64 PNG 自定义皮肤（解码 16384B RGBA / base64 约 21KB，无需分块即可过 320KB guest→host 上限），持久化 mc.skins.custom.v1，可删除、非 64×64 拒绝；④联机同步给房间所有人：新增 ee.SkinData(22) / ft.SkinData(47)（校验 Z6(24576)）、皮肤索引上限 Oe(0,3)→Oe(0,1023)、broadcastSkinData / onGuestSkinData，新 guest 加入时 onGuestSkin 补发全量自定义皮肤表（含 host 自己）；本地身份用可注入、可缓存的 setLocalUuid / lu 加固，消除对 window.__game.player 时序的依赖；⑤原 7 个部件开关 + 主手收进面板底部折叠区，复用原 opts 键；Esc / 点遮罩 / 「完成」关闭并释放指针锁。bridge/javagate.js（未知帧 default→ignored++）、server.js、Java jar 零改动。新增 tests/test_skins_v2.py（30/30）、更新 tests/test_skins.py（33/33）；回归 test_super_smooth.py 39/39、test_super_smooth_auto.py 38/38、test_custom_quality.py 23/23、test_fullscreen.py 12/12、标题屏 21/21、test_ui.py、test_rooms_dir.js 51/51；4 份 bundle ESM 语法 + marker + md5 校验通过，幂等重放全跳过，本地 3000 服务热更新 md5 与本地一致。已知既有陈旧项（与本次无关）：verify_tutorial_ui.py / test_tutorial_menu.py 仍断言 11-01 教程改版前的旧 DOM（该 harness 不加载 entry-v2.js），test_relay.js 首页断言未考虑 gzip"
-  },
-  {
-   "version": "2026.11.06.1",
-   "date": "2026-11-06",
-   "text": "新增自定义画质 / 内置皮肤（联机互见）/ 浏览器全屏：三个可重放幂等补丁同步 4 份 entry-v2.js（Android 标题屏用独立锚点）。①「自定义画质」默认关闭，打开后「画质档位」控件才可用，可手动锁定 1~6 档、不受设备 ceiling 限制，开启期间暂停自动 45 帧闭环，关闭复用 ssbak 完整恢复原画质并补一次 saveOptions() 防刷新残留；②3 张 64×64 RGBA PNG（game/assets/skins/1..3.png）由补丁转 base64 内联（atob 同步解码），主界面新增原版 Ht 灰钮「皮肤」→ 原版皮肤设置屏「内置皮肤」枚举（默认 / 苍穹 / 星砂 / 守望），默认皮肤逐字节保留；联机互见靠新增 ee.Skin(21) / ft.Skin(46) 两条轻量消息 + jAe.skinFor(entity) 按 uuid 分发 4 张预建贴图（GUI 假实体回退默认），完全不动 Hello / AddPlayer / L7t，故 bridge/javagate.js（未知帧 default→ignored++）、server.js 零改动，Java 互通不受影响；③视频设置屏加「全屏 / 退出全屏」灰钮，复用 F11 抽成的 window.__toggleFullscreen()，全屏属会话态不做 opts 持久化。新增 tests/test_custom_quality.py(23/23)、test_skins.py(29/29)、test_fullscreen.py(12/12)；回归 test_super_smooth.py 39/39、test_super_smooth_auto.py 38/38、标题屏 21/21、test_rooms_dir.js 51/51，4 份 bundle ESM 语法 + md5 校验通过"
-  },
-  {
-   "version": "2026.11.06",
-   "date": "2026-11-06",
-   "text": "超级流畅模式升级为设备自适应 + 45 FPS 闭环：原实现一刀切把画质压到最低固定值，且 renderBudget 实际只守约 40 FPS。新增 window.__ssTuner（patch_super_smooth_auto.py，6 处幂等锚点同步 4 份 entry-v2.js）：①按 CPU 核数 / 内存 / DPR / 移动端 / WebGL 上限自动分低·中·高三档，决定起始档位与可上探上限（0/2、1/4、2/5）；②6 档画质阶梯（渲染距离 4→12、分辨率 .55→1.0、光影/云层/粒子逐步放开），数值以 ssbak 原值封顶且绝不回写；③以累计帧时间驱动的 45 FPS 闭环（EMA + p75 窗口 + [19,26]ms 滞回 + 4s/8s 冷却 + 升档观察期回退锁 ceiling），与全局 renderBudget.pressure 按时间尺度分离、互不重复降档；④ssApply() 静态预设一字未改、active 仅由 inWorld && spawned && !screen && !hidden 门控下的 tick() 置位，故 39 项既有回归全过；⑤设置项显示「N/6 档 · 目标 45」、性能 HUD 显示实时 FPS/档位、选项说明改为自适应文案。新增 tests/test_super_smooth_auto.py（38/38）；回归 test_super_smooth.py 39/39、标题屏冒烟 21/21，4 份 bundle ESM 语法校验通过"
-  },
-  {
-   "version": "2026.10.24.7",
-   "date": "2026-10-25",
-   "text": "修复天空盒面序「顺序不对」：旧表套标准 GL cubemap 公式，与源图实际相邻关系矛盾（−Z 右侧不可能是 +X）⇒ 山谷被两道石墙夹住。改为约束求解：放置 = (法向 n, 面内 u 轴 es, 面内 v 轴 et)，et=n×es 右手系，共 24 种放置回溯搜索，相邻面沿共享棱取 96 个 3D 点两边投影比色——真实棱误差 0.02~8.57、非相邻棱 22.8~24.1 干净分离，解唯一（差整体旋转）。定案：环 0→1→2→3 = +X→+Z→−X→−Z，f4=+Y 天空（61% 蓝天像素）、f5=−Y 地面；平面兜底图 title-bg.jpg 与图集用同一张表重建；新增 12 条共享棱连续性断言；事故修复：补丁内容变更后重跑因锚点仍存在而重复插入 loadSkyAtlas/renderSkyBox，JS 类中靠后定义覆盖新版（线上静默运行旧面序，而所有 marker 计数仍为 1）——已外科手术删除旧块 + patch_fix2.py 加 legacy 防重入守卫 + 测试新增「类方法不得重复定义」断言（S2-9）；端到端校验：拦截引擎真实 bufferData 顶点 == 求解表，用引擎 viewProj 软光栅化与独立光线投射渲染平均差 0.00/255"
-  },
-  {
-   "version": "2026.10.24.6",
-   "date": "2026-10-24",
-   "text": "主界面背景改为原版立方体天空盒：用户反馈平面全景「多了好多张曲形的多余图片」——平面 cover 压图把靠近相机的巨兽/石塔拉成两块贴上去的侧景。改为六面 1024² 贴立方体内壁（assets/title-pan.jpg 3072×2048 图集 0.92MB，六格=原版 panorama_0..5），相机在立方体中心只旋转不平移，每面保持原始 90° 透视，远近关系正确 ⇒ 不再有贴片感；fovH 115° 按屏幕比例换算并钳制 50~92°，yaw 280° 起步 1.2°/s 缓慢环绕 + ±1.5° 轻摆；build/make-pan-atlas.py 生成图集，面序沿用边缘像素匹配结论（0→1→2→3 + 4上 +5下，误差 0.06~9.2）；新增 tests/test_title_sky.py（20 项）；圆柱模式 u 环绕 2 圈改 1 圈（消除镜像重复）；保留 mc.titlebg.mode=flat（平面图）/=3d（圆柱）/on=0（动态天空）"
-  },
-  {
-   "version": "2026.10.24.5",
-   "date": "2026-10-24",
-   "text": "修复原版全景错位：±45° 范围内对角方向的主轴是 Y，会采到上/下面（而上下面的面内朝向未知）→ 画面上下出现菱形错位区；改为 ±34° 纯四侧面重投影（4096×774, 0.48MB），并在 build/make-panorama.py 加 assert y_cnt==0 防止复发；四侧环序由边缘像素匹配定案（0→1→2→3，匹配误差 11.1 vs 次优 96.5），不再依赖肉眼判断"
-  },
-  {
-   "version": "2026.10.24.4",
-   "date": "2026-10-24",
-   "text": "换用 经典原版 1.21.8 主菜单全景：官方六面 cubemap（vanilla-panorama-1.21.8.zip）重投影为 4096×1024 等距柱状全景（纬度 ±45°，JPEG 0.64MB），平面滚动 cover 自适应填满屏幕，滚动速度 0.006→0.002/s；新增 build/make-panorama.py 与 assets-src/vanilla-panorama/ 六面源图，面序经接缝连续性验证（0=北/1=东/2=南/3=西/4=上/5=下，v 不翻转）"
-  },
-  {
-   "version": "2026.10.24.3",
-   "date": "2026-10-24",
-   "text": "应用户要求改为平面滚动：移除默认 3D 圆柱环绕，改为全屏平面贴图 + cover 自适应（uvScale=min(1,S/I)/min(1,I/S)，任何屏幕比例都填满、不变形、不留边）+ 水平循环滚动（0.006/s，约 167 秒一幅，MIRRORED_REPEAT 镜像无缝）——滚动一周即可看完整幅风景；mc.titlebg.roll=0 停止滚动，mc.titlebg.mode=3d 保留圆柱 3D 模式可选"
-  },
-  {
-   "version": "2026.10.24.2",
-   "date": "2026-10-24",
-   "text": "按反馈修正 3D 全景观感：①方向修正确立（圆柱底部顶点 uv.v 原为 0，而纹理 v=0 是图片顶部 ⇒ 画面上下颠倒；静态 quad 同样修正）；②按原图比例消除垂直拉伸（圆柱高改由 πR×bgH/bgW 计算，原来固定 H=24 把 2:1 图拉了 27%）；③减速反向（6°/s → 1.2°/s 反向环绕，pitch 摆动 ±5° → ±2.5° 周期 157s）；④画面更满（垂直 fov 70→60，相机基准下俯 6° 使地形占屏 59%、天空 41%）；新增 6 条源码级观感断言（正立/比例/反向/速度/fov）锁死参数"
-  },
-  {
-   "version": "2026.10.24.1",
-   "date": "2026-10-24",
-   "text": "应用户要求：把指定风景图做成 3D 全景滚动背景——图片贴在圆柱内壁（R=12/H=24/64 段），相机在中心以 6°/s 环绕 + ±5° 俯仰轻摆，零生成零等待；素材修复：原图两块白色未渲染区已用纯天空区镜像重建、地形带裁切重构为 1024×512 标准 2:1 全景（无白块无接缝线），MIRRORED_REPEAT 180° 镜像拼接无缝环绕；保留三档可逆开关（roll=0 静态封面 / titlebg.on=0 动态天空 / panorama.on=1 引擎全景）；着色器创建全程 try/catch 兜底；离线 numpy 复算圆柱投影做构图校验（横屏天空 50%、竖屏 56%）"
-  },
-  {
-   "version": "2026.10.24",
-   "date": "2026-10-24",
-   "text": "修复真机（Android Chrome）标题屏背景图着色器编译失败致游戏无法启动：GLSL 语句补分号（titlebg VS/FS 各缺一个 ;，沙箱 WebGL 桩不编译着色器故本地全绿真机即崩）；renderImage 增加着色器创建 try/catch 兜底（失败清 bgTex 回退动态天空，不再中断启动流程）；顺带修复 __PAN_VS/__PAN_FS 同样缺分号（全景路径外层有 try 故仅静默回退天空，真机全景从未真正渲染）；新增 tests/test_shader_compile.py：glslangValidator 对 bundle 全部 29 个 GLSL ES 3.00 源码真编译回归"
-  },
-  {
-   "version": "2026.10.23.2",
-   "date": "2026-10-23",
-   "text": "应用户要求：以指定风景图作为主界面背景（assets/title-bg.png 1024×768，后台异步加载不阻塞启动，封面适配 uv 裁切不变形，就绪前动态天空兜底）；保留可逆开关：mc.titlebg.on=0 回退动态天空、mc.panorama.on=1 恢复滚动全景；图片加载修复 createImageBitmap close 后宽高归零导致 uv NaN 的问题"
-  },
-  {
-   "version": "2026.10.23.1",
-   "date": "2026-10-23",
-   "text": "应用户要求：主界面默认关闭滚动全景（进游戏零等待，标题屏改动态天空背景），全景能力保留并加可逆开关 localStorage mc.panorama.on=1（开启后生成+IndexedDB 六面 PNG 缓存，二次启动 0.2s 就绪，看门狗 30s→60s，遮罩加「点击跳过等待」）；根治网页容器导出/导入卡死：根因为 base.js 桥接 postMessage 无人应答致 Promise 永不 settle，现桥接 6s 超时→标记损坏（mc.lgFile.v1）→<a download> 兜底，脱离手势时提示「请再次点击」，启动探针预标记；导出/导入阶段文案改为「正在保存文件…」/「正在导入世界…」"
-  },
-  {
-   "version": "2026.10.23",
-   "date": "2026-10-22",
-   "text": "存档导出/导入（手机端与应用端均弹文件选择）；主界面滚动全景背景（后台生成113区块+六面FBO捕获+启动进度遮罩+30s看门狗兜底）；修复标题屏偶发闪烁旧品牌字样（logo注册门控+品牌统一为方域纪元）；新增超级流畅画质选项（低配设备保45帧，默认关闭）"
-  },
-  {
-   "version": "2026.10.22",
-   "date": "2026-10-22",
-   "text": "修复退出登录后重新打开账号面板会刷新整个游戏的问题：就地恢复登录表单并切回登录模式，刷新会导致游戏中断；同时回滚引擎入口文件至 2026.10.21.1 良好版本"
-  },
-  {
-   "version": "2026.10.21.1",
-   "date": "2026-10-21",
-   "text": "修复 npm start 入口（根 server.js）缺少账号/好友 API 路由导致网页端登录报'服务端响应异常'；HTML 响应时提示明确化为'当前服务器未提供账号服务'"
-  },
-  {
-   "version": "2026.10.21",
-   "date": "2026-10-20",
-   "text": "账号/好友/邀请系统上线（注册登录、好友搜索添加、在线状态、房间邀请码弹窗）；修复七项实测问题：①登录后账号面板可再进入②好友搜索框可点击输入③已登录好友面板无登录按钮残留④账号/好友面板显示本人编号+复制按钮⑤设置屏邀请对话框不再闪现（根因：服务端token未持久化，重启即失效被静默登出）⑥多人游戏支持中文用户名⑦加入游戏默认名取账号用户名"
-  },
-  {
-   "version": "2026.10.19.1",
-   "date": "2026-10-19",
-   "text": "论坛大厅恢复全屏，按钮改用与单人/多人模式界面同款的引擎灰钮设计；修复 Windows 版启动闪退（端口占用自动顺延+异常弹窗+启动日志）"
-  },
-  {
-   "version": "2026.10.19",
-   "date": "2026-10-19",
-   "text": "修复手机版黑屏（WebViewAssetLoader 本地虚拟源加载，根治 file:// CORS 拦截）；新增启动图标（自适应+传统全密度）"
-  },
-  {
-   "version": "2026.10.18.3",
-   "date": "2026-10-18",
-   "text": "论坛大厅尺寸减小 30%；版本号改为日期记数法"
-  },
-  {
-   "version": "2026.10.18.2",
-   "date": "2026-10-18",
-   "text": "恢复中文 give/enchant 指令（联机增强补丁）"
-  },
-  {
-   "version": "2026.10.18.1",
-   "date": "2026-10-18",
-   "text": "撤销语言选择功能，恢复纯简体中文版"
-  },
-  {
-   "version": "2026.10.17",
-   "date": "2026-10-17",
-   "text": "多语言系统（简体/繁體/English/文言文）——已撤销"
-  }
- ]
+  "title": "更新日志",
+  "subtitle": "方域纪元 · 每一次改动都记在这里",
+  "generatedFrom": "VERSIONS.md",
+  "latest": "2026.12.12.25",
+  "count": 94,
+  "entries": [
+    {
+      "version": "2026.12.12.25",
+      "date": "2026-12-12",
+      "text": "新增「我的模组」：你可以把自己写的模组上传到账号私有空间，随时安装到自己的游戏里，也能分享给同房间的玩家（不会出现在公共广场）。另外枪械模组（手枪/步枪/霰弹枪 + 子弹 + 枪钢合成）已经上架模组广场，右键就能开火，去模组广场安装后到模组列表勾选启用即可。"
+    },
+    {
+      "version": "2026.12.12.23",
+      "date": "2026-12-12",
+      "text": "把教程、每日签到、公告（更新日志）放进了主界面的「更多选项」里，改成和「单人游戏」一样的原生按钮，不再用会到处乱飘的悬浮按钮。之前公告/签到按钮有时找不到、教程按钮时有时无的问题，这次一并解决。教程点开就是完整的新手引导，末尾还附上联机图文教程。"
+    },
+    {
+      "version": "2026.12.12.21",
+      "date": "2026-12-12",
+      "text": "新手教程大升级：左上角的「教程」牌子更大更显眼；点开是一篇完整新手引导——游戏玩法、手机和电脑的操作、怎么和朋友联机（图文）全在一页里，不用来回找。之前论坛大厅、皮肤库这些界面上还浮着教程按钮的问题也修好了，现在只在主界面出现。"
+    },
+    {
+      "version": "2026.12.12.20",
+      "date": "2026-12-12",
+      "text": "主界面顶部多了一块「教程」牌子：新手点开就能看懂这游戏怎么玩、有什么特色、怎么和朋友联机，鼠标放上去牌子还会发光。另外把标题 Logo 显示偏小的问题修好了。"
+    },
+    {
+      "version": "2026.12.12.19",
+      "date": "2026-12-12",
+      "text": "帧率更稳了：画质自适应默认打开，会按你的设备自动调清晰度，中配手机也能稳在 60 帧；手机端帧率上限收到 60，不再空转发热。另外修好了标题界面 Logo 显示偏小的问题。"
+    },
+    {
+      "version": "2026.12.12.18",
+      "date": "2026-12-12",
+      "text": "打开更快了：第二次进游戏不用把资源重新下载一遍，几乎是秒开；手机和电脑上都能把游戏装到桌面，像 App 一样全屏启动。没网的时候也能进单机先玩着。"
+    },
+    {
+      "version": "2026.12.12.17",
+      "date": "2026-12-12",
+      "text": "背景音乐不会再叠成两首了：以前切换场景、进出世界或打开音乐播放器时，偶尔会有两首曲子同时响，而且先前那首怎么都停不下来。现在旧的那一路会被立刻掐掉，只保留你正在听的一首；在播放器里暂停后，游戏背景音乐也会自己回来。"
+    },
+    {
+      "version": "2026.12.12.16",
+      "date": "2026-12-12",
+      "text": "更新日志可以看全文了：书页上每条较长的日志下面多了「展开全文」，点一下展开、再点「收起」折回；直接轻点那条日志也能开关。以前只显示前四行、后面的内容被截掉，现在不会再丢字。"
+    },
+    {
+      "version": "2026.12.12.15",
+      "date": "2026-12-12",
+      "text": "问题反馈开始逐条跟进：游戏里提交的每条反馈都会记录处理状态，修好后在更新日志里标注对应版本；此前积压的测试留言已归档，反馈箱重新计数。"
+    },
+    {
+      "version": "2026.12.12.14",
+      "date": "2026-12-12",
+      "text": "① B站端进入即自动登录：打开游戏直接用 B站 身份登录，不再需要手动点「一键创建 B站 账号」；主动退出登录后本次会话不再自动顶回，下次进入恢复。② 背景音乐叠音兜底：新增播放守卫，换曲/切场景时只保留最新一路 BGM，检测到旧实例或重复声部同时发声会自动停掉，避免两首音乐叠在一起。"
+    },
+    {
+      "version": "2026.12.12.13",
+      "date": "2026-12-12",
+      "text": "修复浏览器本地缓存与账号真实信息不一致时，部分界面按钮和装饰不显示的问题；页面启动会自动向服务端核对账号并刷新一次，无需手动退出重登。"
+    },
+    {
+      "version": "2026.12.12.12",
+      "date": "2026-12-12",
+      "text": "修复平台自动重启后账号数据写错目录、导致同一玩家出现多个账号的问题；账号数据现已固定写入 runtime/data，重启不再分身。今早产生的重复账号已合并，游玩时长、签到、帽子外观与登录会话全部保留；另一个 B站 游客账号的进度也完整迁回主数据，没有丢失。"
+    },
+    {
+      "version": "2026.12.12.10",
+      "date": "2026-12-11",
+      "text": "修复「B站相关功能」界面里的「登录网页端账号」又跳回 B站 账号面板的问题；该按钮现在直达原版网页账号的登录/注册界面。"
+    },
+    {
+      "version": "2026.12.12.9",
+      "date": "2026-12-11",
+      "text": "B站端账号入口改为 B站 账号面板：点标题屏「账号」或任何需要账号的地方，直接打开带 B站 头像、昵称、等级、游玩时长与排行榜的账号面板；原版注册/登录界面只从面板里的「登录网页端账号」进入，避免在 B站 容器里出现两套账号界面。"
+    },
+    {
+      "version": "2026.12.12.8",
+      "date": "2026-12-11",
+      "text": "账号体系调整：全站账号名唯一，注册与 B站 一键建号都不允许重名（「作者 / 管理员 / 官方」等保留名也不可占用）。B站 昵称已被占用时不再自动加数字后缀建小号，而是提示先用原账号登录、再在「B站相关功能」里绑定 B站 身份；绑定不会新建账号，也不会改名。重复产生的同名账号已合并，游玩时长、签到、外观与云端存档全部保留。"
+    },
+    {
+      "version": "2026.12.12.7",
+      "date": "2026-12-11",
+      "text": "「更多选项」新增「AI 技能包」：可下载 2 个 AI Agent 技能——「AI 陪玩」让 AI 以普通玩家身份进房，能看视野/坐标/背包，会走、挖、放、跟随、聊天、发指令，自带服务器运行时可本地起服；「做模组」用引擎原生模组系统做物品、方块、生物、配方、贴图，含联机同步、测试与发布流程。面板内附安装三步、依赖说明与一键复制命令。"
+    },
+    {
+      "version": "2026.12.12.6",
+      "date": "2026-12-11",
+      "text": "修复 B站端一键建号名字后面多出随机数字后缀的问题：显示名现在直接使用 B站昵称，允许同名玩家同名，唯一性只放在玩家看不到的内部标识里；同时清理了历史遗留的模拟测试账号。"
+    },
+    {
+      "version": "2026.12.12.5",
+      "date": "2026-12-11",
+      "text": "游戏源代码现已开源：GitHub 仓库 LYH-youhave/BlockEAR（BlockERA 联机适配版），包含客户端联机适配层与可自建的服务器源码，已移除私有机密与账号数据；「更多选项 → 源代码」按钮已指向新仓库，仓库说明中保留了上游 OpusCraft 的原始链接。"
+    },
+    {
+      "version": "2026.12.12.4",
+      "date": "2026-12-11",
+      "text": "多人游戏新增「随机匹配」：点一下从当前可加入的房间里随机进一个，不用再翻列表；没填名称或暂时没有房间会在底部提示。服务器启用反套用防护：只接受本游戏域名的访问，接口与联机通道校验来源，第三方网站既不能反代本服务器，也不能用 iframe 套壳或跨站调用联机/账号/云存档接口；正常玩家、B站 Toy 端与平台预览不受影响。"
+    },
+    {
+      "version": "2026.12.12.3",
+      "date": "2026-12-11",
+      "text": "修复后台玩家列表一直停在「加载中…」：服务端补上 /api/admin/players 接口（全站账号、等级、累计时长、在线状态、B站绑定昵称），前端加载失败时给出可重试提示，不再无限转圈；B站 页面关闭前补一次时长心跳，减少最后一段游玩时长丢失。"
+    },
+    {
+      "version": "2026.12.12.2",
+      "date": "2026-12-11",
+      "text": "B站 Toy 端适配：标题屏「退出游戏」下方新增「B站相关功能」入口（仅 B站 容器内出现，网页端不受影响），点开是与单人/多人一致的土方块半透明界面，内含「一键创建B站账号」「登录网页端账号」「我的游玩时长」「B站排行榜」。一键建号直接取 B站 昵称与头像，用平台身份令牌在服务端验签后建号，不需要再手填用户名密码；同一 B站 账号换设备进入会自动找回原账号。排行榜走 B站 官方榜单（榜位 1），分数口径为累计游玩分钟数，支持总榜/本周/今日与我的名次。Toy 包托管在 bilibili.com，联机与账号接口已自动指回自有服务器。"
+    },
+    {
+      "version": "2026.12.12.1",
+      "date": "2026-12-11",
+      "text": "服务端新增 B站 身份登录接口 /api/toy/login：接收 B站 用户信息与短期身份令牌（JWT），用官方 verify 接口验签后按 toy_open_id 建立或复用账号；验签不可用时降级为平台下发的匿名标识。账号新增 B站 头像与绑定信息，登录返回等级、时长与云存档槽位，跨设备同账号可直接续用。"
+    },
+    {
+      "version": "2026.12.11.3",
+      "date": "2026-12-11",
+      "text": "修复「点开某个界面却整页变回原版」：根因是光影与材质、联机房间、任务进度等模块仍 import 旧运行时 index-C8VK6eR5.js，而该文件末尾会把原版 React 应用挂到 #root 上，一旦加载就把当前页面整个替换掉。现已把这些模块全部切到当前运行时，光影界面改为直接取当前引擎的屏幕/按钮/列表基类；未随服务器分发的两个材质包（经典细节、自然写实）先隐藏，不再点出 404。顺带修复公告牌与签到在视频设置、更多选项、存档列表等非标题屏界面误显示——旧判据是「按钮数≥6」或「命中常用按钮名」，现改用引擎标题屏的 isTitle 精确判定。"
+    },
+    {
+      "version": "2026.12.11.2",
+      "date": "2026-12-11",
+      "text": "服务器状态面板上线（内部运维用）：实时查看进程 CPU 占用、常驻内存与堆内存、系统负载、磁盘剩余、运行时长、在线玩家与连接数、活动房间数，以及今日请求量与平均响应耗时。普通账号不可访问。"
+    },
+    {
+      "version": "2026.12.11.1",
+      "date": "2026-12-11",
+      "text": "云存档上线：单人游戏存档列表底栏新增「上传到云存档」，与「用所选世界开房」各占一半宽度，选中世界单击即可备份到账号云端。槽位随等级增长（Lv.1 四格、Lv.3 五格、Lv.5 七格、Lv.8 八格、Lv.10 十格），存档存在服务器上，换设备登录同一账号即可下载、改名、覆盖或删除，单档上限 512MB。全屏云存档界面沿用论坛大厅的深色像素风格，含槽位卡片、容量条与升级进度。主界面同时改版：教程、Java 联机房间、音乐播放器、源代码等收纳进 200px 的「更多选项…」长条按钮，点开后是与单人游戏同款的土方块菜单背景。"
+    },
+    {
+      "version": "2026.11.22.1",
+      "date": "2026-11-22",
+      "text": "正版皮肤查询改走服务端代理，根治国内移动网络连不上境外域名导致「合法昵称也报查询失败」：新增同域 /api/skin/query，服务端代查 官方皮肤数据、下载皮肤 PNG、归一化为 64x64 RGBA 返回；前端优先走代理、无后端端回退旧直连；修正不存在玩家被误报网络超时的判定，提示区分「未找到玩家」与「网络故障」；全端同步，缓存版本升 d；新增代理端到端测试 9/9，皮肤回归全绿"
+    },
+    {
+      "version": "2026.11.22",
+      "date": "2026-11-22",
+      "text": "皮肤库接入正版 Java 皮肤查询：新增「正版」页签，输入正版玩家名经 官方皮肤数据源公开镜像(playerdb+crafatar，均带 CORS)查询皮肤，下载归一化 64×64 后加入皮肤库并自动预览，联机互见自动继承；纯前端实现全端通用，无需服务端；新增 8 项测试，回归全绿"
+    },
+    {
+      "version": "2026.11.21.21",
+      "date": "2026-11-21",
+      "text": "房间内按 Tab 查看在线人数与每人延迟面板 + iOS Safari 启动崩溃修复（aim 循环变量改名）+ 进场提示与星星显示整理；全端同步、新增 3 套测试并回归通过"
+    },
+    {
+      "version": "2026.11.21.20",
+      "date": "2026-11-21",
+      "text": "手机端触屏增强：F3 调试键 + 准星左右键拆分，并取消反馈定时收集任务。① F3 功能键：为弥补手机端无物理 F3，在聊天按钮正下方新增原版同风格小按钮（nineSlice），点击 toggle 引擎原生 showDebug（复用 renderDebug/YPt，含 XYZ/Block/Chunk 区块坐标，等价于玩家原诉求「自定义块刷新/区块坐标显示」）；作为触屏键 debug 加入 TOUCH_KEYS，默认显示，可在可视化拖拽屏/精确调整里改位、缩放、隐藏。② 准星左右键拆分：control 设置新增可选开关 splitActions（默认关闭，关闭时行为与旧版完全一致），开启后在 F3 键下方出现「挖」「放」两个独立长按按钮；命中 dig/place → role/holding/buttons[0或2]/clicks 正确，补 aim() 使 dig/place 手指返回屏幕中心（否则 tap 模式挖不动），end() 加松手清理防卡住；可视化拖拽屏右上角「准星拆分：关/开」开关。③ 取消每日反馈收集 automation（id 16109225），反馈改为按需汇总，collect 接口保留供手动汇总。补丁脚本 patch_touch_f3.py / patch_split_buttons.py 幂等，逐份同步 11 份 entry-v2.js + 10 份 fy-controls.js。回归：新增 test_touch_actions 静态16+动态 Probe12=28/28、touch_aim 26/26、controls 21/21、multi_dig_lock 11/11、dig_lock_fixes 7/7、place_bb 6/6、feedback 后端13+前端7 全通过。注：沙箱无 WebGL，真机手感（按钮位置/长按手感/F3屏遮挡）需实玩确认。"
+    },
+    {
+      "version": "2026.11.21.19",
+      "date": "2026-11-21",
+      "text": "挖掘/放置 bug 修复 + 问题反馈功能。① 挖土链式挖到石头/人走远仍挖/准星移开仍挖旧块：根因是此前为修「手机端边转视角边挖」加的 __TCH_I__ 把 hit 钉死在 dX/dY/dZ 且 face 硬编码 1；重作为 __FY_DIGLOCK2__——6 tick 宽限保住转视角不打断（原修复），走远即停、准星持续偏离(>6tick)放弃锁定、挖穿不链式、sameAim 用真实 face。② 脚底放方块卡住滑出：placeBlock 只用 s.bb AABB 快照校验碰撞，快照滞后于实时坐标时误判不相交把方块放进身体被物理引擎推出；新增 __FY_PLACEBB__ 用实时坐标 s.x/s.y/s.z 重算 liveBB 联合校验，任一相交即拒放。③ 新增问题反馈功能：标题屏音乐播放器右侧「问题反馈」按钮，弹出原版风格面板（问题/建议/其他三类），POST /api/feedback 写独立 feedback.json（原子写、脱敏、上限2000条）；/api/feedback/list 需登录，定时收集用 /api/feedback/collect?key= 只读脱敏接口；新增 fy-feedback.js（11 份）+ index.html 引入 + 后端 account.js/server.js 全副本同步；创建 automation 每日 08:30 拉取线上反馈汇总任务（id 16109225）。回归：挖掘原 11/11+专项 7/7、放置 6/6、反馈后端 13/13+前端 7/7、全量核心组通过。注：test_community_ui C36、test_community_consistency K7/S2、test_music_server 门面WS 为本批前既有基线失败，与本批无关。"
+    },
+    {
+      "version": "2026.11.21.18",
+      "date": "2026-11-21",
+      "text": "下界联机重构——每玩家独立维度。原引擎为「房主单世界」架构：房主进下界会广播 ChangeDimension 给全员强制跟随，成员踩传送门被 refuse，无法自己进下界。现改造为多世界分片：Game 维护 worldStates（每维度独立 YEe+JEe+worker pool，非活跃维度用 no-op 渲染器只生成并推块）；房主切维度不再广播、不再丢弃旧世界地形；成员踩传送门走 server.teleportPlayerToDimension 单播定向切换（支持进/出下界与末地，坐标按维度缩放因子换算）；session.dimension 固化 + tickChunks/hooks.setTicket 按维度路由区块；主循环 updateAllDimensions 驱动所有有成员维度的地形生成；玩家跨维度互相不可见（trackPlayers 维度过滤 + soloTravel 防坐标覆盖）；存档/末地龙暂沿用原逻辑。实施审查另修复 5 个致命缺陷（var/const 重复声明白屏、切维度误删旧世界 chunk、第二维度 pool 未驱动、初始维度漂移、comeIn 房主坐标覆盖）。全 11 份 entry-v2.js 同步（平台补丁标记保留）；门面 javagate.js 无需改（已支持单帧切维）。回归：维度结构门禁 23/23、门面 test-translate 64/64、11 副本 ESM 语法全通过、真实 Chromium 加载零 JS 错误。注意：沙箱无 WebGL，未能做真实多人进房实测，需真机验证。"
+    },
+    {
+      "version": "2026.11.21.17",
+      "date": "2026-11-21",
+      "text": "热修音乐播放器：① 房间同听内置曲目无法播放——根因是 sendState 设置了 localUrl 但 wsSend 漏传，服务端转发 state 又丢弃 localUrl，房客把内置曲目当在线歌走 /api/music/url 解析失败；现前端补传、服务端转发保留 localUrl 并加 songIsLocal 双保险，房客用各自本地音频对齐。② 退出播放器界面即停播——close() 移除 pauseAudio，改为后台继续播放。同步 11 份 fy-music.js + 6 份 server.js。回归：音乐同听专项 49/49，公网 WS 实测 localUrl 透传通过，music UI 58/58、music server 8/8。另同步 Java 互联模组：此前 GateTunnel 源码已带 sharecode 补丁但分发的 jar 仍是 11-01 旧包（不含码、连官网会 403），现用 Gradle8.9+JDK21 重编译，jar（sha256 967ebf3c…）同步到根目录/releases/一键包三处并重建一键包 zip，常量池实测含 &sharecode=5DYBEFMWFY。"
+    },
+    {
+      "version": "2026.11.21.16",
+      "date": "2026-11-21",
+      "text": "修复联机报错「Someone called Player is already playing here.」：房主与客人默认昵称都是 Player，两人都不设昵称即撞名被拒。默认名改为设备唯一的 Player_XXXX（localStorage 持久化、符合昵称正则），房主 profileName 与客人 hello 均取该值；已设昵称者不受影响，同步 11 份 entry-v2.js + 11 份旧引擎。另新增「内置默认曲目」：随游戏分发本地《雨爱》mp3，打开播放器即有歌、不依赖在线解析 API，点播与房间同听均走各自本地音频，在线搜索保留为补充。回归：默认名端到端 25/25、music UI 58/58、music server 8/8。"
+    },
+    {
+      "version": "2026.11.21.15",
+      "date": "2026-11-21",
+      "text": "修复音乐播放器音源失效：原 ffapi.cn 解析服务已不可用，改用 meting 协议音源（api.qijieya.cn），实测可拿到网易云真实音频直链（320kbps MP3）、完整 LRC 歌词、专辑封面；搜索带 limit 参数并对偶发限流空结果自动重试。前端接口契约不变（fy-music.js 未改），房间同听 WS 不受影响。SECRET 签名机制移除。回归：test_music_server 8/8、test_music_ui 36/36、端到端实测 search→url→下载真实 MP3 全通过。此后每次更新同步 B站端。"
+    },
+    {
+      "version": "2026.11.21.14",
+      "date": "2026-11-21",
+      "text": "修复平台强制 sharecode 校验导致的联机/下载全面 403「链接不完整」：B站端 toy-bridge 对 WebSocket/API 跨源请求自动追加 sharecode；门面服务器（服务器二/三）转发到权威机时自动带码；Java 模组、bridge-pack、APK/桌面入口、源码包更新链路（version.json 的 sourceUrl/authorVersionUrl）全部带码；网页版本身带码访问后同源放行不变。回归：test_toy_pack 29/29（含 WS/API 带码断言）、server.js 语法 4/4、门面转发实测 403→200、B站端实测 403→200。此后每次更新同步 B站端。"
+    },
+    {
+      "version": "2026.11.21.13",
+      "date": "2026-11-21",
+      "text": "新增「音乐播放器」：主界面原「画质引导」位置改为「音乐播放器」，暂停游戏菜单也加入口；画质引导入口移入视频设置页。播放器用原版 UI 风格做全屏界面，可搜索歌曲（网易云解析）并收听、看歌词。联机房内房主播放可通过 /__music WebSocket 让全房间同步听（房主广播 state + 服务端时间戳对齐进度，房客自动播放受限时给「点此继续播放」降级钮）。音乐接口走服务端代理 /api/music/search、/api/music/url，签名密钥只在服务端，门面机自动转发到权威机。加好友从「添加了就立即生效」改为「申请→对方同意」双向流程（搜索结果「申请」按钮、收到的申请列表、同意/拒绝，WS 实时推送），服务端申请能力原已具备、仅改前端。回归：音乐服务端 8/8、音乐UI 36/36、好友UI 23/23、node好友流程16/16、voice_stt 39/39、turbo60 31/31、touch_aim 26/26、multi_dig_lock 11/11、custom_quality 23/23、super_smooth 39/39、skill 19/19；浏览器实测播放器与好友流程通过。此后每次更新同步 B站端。"
+    },
+    {
+      "version": "2026.11.21.12",
+      "date": "2026-11-21",
+      "text": "删除游戏内麦克风/扬声器两个圆形按钮，仅保留聊天界面的「语音转文字」（说话自动变文字发到聊天）：语音转文字不依赖开麦按钮（服务端识别走 WebSocket PCM、浏览器识别走 SpeechRecognition），停 P2P 语音收发、提示语改为转文字说明、识别连接不再受旧「隐藏按钮」偏好影响。流畅度继续优化：区块网格上传预算改用帧耗时 EMA（0.65 旧 + 0.35 新），抑制单帧尖峰导致的上传预算 0↔7 跳变，消除「一阵流畅一阵卡」的上传抖动，画质三参数不变。"
+    },
+    {
+      "version": "2026.11.21.11",
+      "date": "2026-11-21",
+      "text": "根治联机「Bad data from the host: packet 47: bad field 0」断线：皮肤包 field 0（uuid）非 hex 时接收侧宽容跳过不再踢人、发送侧校验 uuid 合法性不发脏包（皮肤为装饰功能，坏包丢弃不影响联机）。"
+    },
+    {
+      "version": "2026.11.21.10",
+      "date": "2026-11-21",
+      "text": "根治电脑端中文输入法：引擎 rp() 在鼠标设备返回 false 导致 lI() 不创建 DOM 输入框、中文 composition 无处触发，改为桌面端也创建透明 DOM input 承载拼音组合、经引擎原生 tT() 同步回游戏文本框；暂停菜单服务器标签新增识别「服务器三」。"
+    },
+    {
+      "version": "2026.11.21.9",
+      "date": "2026-11-21",
+      "text": "联机暂停菜单底部新增「当前服务器」原版字体标签（服务器一/二、B站端、本地，仅辨识入口不影响互通）；修复打开更新公告时闪一下（公告书本 drop→open 转换帧空白，改为当帧立即重绘）。"
+    },
+    {
+      "version": "2026.11.21.8",
+      "date": "2026-11-21",
+      "text": "根治联机端「转视角打断挖掘」（房主会话 SNe.pick 挖掘中锁定目标，房客按住转视角不再中断）；电脑端中文输入法二次修复（引擎放行 229/输入框/contentEditable + 退出指针锁后主动聚焦）；此后每次版本更新同步 B站端。"
+    },
+    {
+      "version": "2026.11.21.7",
+      "date": "2026-11-21",
+      "text": "修复电脑端中文输入法无法唤醒；帧率调速防抖（EMA+尖峰隔离，消除分辨率锯齿）。"
+    },
+    {
+      "version": "2026.11.21.6",
+      "date": "2026-11-21",
+      "text": "双服务器互通：服务器二改为权威机门面，两个网址共享同一世界（账号/好友/论坛/大厅/开房全互通）。"
+    },
+    {
+      "version": "2026.11.21.5",
+      "date": "2026-11-21",
+      "text": "修复「房客一进房房主就崩 / fingerAims is not a function」。"
+    },
+    {
+      "version": "2026.11.21.4",
+      "date": "2026-11-21",
+      "text": "修复「所有房间都显示版本不兼容」（门禁只校验 protocol）。"
+    },
+    {
+      "version": "2026.11.21.2",
+      "date": "2026-11-21",
+      "text": "修复移动端「转视角打断挖掘」（补丁 A~F，目标 pin 机制）。"
+    },
+    {
+      "version": "2026.11.21.1",
+      "date": "2026-11-21",
+      "text": "画质三 · 稳 60 帧：引擎级开销削减 + 60 帧动态闭环。"
+    },
+    {
+      "version": "2026.11.20.2",
+      "date": "2026-11-20",
+      "text": "修复联机断连 / 「版本不兼容」误报 / 手机端无法边转视角边挖。"
+    },
+    {
+      "version": "2026.11.14.7",
+      "date": "2026-11-14",
+      "text": "房间语音「对面听不到」+ 语音转文字不出字 根因修复。"
+    },
+    {
+      "version": "2026.11.14.5",
+      "date": "2026-11-14",
+      "text": "联机握手根因修复 + 语音按钮四项改造。"
+    },
+    {
+      "version": "2026.11.14.4",
+      "date": "2026-11-14",
+      "text": "公告改为书本 + 翻书动画重做 + 语音转文字修复。"
+    },
+    {
+      "version": "2026.11.14.3",
+      "date": "2026-11-14",
+      "text": "修复更新后「麦克风和扬声器按钮不见了」。"
+    },
+    {
+      "version": "2026.11.14.2",
+      "date": "2026-11-14",
+      "text": "安卓端麦克风权限修复，手机专版 APK 重新打包。"
+    },
+    {
+      "version": "2026.11.13.4",
+      "date": "2026-11-14",
+      "text": "手机端「点麦克风没反应」排查工具 + 三处兜底：①新增独立自检页 ?voicetest=1（renderVoiceTest）——手机上打不开开发者工具，打开即显示地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，下面一个大按钮直接 getUserMedia，成功/失败（含 NotAllowedError / NotFoundError / NotReadableError / OverconstrainedError 的中文解释）都写在屏上，一屏截图即可定位。②点击后立即提示「正在请求麦克风…」（原来要等 2.6s 才有反馈，用户会以为按钮坏了）；micReq 加 8 秒兜底——部分微信/老安卓 WebView 的 getUserMedia 既不 resolve 也不 reject，Promise 永远挂着会把后续点击全部静默吞掉，现在超时强制解锁并弹诊断。③micReq 时的早退分支不再静默，改为提示「正在等待麦克风授权…」。④聊天界面右上角新增「开麦/关麦」按钮（第二个入口）：聊天输入框本身是 DOM，事件链路必定通，主界面按钮被引擎热区挡住时可用。⑤手机端按钮 42→50px、图标 21→25px，place() 改用 offsetWidth 适配；按钮自身补 touchend 监听（window 捕获被吞时兜底）；hitMic/hitSpk 增加按下缩放反馈并写入 __fyVoiceLog。验证：iPhone 390×844 @3x 下按钮 50×50、tap → getUserMedia 1 次、诊断面板正常；自检页正确显示环境并返回 NotFoundError（headless 无设备）；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
+    },
+    {
+      "version": "2026.11.13.3",
+      "date": "2026-11-13",
+      "text": "定位「网页上唤不醒麦克风」的真因 + 三条可靠入口：①根因一：指针锁定。进世界后引擎立刻 requestPointerLock（实测 document.pointerLockElement === canvas#gl），光标隐藏、鼠标事件 clientX/clientY 固定为 0，左上角的麦克风/扬声器按钮在物理上点不到——不管 pointer-events 怎么设。按引擎未占用的 V（开麦）/ B（静音别人）注册 window 捕获快捷键，stopImmediatePropagation 吃掉按键不再传给游戏，按钮右下角加 V/B 角标，首次进游戏提示一次「按 V 开麦」。②根因二：状态跨刷新错位。loadPrefs() 原本把 fy.voice.mic=1 还原成「开」，但页面重载后并没有真实音频流，按钮显示绿色、点一下就只执行 stopMic()（关麦），表现正是「点了没反应」。改为麦克风永不跨刷新恢复，扬声器/语音转文字照常恢复。③根因三：音频约束过严。部分安卓 WebView 不支持 echoCancellation/noiseSuppression/autoGainControl，直接抛 OverconstrainedError；改为失败后退化到 {audio:true} 重试一次。④新增失败诊断面板（灰面板原版风）：显示错误名、地址、安全上下文、媒体接口、是否被 iframe 嵌套、UA，可一键复制 / 关闭，iframe 场景额外给「在新窗口打开」；__fyVoice.env() / __fyVoice.diag() 可在诊断页直接查。⑤server.js 所有响应补 Permissions-Policy: microphone=(self), camera=(), geolocation=(self)，避免被网关策略覆盖成 microphone=()。⑥根因四：按钮被自己的显示条件藏掉了。上一版用 g.screen 判断「是否打开菜单」，但引擎进世界后 g.screen 常驻一个 UI 层对象（gGe，带 title/widgets/render），导致 shouldShow() 永远返回 false——按钮在游戏里根本不出现。改为探测真正的全屏 DOM 浮层（复用 __fyNav.panelOpen()），实测进世界 display:flex、打开起床战争商店 display:none。验证：桌面 pointerLockElement===gl 时按 V → getUserMedia 调用 1 次、B → 扬声器 true→false；移动端 412×915 触摸 tap → getUserMedia 调用 1 次；test_controls.py 21/21、test_bedwars.js 25/25；9 份副本一致"
+    },
+    {
+      "version": "2026.11.13.2",
+      "date": "2026-11-13",
+      "text": "修语音按钮显示范围 + 点击失效（不弹麦克风授权）：①按钮改为只在「已进入世界且没有全屏面板」时出现——标题屏、主菜单、背包、设置、结算里一律 display:none；此前是启动即创建、无条件跟随定位，所以非游戏界面也挂着两个圆钮。②点击失效有两个根因：一是上一版「菜单打开时压暗」用了 opacity:.38 + pointer-events:none + z-index:60，按钮看得见却点不着；二是引擎在 window 捕获阶段就取走 pointerdown 并 preventDefault（实测事件 target 始终是 canvas #gl，DOM 按钮连 click 都收不到）。改为在 window 捕获阶段按按钮矩形坐标自行判定（inRect + stopImmediatePropagation），不再依赖 DOM hit-test；同时把「先点亮再申请」改成「先 getUserMedia、拿到流再点亮」，避免权限弹窗期间闪烁。③按错误类型给出可读提示：拒绝 / 无设备 / 被占用 / 非安全上下文（需 HTTPS 或 localhost）。回归：test_controls.py 21/21（含 C20 零页面错误）；实测标题屏 display:none、进世界 flex、派发点击后 getUserMedia 调用 +1、扬声器点击 true→false；9 份副本一致"
+    },
+    {
+      "version": "2026.11.13.1",
+      "date": "2026-11-13",
+      "text": "商店箱子 GUI 收口 + 低帧率时钟兜底：①商店布局改六列货架（min(700px,96vw)），商品不足整行时补空槽填满，名称一行居中、价格一行居中，五个分类（方块/武器/工具/护甲/道具）在 720p 下一屏全见、零滚动；队伍升级页签的同款排版，状态从名称后缀改为槽内角标（✓ 已购 / ! 需前置）。②规则时钟改为「真实帧间隔累加、单帧最多补 1s / 20 步」，高负载或 1fps 极端掉帧下复活倒计时仍按真实时间走完，不再停在最后一格。③菜单 / 背包等全屏界面打开时，语音按钮自动降到 38% 透明度并让出层级（聊天界面例外，可边聊边开麦），避免压在面板上被误触。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12（连跑 3 次稳定）、test_controls.py 21/21；9 处副本（8 交付 + Toy）字节级一致"
+    },
+    {
+      "version": "2026.11.13",
+      "date": "2026-11-13",
+      "text": "起床战争原版化 + 人机可见性 + 房间语音 + 手柄界面导航：①起床战争 UI 全部改回 经典原版语言——灰面板 #c6c6c6 + 2px 黑描边 + 内斜面、原版灰钮三态、Game CJK 像素字体、圆角一律归零、14 种物品图标改为 16×16 SVG 像素画；队伍条改成「羊毛方块 + 床图标 + 存活数」的原版计分板样式，商店改成箱子 GUI（槽位内凹、名称与价格分行、买不起压暗），结算 / 加载 / 提示统一同款。②修复「人机看不见」：根因是同队 AI 与玩家出生点完全重合（岛心同一个网格点，第一人称下 AI 在自己身体里），改为按黄金角把 AI 摊到岛心外圈，并给实体写队伍名；HUD 增加「人机 7/7」存活计数、开局提示写明 7 名 AI 对手。③新增 assets/fy-voice.js 房间实时语音：聊天按钮正下方半透明圆形麦克风按钮（默认关闭，点击开/关）、其下方圆形扬声器按钮（默认打开，关掉即静音队友），媒体走 WebRTC P2P mesh、服务器只转发 SDP/ICE（server.js 新增 /__voice role=voice 信令房间，与游戏二进制中继完全隔离），聊天界面右上角新增「语音转文字」开关（浏览器本地识别，说话自动作为 [语音] … 聊天发出，不上传音频）。④新增 assets/fy-nav.js 通用界面导航并接入手柄：方向键按「投影优先」移动焦点、A/OK 激活、B/Esc 返回，面板探测改为通用浮层扫描（皮肤库 / 教程 / 签到 / 起床战争商店都不必再登记 id），引擎设置界面的滑块从「只认 onPress 被过滤掉」改为可聚焦 + 左右直接调值，并画白色像素焦点框。⑤顺带修低帧率下规则时钟被 0.06s 截断导致复活倒计时差最后一格的抖动。回归：test_bedwars.js 25/25、test_bedwars_native.py 12/12、test_controls.py 21/21、test_ui.py 全过；8 份交付副本 + Toy 包同步一致"
+    },
+    {
+      "version": "2026.11.08.7",
+      "date": "2026-11-08",
+      "text": "7 顶帽子款式全部焕新为原创新设计：苔岩兜帽 / 紫檀礼冠 / 晶目护额 / 绒雪角帽 / 星穹罗盘 / 晶轨环 / 界碑之冠；重做 94 个盒子的 3D 几何、程序化贴图与 16×16 像素图标，全部不遮脸；槽位 ID 与签到顺序不变，存档与联机标记继续可用；新增款式标记与自检接口。"
+    },
+    {
+      "version": "2026.11.08.6",
+      "date": "2026-11-08",
+      "text": "WebGPU 真正接管引擎渲染流水线（不再是「另画一套」）+ 公告牌换紫檀暗金 / 签到换暮紫雪晶：用户反馈「webgpu 一点作用都没有，根本不能正常游玩，使用它之后可以和正常的 webgl2 一样运行，把它当做正常引擎」。①旧版问题定位：assets/fy-webgpu.js 自己解码区块、实体画成灰盒子、手持用 DOM 图片、天空自造，本质是「在旁边另开一块画布做演示」，和原版观感完全是两个游戏；②改为同源接管——直接吃引擎自己的三份数据：world.upload(cx,si,cz,layers) 的 16B 原始顶点（3×u16 pos / 2×u8 light / 2×u16 uv / 4×u8 color，WGSL 端解码 local=pos/2048-8 再 +sectionOrigin-u.cam）、batch.flush() 的 64B 批处理顶点与 15 项状态（texture / cutoff / blend / additive / cull / lit / useLightmap / depthWrite / depthTest / depthEqual / colorWrite / polygonOffset / uvOffset）、renderer.viewProj + lightmap(16×16) + atlas(1024²)；③绘制顺序与引擎逐帧严格一致（cull → drawOpaque 三档 cutoff -1/0.5/0.1 → renderEntities → flush → drawTranslucent → 粒子/天气 → flush），alphaCutoff 用 pipeline-overridable constant 传（同帧多 pass 不互相覆盖），WebGL clip z∈[-w,w] → WebGPU [0,w] 自动 remap；④实体 / 其他玩家 / 第一人称手持 / 选中框全部走同一套 batch 重放与 line-list 线框，不再是灰盒子和 DOM 替身；⑤gl 侧只抑制 3D 阶段的颜色写入（挂 colorMask / clearColor / bindFramebuffer），HUD / 准星 / 快捷栏 / 聊天 / 菜单原样叠在上层；⑥贴图镜像挂 texImage2D / texSubImage2D / texStorage2D（bytesPerRow 按 256 对齐），lightmap 首次非全 0 才允许上传（否则整个世界全黑）；⑦版本锁 CORE_ASSETS 强制 entry-v2.js 与 fy-webgpu.js 全局同版，避免旧副本拿新后端；⑧公告牌换紫檀木纹（#4B2C56/#42254C/#55315F/#3A2044、板缝 #1E1026）+ 暗金回纹内框与四角折角（rgba(232,192,116,.55) / rgba(244,210,138,.66)），内容区改 rgba(28,12,36,.62) + 顶部淡紫渐变；签到天空改暮紫（#0A0726 → #2A1A5C → #5C479E）+ 12 个六角雪晶底纹，雪山改紫调（#463C86 → #2B2462）。沙箱内 requestAdapter() 仍返回 null（装了 mesa-vulkan-drivers + lavapipe 亦无适配器），故除 mock 断言调用链（draw / bufferSize / writeBuffer / indexFormat）外，另写 CPU 软件光栅化脚本回放同一批顶点做画面验收：截图可见连续地形、草地/树干/树叶/石头、雾渐变、亮度正常、无错乱三角形。回归 test_webgpu_engine 23/23、test_webgpu_world 23/23、test_render_backend 52/52、test_author_consistency 59/59、test_author_ui 46/46、test_community_consistency 22/22、test_community_ui 42/42、test_signboard 25/25、test_skins 33/33、test_skins_v2 30/30、test_toy_pack 29/29、test_skill_pack 15/15；build_toy.py 校验扩到 37 项（新增「区块原始顶点直达 GPU」「批处理重放」两条防回退）"
+    },
+    {
+      "version": "2026.11.08.5",
+      "date": "2026-11-08",
+      "text": "帽子改成真正的 3D 不规则模型（不再盖住整颗头）+ 公告牌在面板之上乱浮乱点的问题：用户反馈「帽子把整个头都盖住了，根本不是不规则模型」「公告和签到按钮在论坛大厅/皮肤库等界面仍显示在顶部还能点，导致 UI 错位」。几何与贴图全部改为本项目自绘：①帽子：旧实现把帽子像素涂进 64×64 皮肤第二层头的六个面（那张图正好是整张脸），于是无论什么帽子都像戴了个头盔。改为多盒子 3D 模型——苔岩兜帽＝帽檐 14×1×14（y=5）+ 帽冠 8×4×8（y=6，inflate .65，顶面 8×8 螺旋编织、第二行 #8A1E1E/#701515 帽带、双色棋盘 #ECBF57/#D8B45E），紫檀礼冠＝帽檐 12×1×12（y=8.6）+ 帽冠 7×7×7（y=9.6，#1C1C22 帽身、#9A1A2C/#7A1020 暗红带、#34343F 一侧高光），界碑之冠＝四段 10×2×1、1×2×8 冠带（y=7.5）+ 8 个尖角（y=9.5，四角 1×1×1、四边中点 1×2×1），金 #F2C94C / 亮 #FFE27A / 暗 #C8961E，正面两颗红宝石、两侧绿宝石；另有晶目护额/绒雪角帽/星穹罗盘/晶轨环四顶按同一套几何与配色补齐。实现上把帽子做成引擎 class tt 的独立部件挂到 head 骨骼下（帽冠高过头顶 -8 到 -10），每顶帽子按本引擎 UV 布局烘一张 64×64 贴图（顶面在 u+d、底面在 u+d+w、四侧在下一行），渲染时在 renderPlayer 之后按 head 变换单独画一遍，脸完整露出；②联机不再靠改皮肤：合成皮肤只往 64×64 里没用到的 (56,16) 写 3 字节魔数 F1 48 41 + 1 字节帽子编号，随既有 ee.SkinData / ft.SkinData 广播，对方在 setCustomRemote 时解出编号并画同一套模型（本地/3D 预览直接读 state.hat），切换帽子即时同步、卸下即恢复原始皮肤；③公告牌：层级由 z-index:9998 降到 120（在 #gl/#ui 之上、皮肤库 210 / 论坛 200 / 管理面板 410 之下），并新增全屏面板探测——遍历 position:fixed|absolute、z-index≥200、覆盖视口 ≥30% 的可见元素，命中即 hide() 且不再接收点击；展开中的木牌遇到面板打开会被强制收回，面板关闭后自动回到右上角；④回归：test_community_ui 42/42（C25–C29 改为验证「只写标记像素、脸部 overlay 不动、3D 模型 2 个盒子、预览真的画出帽子」）、test_signboard 25/25（新增 S14a 层级、S14b 皮肤库打开时隐藏且点不到、S14c 关闭恢复、S14d 全屏浮层让位、S14e/f 真实「Java 联机房间」面板开合）、test_community_consistency 22/22、test_skins.py 33/33、test_skins_v2 30/30、test_author_ui 46/46；进世界第三人称实测帽子绘制 18 帧无报错"
+    },
+    {
+      "version": "2026.11.08.4",
+      "date": "2026-11-08",
+      "text": "签到 / 帽子 / 公告 UI 重做 + 帽子并入皮肤库 + 皮肤库全屏：用户要求「重做签到 UI、帽子模型与公告 UI；把帽子合并到皮肤库里面；把皮肤库改为全屏」。全部按本项目自绘实现：①新增 game/assets/fy-checkin.js 签到场景——440×270 逻辑坐标按 k=max(0.82,min(2,屏宽/460,屏高/286)) 随屏缩放，夜空三段渐变 #081230/#1C3266/#3F5E9C + 46 颗星 + 月牙遮罩 + 双层极光 + 雪山雪顶、坡地与 7 级台阶、7 个礼盒（7 组纸/缎带配色、盒盖 -1.15 旋转、蝴蝶结、今日箭头、第 7 天旗）、CHK_PENGUIN 9×8 像素企鹅（k/W/o/r）、70 片飘雪，领取动画四段时序（0.55–0.9 闪晶轨环 / 0.55–1.35 迸射 / 0.65–1.25 贝塞尔飞行 / 1.25–2.05 落点迸射）；②fy-hats.js 帽子图标改为 16×16 rows+pal 自绘像素画（7 顶），未解锁用 grey(c)=round(luma*0.5+20) 灰化，PAINT 三色配方（苔岩兜帽 #ECBF57/#D8B45E/#8A1E1E 棋盘 + 螺旋顶、紫檀礼冠 #1C1C22/#9A1A2C/#34343F、王冠 #F2C94C + 红/绿宝石）；③fy-signboard.js 公告牌换成悬挂木牌——640×480 平铺木纹、4px 一节正/侧交替铁链、NT={fall:340,b1:170,b2:100,grow:220,shrink:120,fly:260} 掉落→展开→收起→飞走全时序、面板 min(w-12,320)×min(h-12,400)、滚动列表与 NEW 标记；④帽子并入皮肤库：标题屏删掉「帽子」按钮（桌面只剩 皮肤/画质引导），皮肤库新增 sk-tabs「皮肤 / 帽子」双页，帽子页 7 顶（含「不戴」）图标网格 + 未解锁徽标，点击 H.set 并 POST /api/cosmetics/wear；⑤皮肤库全屏：#skinPicker 改 fixed;inset:0，100vw×100vh 三段式 flex（106px 标签栏 + 弹性卡片区 + min(38vw,420px) 3D 预览），@media(max-width:640px) 收为 72px 卡片 / 34vw 预览。回归 test_community_ui 41/41（C9/C11 三按钮、C22/C23 帽子页）、test_signboard 19/19（S11/S12 全屏、S15 签到场景 7 项）、test_community_consistency 22/22（新增 fy-checkin 副本断言）、test_skins_v2 30/30、test_author_ui 46/46；8 份模块副本字节级一致；build_toy.py 校验扩到 35 项（含签到场景常量/帽子像素画/公告时序）"
+    },
+    {
+      "version": "2026.11.08.3",
+      "date": "2026-11-08",
+      "text": "修复「签到用不了」：①未登录 / 登录态失效时签到按钮被 disabled，点击毫无反应 → 改为可点，文案「登录后即可签到 · 点击登录」/「登录已失效 · 点击重新登录」，点击即关面板并拉起账号登录；/api/checkin/claim 返回 401 或「请先登录」时自动清掉本地过期 mpx-token/mpx-account 再引导重登，不再反复失败；②公告牌主循环依赖 window.__game，而它由启动函数最后一步才赋值——游戏加载中 / WebGL2 创建失败 / 启动卡住时公告牌整块 display:none，签到的唯一入口随之消失 → 新增 ghostGame() 用 #ui 画布兜底定位，引擎未就绪也照常显示并可点开签到；③修 claim 成功后 info 先置空导致 catalog 丢失（帽子衣柜预览短暂空白）。新增 C8b/C8c 两条防回退断言（test_community_ui 41/41）、test_signboard 19/19、test_community_consistency 20/20、test_author_ui 46/46 全过；8 份模块副本字节级一致，静态资源 no-cache 已热更新"
+    },
+    {
+      "version": "2026.11.08.2",
+      "date": "2026-11-08",
+      "text": "签到与公告牌移到右上角，材质与动画重做：用户要求「签到和公告牌都放在右上角，材质与动画要精致；画质引导放到主界面皮肤按钮下方」。①新增 game/assets/fy-signboard.js：右上角悬挂式公告牌，逐帧 2D canvas 绘制，自绘材质与动画 —— 深色橡木横板（16×16 程序化木纹平铺：四行板、近黑板缝、木纹斑点）+ 深边 #140A04 + 内侧暗描边 + 顶部 1px 高光 + 两个铁链挂点 #2A2D34；两条铁链自屏幕顶垂下，4px 一节、正/侧链环交替（#9AA2B3/#4B505C/#5E6574/#A9B1C1）；整块牌子绕链顶摆动 ang = sin(t·2π/3.4)·(有未读?0.06:0.022) + 未读时 sin(t·2π/1.3)·0.01；有未读公告时亮起 5 层金色脉冲光晕 0.55+0.45·sin(t·2π/1.4) 并挂红色「!」徽标；下方 4px 是同材质签到小牌，可签到时右上角脉动红点（0.75+0.25·sin(now/260)）。三档位置适配（宽屏贴顶 26、中屏短链 96、竖屏收起宽度 104），只在标题屏显示，面板打开时自动让位，进世界后隐藏。②标题屏按钮重排：画质引导留在「皮肤」正下方（e-100 列 · r(7) 行），帽子移到画质引导右侧同一行；「更新日志 / 签到」不再占用按钮行。③读过即写 fy-log-seen，未读光晕/徽标自动熄灭。新增 tests/test_signboard.py(19/19) 覆盖材质像素（棕色 17278 / 金属灰 884 / 徽标红 674）、摆动两帧差异、点击打开两个面板、手机档位；test_community_ui.py 39/39、test_community_consistency.py 20/20（K7/K8 扩到 4 个模块、新增 BUNDLE_BAN 断言）、test_author_ui.py 46/46、test_author_consistency.py 58/58、test_render_backend.py 52/52、test_webgpu_world.py 23/23、test_webgpu_engine.py 23/23、画质 23/23+39/39+38/38、全屏 12/12、账号 33/33、皮肤 30/30、作者服务端 29/29、社区服务端 27/27、房间目录 51/51、test_relay.js 全过；build_toy.py 校验扩到 32 项（含公告牌木纹/铁链/摆动/光晕）。8 份 fy-signboard.js 字节级一致，Toy 源码 zip(7.4MB, 零 README) 与技能包 zip(8.1MB) 重打；线上静态资源已生效（/assets/fy-signboard.js 200、index 已引入），前端改动无需重启服务"
+    },
+    {
+      "version": "2026.11.08.1",
+      "date": "2026-11-08",
+      "text": "WebGPU 从「覆盖式地形演示」升级为「可游玩的渲染引擎」+ F3 帧时间图：用户要求把 WebGPU 当作可正常游玩的渲染引擎。根因：旧版 WebGPU 覆盖并隐藏原 WebGL canvas，而引擎的准星/快捷栏/血量/触摸摇杆/菜单全部画在该 canvas 上 → 只能看地形、不能游玩。①game/assets/fy-webgpu.js 重写为完整 3D 引擎：WGSL 程序化天空（渐变/日月/云带/雨，随 dayTime 与转头变化）+ 真实区块几何（保留 world.upload 截获与 1024² 真实图集）+ 实体/其他玩家体素模型（decodeEntities）+ 准星选中框（decodeOutline，12 边线框）+ 名字牌 + 第一人称手持物品；②分层合成：运行时挂接 gl.clearColor/gl.colorMask/gl.bindFramebuffer 并包装 renderer.render，仅在 3D 阶段且绑定默认帧缓冲时强制清屏透明 + 不写颜色，返回后恢复，于是原版全部 HUD/UI 原样叠在 WebGPU 画面之上；原 this.render(r) 恒不短路（相机/区块/实体动画/HUD 状态实时）；③菜单/暂停打开时让位、Esc 与 HUD 按钮一键退出、代际令牌防复活；WebGL 上下文非 alpha 时自动降级为覆盖模式 + DOM 极简 HUD（准星/快捷栏/生命饥饿/手持），绝不白屏；④新增 F3 帧时间图：HUD 点击展开近 90 帧帧时间柱状图 + 16.7ms 基准线 + quad/实体/分辨率统计。签到/公告/伙伴/披风/全景图/命令系统等需服务端或大改 UI，留待后续按优先级接入。新增 patch_webgpu_engine.py（7 副本字节级同步 + 16 项能力防回退）、tests/test_webgpu_engine.py(23/23)；回归 test_webgpu_world.py 23/23、test_author_ui.py 46/46、test_render_backend.py 52/52、test_author_consistency.py 58/58（副本数 6→7，补齐技能包交付目录缺失的 fy-webgpu.js）、Toy 29/29、技能包 15/15、画质 23/23+39/39+38/38、全屏 12/12、账号 33/33、皮肤 30/30、房间目录 51/51、作者服务端 29/29、test_relay.js 全过；build_toy.py 校验扩到 23 项。Toy 源码 zip(7.3MB, 零 README) 与技能包 zip(8.0MB) 重打，线上静态资源已生效（/assets/fy-webgpu.js 命中新引擎 marker）。已知边界：沙箱 requestAdapter 仍为 NO_ADAPTER，真实 GPU 画面未肉眼验收；实体为简化体素模型（非原版皮肤模型）、粒子/天气/破坏裂纹/第三人称自模型暂由原版 UI 之外的层处理，不影响完整游玩"
+    },
+    {
+      "version": "2026.11.07.6",
+      "date": "2026-11-07",
+      "text": "画质设置整理归纳 + WebGPU 随时可退出：①视频设置重排为「① 推荐·自动优化 / ② 手动·锁定画质档位 / ③ 高级·极低配与渲染方式 / ④ 显示·画面与效果」四组，附大白话说明，保留全部历史 marker 与回归断言；②修复切换 WebGPU 后「退不出来」——根因是覆盖 canvas 未设 pointer-events:none 吃掉触摸/鼠标、打开菜单时原 canvas 仍被 visibility:hidden 隐藏导致全部游戏 UI 不可见、动态 import 晚到会让已废弃后端「复活」。修复：输入穿透、菜单打开时 WebGPU canvas 让位（仍逐帧更新真实世界与相机，不冻结）、HUD 常驻「切换渲染方式」按钮、Esc 一键退出、generation token + renderFrame 兜底销毁；回归 test_render_backend.py 52/52、test_webgpu_world.py 23/23、画质 39/39+38/38+23/23、test_fullscreen.py 12/12。"
+    },
+    {
+      "version": "2026.11.07.5",
+      "date": "2026-11-07",
+      "text": "WebGPU 从\"演示方块场景\"改为渲染「游戏真实世界几何」：用户要求「必须要真正」。实测引擎运行时可拿到 world.meshes（52 区块 / 3 万 quad 真实网格）、renderer.viewProj（实时相机矩阵）、world.cullCamera、game.atlas.pixels（1024² RGBA 真实方块图集）、world.upload()（chunk 原始顶点缓冲）。重写 assets/fy-webgpu.js：①包装 world.upload 截获每区块 layers（16B/顶点：3×uint16 pos / 2×uint8 light / 2×uint16 UV / 4×uint8 color），复制防 worker detach，触发 remeshAll() 补齐已加载区块；②导出纯函数 decodeWorld() 解出世界坐标 + UV + 顶点色，合并成单一 VBO/IBO（quad 索引 0,1,2,0,2,3），仅在 meshRevision 变化时重建；③WGSL 着色器 p = worldPos - cam; clip = viewProj·p，采样真实图集 + 顶点色 + 雾；④remapDepth() 自适应 WebGL [-1,1]→WebGPU [0,1] 深度，实测引擎 quick 模式本身已是 0..1 故保持不变。关键修正：renderFrame 由「短路替换原 render」改为恒放行不短路——短路会让 viewProj/cullCamera 冻结在最后一帧、玩家转头画面不动；现在原 this.render(r) 每帧照常执行，WebGPU 仅用独立 canvas 覆盖显示，相机/网格实时同步，回退无缝。新增 tests/webgpu_mock.js（伪造 device 记录 create/draw/writeBuffer/writeTexture）与 tests/test_webgpu_world.py（23/23：mock 下跑通 create→attach→截获 upload→decodeWorld→drawIndexed，实测提交 111786 索引 = 18631 quad×6、顶点缓冲 2384768B = 74524 顶点×32B、索引缓冲 447144B 精确吻合、图集 1024×1024×4=4194304B 与 game.atlas 一致、uniform 前 16 float 与引擎 viewProj 逐值相等、转头后相机矩阵跟随变化、切回标准 upload 恢复/canvas 移除）。8 份 entry-v2.js + 8 份 fy-webgpu.js 全点同步、ESM 语法全过、补丁幂等；build_toy.py 加「真实世界几何 / renderFrame 不短路」两条防回退校验（12 项全过）。回归：新增 23/23、test_render_backend.py 52/52、3 套画质 39/39+38/38+23/23、Toy 29/29、test_rooms_dir.js 51/51；全量 34 个 Python 测试 32 通过，2 个既有失败经 A/B 对照确认与本次无关（教程陈旧断言 / 端口竞争，单独重跑通过）。Toy 源码 zip / 技能包 zip / 发布副本全部重打同步。已知边界：沙箱无 WebGPU adapter，真机画面用 mock device 验证全链路但未在真实 GPU 上肉眼验收；0~2 档仍走原 WebGL2，WebGPU 为可选实验后端"
+    },
+    {
+      "version": "2026.11.07.4",
+      "date": "2026-11-07",
+      "text": "0.5 档画质 + 渲染方式选择 + WebGPU 渲染后端 + 移动端流畅度（patch_render_backend.py 单脚本收口，同步 5 份 entry-v2.js）：①0.5 档画质——独立于既有 6 档 ladder（测试硬断言 6 档/45 帧不破），锁 30 帧、视距 2、分辨率 .35、全关特效与离屏后处理，极低配/无 GPU 软件渲染亦可稳 30 帧；②渲染方式可选——标准 / 低开销 / 软件极简 / WebGPU 四选一，前三条是同一 WebGL2 引擎内真实生效的参数路径（关 EASU/RCAS 全屏 pass、降 DPR、降 mipmap），HUD 实时显示；③WebGPU 作为渲染后端——独立 assets/fy-webgpu.js（自带 WGSL 着色器 + 实例化立方体 + 独立 canvas），仅在用户主动选择且浏览器支持时动态 import，未就绪/失败自动回退原 WebGL2 渲染，原渲染器代码一行未改；④移动端优化——resize 节流（250ms/最多延迟 30 帧）、DPR 钳制、避免掉帧时反复重建 FBO；⑤跨刷新安全——覆盖值用 mc.options.fybak 备份，并针对引擎 Oz(n,cb) 先 saveOptions() 再回调的时序主动回写，修复「关闭后刷新画质被污染」隐患（A/B 复现确认）。新增 tests/test_render_backend.py（52/52，含 WebGPU NO_ADAPTER 回退链路与跨刷新断言）；回归 31 个 Python 测试 + test_rooms_dir.js 51/51 全绿（2 个既有失败经 A/B 对照确认与本次无关：test_tutorial_menu.py 为 mp-ui 改版后陈旧断言、test_stray_frame.py 为 8904 端口竞争，单独重跑通过）。build_toy.py 串联校验并剔除重建带回的 README；Toy 包/源码 zip/发布副本三处同步为 48 文件、零 README、零平台字样、含新模块"
+    },
+    {
+      "version": "2026.11.07.3",
+      "date": "2026-11-07",
+      "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连沙箱）：用户要求「把方域纪元接入哔哩哔哩 toy，申请调用账户功能，联机服务器还是连上这个沙箱」，并附 toy-js-sdk-abilities.md / toy.d.ts。先装好 Toy CLI（v0.6.5）并完成 OAuth 登录。实现：build_toy.py 生成独立发布包 方域纪元-Toy/（48 文件 / 15.1 MB，不改原项目）——①index.html 引入 toy-sdk.js + toy-bridge.js，页面自带 CSP（原 connect-src 只有蚂蚁系域名的允许列表）放行 s1.hdslb.com/*.bilibili.com/沙箱 wss+https；②entry-v2.js/entry-BnTeGC8A.js/mp-ui.js 三处 WebSocket 构造改为优先 window.__FY_RELAY_HOST__（Toy 为 https → 固定 wss），两处邀请链接由 location.origin 改为当前页面 URL（Toy 在 /toy/<slug>/ 子路径）；③关键补全：排查发现 mp-ui.js 13 个同源 /api/...（房间目录/账号/好友/论坛/聊天）与 room-deeplink.js 的 /qr 在 Toy 域名下会打到 bilibili 全 404，故桥接层集中重写根绝对路径到沙箱绝对地址（包内相对资源不动），并由 patch_toy_cors.py 给 server.js 的 serveStatic 补 CORS 头 + OPTIONS 预检 204（纯附加，WebSocket 走独立 upgrade 不受影响，独立端口 3904 实测 OPTIONS 204 / Allow-Origin:* / GET /api/rooms 200 / wss 101）；④账户功能：window.__fyToy 封装 isSupport('getUserProfile') + 用户手势触发的 getUserProfile()，B站 昵称按 ^[A-Za-z0-9_]{3,16}$ 清洗、不合规用 toyOpenId FNV-1a 派生 Bili_xxxxxxxx，写入 mpx-name/mc-mp-name，toyOpenId 不写日志；像素风账户角标，非 Toy 环境降级游客。能力申请：toy CLI 无 ability/permission/apply 命令，申请在创作中心网页端、结果走 toy notify --category 2；实测预览页 isSupport('getUserProfile') 已为 true，当前即可直接用。新增 tests/test_toy_pack.py（29/29，含 Playwright 路由拦截 Toy SDK 验证 getUserProfile 调用→中文昵称安全映射→昵称落盘）。发布按官方两段式：仅跑 toy create --json（不带 --yes）生成预览 https://www.bilibili.com/toy/preview/author_Z6fV6e1L/index.html，未提交审核（待用户确认）。真机验证：预览页外壳 + www.bilibilitoy.com iframe、window.toy 真实存在、跨域 wss 到沙箱 open 成功、CSP 放行生效、游戏 canvas 与账户角标均渲染；跨站 fetch('/api/rooms') 被 CORS 拦因公网 3000 仍是旧进程，备好 restart_server_cors.sh 一键重启（联机 WebSocket 不受 CORS 限制，不重启也能联机）。原项目 game/、4 份 build bundle、技能包 runtime 零改动"
+    },
+    {
+      "version": "2026.11.07.2",
+      "date": "2026-11-07",
+      "text": "重制 AI 陪玩技能包 2.0（自包含网站运行时）：用户反馈「AI 有时会说没有 server.js 之类的文件」。根因是旧技能包只带薄客户端，却让 AI 执行 python3 agent.py --server <站点地址> 并假设工作区存在 方块世界-联机版/ 项目（含 server.js / agent.py / ai-bridge.js），且线上站点地址只写在仓库 README、技能包里只字未提，端口示例还停留在过时的 8902。重制后：skills/方域纪元-AI陪玩/ 自带 runtime/ 精简网站运行时（server.js + forum.js + build/win-app/account.js + bridge/gate-tunnel.js + 完整 game/ 静态资源 + ws/qrcode 依赖闭包共 30 包，约 18 MB / zip 压缩后 7.89 MB），隔离目录实测可独立启动（首页 200、entry-v2.js 4.4 MB、/__mp WebSocket 101，gate-runner.js 缺失自动跳过不影响网页联机）；新增 scripts/bootstrap.py（check/serve/play/stop，线上优先、不可达自动本地，stop 会补 SIGKILL 因为 server.js 捕获 SIGTERM 只置标志不退出）、路径自解析版 scripts/agent.py（资源按 环境变量→runtime→scripts 平铺→工作区项目 顺序查找，默认站点改为线上）与平铺的 ai-bridge.js/gl_stub.js；重写 SKILL.md（第 0 节直接列出每个文件的确切位置并明确「严禁回答没有 server.js」，消除全部 <占位符> 与 8902）、新增 STARTUP.md（进入网站三条路径、server.js 启动/环境变量/健康检查/停止坑/排错 Q&A）、补齐 LANGUAGES.md；更新 skills-pack-README.md 并重打 方域纪元-技能包.zip（384 文件）。新增 tests/test_skill_pack.py（15/15：文件清单、语法、无占位符、隔离副本不引用工作区、无 runtime 时回退、隔离启动 server.js + WebSocket 握手）。三处（项目源 / 已安装 ~/.codebuddy/skills/ / zip）关键文件 md5 完全一致，线上 3000 主服务未受影响"
+    },
+    {
+      "version": "2026.11.07.1",
+      "date": "2026-11-07",
+      "text": "修复标题屏皮肤 3D 预览全黑：用户反馈「皮肤 3D 模型是黑的」。根因是实体片元着色器 c.rgb *= texture(u_lightmap, v_lm).rgb（jAe.state() 默认 useLightmap:!0），而 class FJ(renderer.batch) 的 lightmap 初值 null，只在进世界后由 renderEntities 赋 this.lightmap.texture；标题屏复用引擎 class kBe 离屏 FBO 渲染时 TEXTURE1 未绑定 → 采样黑色 → 整个模型 ×0 全黑（物品栏小人不黑正是因已进世界）。此前 tests/gl_stub.js 的 readPixels 恒填固定蓝色、测试只断言 canvas 尺寸（240×320），从未覆盖像素内容，故 30/30 全过却漏掉此问题。修复：patch_skins_v2.py 的 __skinPreview.get() 新增 ensureLightmap()，渲染前 if(!x.lightmap) 补一张全白 16×16 lightmap（Ge(gl,16,16,全255)），渲染后 x.lightmap=sv.lm 恢复原值不污染主渲染；进世界后自带 lightmap 则完全不介入。同时增强 gl_stub.js：__glStubLightmapMode 忠实模拟 u_lightmap 采样（TEXTURE1 空→readPixels 输出全黑），默认行为不变不影响既有回归；新增 activeTexture/texImage2D/按纹理单元记录绑定。新增 tests/test_skins_3d_light.py（8/8）：用 Playwright 请求拦截分别加载修复前(/tmp/fy-backup6)/修复后 bundle 做像素对照——修复前 76800 像素全黑/TEXTURE1 未绑定/无全白上传，修复后 76800 像素全彩色/TEXTURE1 已绑定/上传全白 16×16/渲染后恢复 null/仍 240×320 无报错。4 份 bundle 干净基线重放、幂等、ESM 语法、marker、md5 校验通过；全量回归无退化"
+    },
+    {
+      "version": "2026.11.07",
+      "date": "2026-11-07",
+      "text": "皮肤库 2.0：可视化皮肤面板 + 自定义皮肤上传 + 联机全量同步（patch_skins_v2.py 单脚本收口，同步 4 份 entry-v2.js）：按用户反馈把 1.0「逐个调的枚举界面」整体换成可视化选择——①主界面「皮肤」按钮移到「教程」正下方（桌面标题屏行距改 7 行、Android 变体整段重排，均不超屏）；②新面板 window.__skinPicker（注入 bundle 顶层，不改 4 份内容不一致的 mp-ui.js/css）：左侧 2D 网格为纯 <canvas> 预览卡片（全部纯图、无任何皮肤名，1.0 的「苍穹/星砂/守望/默认皮肤」艺名彻底删除），点卡片直接选中；右侧 3D 可旋转预览复用引擎原生 class kBe 离屏 FBO + readPixels（标题屏无 g.player，改用 new pt() 造原型 + Object.defineProperties 锁朝向 + Proxy 兜底补齐 renderPlayer 所需字段，实测返回真实 240×320 canvas）；③支持上传 64×64 PNG 自定义皮肤（解码 16384B RGBA / base64 约 21KB，无需分块即可过 320KB guest→host 上限），持久化 mc.skins.custom.v1，可删除、非 64×64 拒绝；④联机同步给房间所有人：新增 ee.SkinData(22) / ft.SkinData(47)（校验 Z6(24576)）、皮肤索引上限 Oe(0,3)→Oe(0,1023)、broadcastSkinData / onGuestSkinData，新 guest 加入时 onGuestSkin 补发全量自定义皮肤表（含 host 自己）；本地身份用可注入、可缓存的 setLocalUuid / lu 加固，消除对 window.__game.player 时序的依赖；⑤原 7 个部件开关 + 主手收进面板底部折叠区，复用原 opts 键；Esc / 点遮罩 / 「完成」关闭并释放指针锁。bridge/javagate.js（未知帧 default→ignored++）、server.js、Java jar 零改动。新增 tests/test_skins_v2.py（30/30）、更新 tests/test_skins.py（33/33）；回归 test_super_smooth.py 39/39、test_super_smooth_auto.py 38/38、test_custom_quality.py 23/23、test_fullscreen.py 12/12、标题屏 21/21、test_ui.py、test_rooms_dir.js 51/51；4 份 bundle ESM 语法 + marker + md5 校验通过，幂等重放全跳过，本地 3000 服务热更新 md5 与本地一致。已知既有陈旧项（与本次无关）：verify_tutorial_ui.py / test_tutorial_menu.py 仍断言 11-01 教程改版前的旧 DOM（该 harness 不加载 entry-v2.js），test_relay.js 首页断言未考虑 gzip"
+    },
+    {
+      "version": "2026.11.06.1",
+      "date": "2026-11-06",
+      "text": "新增自定义画质 / 内置皮肤（联机互见）/ 浏览器全屏：三个可重放幂等补丁同步 4 份 entry-v2.js（Android 标题屏用独立锚点）。①「自定义画质」默认关闭，打开后「画质档位」控件才可用，可手动锁定 1~6 档、不受设备 ceiling 限制，开启期间暂停自动 45 帧闭环，关闭复用 ssbak 完整恢复原画质并补一次 saveOptions() 防刷新残留；②3 张 64×64 RGBA PNG（game/assets/skins/1..3.png）由补丁转 base64 内联（atob 同步解码），主界面新增原版 Ht 灰钮「皮肤」→ 原版皮肤设置屏「内置皮肤」枚举（默认 / 苍穹 / 星砂 / 守望），默认皮肤逐字节保留；联机互见靠新增 ee.Skin(21) / ft.Skin(46) 两条轻量消息 + jAe.skinFor(entity) 按 uuid 分发 4 张预建贴图（GUI 假实体回退默认），完全不动 Hello / AddPlayer / L7t，故 bridge/javagate.js（未知帧 default→ignored++）、server.js 零改动，Java 互通不受影响；③视频设置屏加「全屏 / 退出全屏」灰钮，复用 F11 抽成的 window.__toggleFullscreen()，全屏属会话态不做 opts 持久化。新增 tests/test_custom_quality.py(23/23)、test_skins.py(29/29)、test_fullscreen.py(12/12)；回归 test_super_smooth.py 39/39、test_super_smooth_auto.py 38/38、标题屏 21/21、test_rooms_dir.js 51/51，4 份 bundle ESM 语法 + md5 校验通过"
+    },
+    {
+      "version": "2026.11.06",
+      "date": "2026-11-06",
+      "text": "超级流畅模式升级为设备自适应 + 45 FPS 闭环：原实现一刀切把画质压到最低固定值，且 renderBudget 实际只守约 40 FPS。新增 window.__ssTuner（patch_super_smooth_auto.py，6 处幂等锚点同步 4 份 entry-v2.js）：①按 CPU 核数 / 内存 / DPR / 移动端 / WebGL 上限自动分低·中·高三档，决定起始档位与可上探上限（0/2、1/4、2/5）；②6 档画质阶梯（渲染距离 4→12、分辨率 .55→1.0、光影/云层/粒子逐步放开），数值以 ssbak 原值封顶且绝不回写；③以累计帧时间驱动的 45 FPS 闭环（EMA + p75 窗口 + [19,26]ms 滞回 + 4s/8s 冷却 + 升档观察期回退锁 ceiling），与全局 renderBudget.pressure 按时间尺度分离、互不重复降档；④ssApply() 静态预设一字未改、active 仅由 inWorld && spawned && !screen && !hidden 门控下的 tick() 置位，故 39 项既有回归全过；⑤设置项显示「N/6 档 · 目标 45」、性能 HUD 显示实时 FPS/档位、选项说明改为自适应文案。新增 tests/test_super_smooth_auto.py（38/38）；回归 test_super_smooth.py 39/39、标题屏冒烟 21/21，4 份 bundle ESM 语法校验通过"
+    },
+    {
+      "version": "2026.10.24.7",
+      "date": "2026-10-25",
+      "text": "修复天空盒面序「顺序不对」：旧表套标准 GL cubemap 公式，与源图实际相邻关系矛盾（−Z 右侧不可能是 +X）⇒ 山谷被两道石墙夹住。改为约束求解：放置 = (法向 n, 面内 u 轴 es, 面内 v 轴 et)，et=n×es 右手系，共 24 种放置回溯搜索，相邻面沿共享棱取 96 个 3D 点两边投影比色——真实棱误差 0.02~8.57、非相邻棱 22.8~24.1 干净分离，解唯一（差整体旋转）。定案：环 0→1→2→3 = +X→+Z→−X→−Z，f4=+Y 天空（61% 蓝天像素）、f5=−Y 地面；平面兜底图 title-bg.jpg 与图集用同一张表重建；新增 12 条共享棱连续性断言；事故修复：补丁内容变更后重跑因锚点仍存在而重复插入 loadSkyAtlas/renderSkyBox，JS 类中靠后定义覆盖新版（线上静默运行旧面序，而所有 marker 计数仍为 1）——已外科手术删除旧块 + patch_fix2.py 加 legacy 防重入守卫 + 测试新增「类方法不得重复定义」断言（S2-9）；端到端校验：拦截引擎真实 bufferData 顶点 == 求解表，用引擎 viewProj 软光栅化与独立光线投射渲染平均差 0.00/255"
+    },
+    {
+      "version": "2026.10.24.6",
+      "date": "2026-10-24",
+      "text": "主界面背景改为原版立方体天空盒：用户反馈平面全景「多了好多张曲形的多余图片」——平面 cover 压图把靠近相机的巨兽/石塔拉成两块贴上去的侧景。改为六面 1024² 贴立方体内壁（assets/title-pan.jpg 3072×2048 图集 0.92MB，六格=原版 panorama_0..5），相机在立方体中心只旋转不平移，每面保持原始 90° 透视，远近关系正确 ⇒ 不再有贴片感；fovH 115° 按屏幕比例换算并钳制 50~92°，yaw 280° 起步 1.2°/s 缓慢环绕 + ±1.5° 轻摆；build/make-pan-atlas.py 生成图集，面序沿用边缘像素匹配结论（0→1→2→3 + 4上 +5下，误差 0.06~9.2）；新增 tests/test_title_sky.py（20 项）；圆柱模式 u 环绕 2 圈改 1 圈（消除镜像重复）；保留 mc.titlebg.mode=flat（平面图）/=3d（圆柱）/on=0（动态天空）"
+    },
+    {
+      "version": "2026.10.24.5",
+      "date": "2026-10-24",
+      "text": "修复原版全景错位：±45° 范围内对角方向的主轴是 Y，会采到上/下面（而上下面的面内朝向未知）→ 画面上下出现菱形错位区；改为 ±34° 纯四侧面重投影（4096×774, 0.48MB），并在 build/make-panorama.py 加 assert y_cnt==0 防止复发；四侧环序由边缘像素匹配定案（0→1→2→3，匹配误差 11.1 vs 次优 96.5），不再依赖肉眼判断"
+    },
+    {
+      "version": "2026.10.24.4",
+      "date": "2026-10-24",
+      "text": "换用 经典原版 1.21.8 主菜单全景：官方六面 cubemap（vanilla-panorama-1.21.8.zip）重投影为 4096×1024 等距柱状全景（纬度 ±45°，JPEG 0.64MB），平面滚动 cover 自适应填满屏幕，滚动速度 0.006→0.002/s；新增 build/make-panorama.py 与 assets-src/vanilla-panorama/ 六面源图，面序经接缝连续性验证（0=北/1=东/2=南/3=西/4=上/5=下，v 不翻转）"
+    },
+    {
+      "version": "2026.10.24.3",
+      "date": "2026-10-24",
+      "text": "应用户要求改为平面滚动：移除默认 3D 圆柱环绕，改为全屏平面贴图 + cover 自适应（uvScale=min(1,S/I)/min(1,I/S)，任何屏幕比例都填满、不变形、不留边）+ 水平循环滚动（0.006/s，约 167 秒一幅，MIRRORED_REPEAT 镜像无缝）——滚动一周即可看完整幅风景；mc.titlebg.roll=0 停止滚动，mc.titlebg.mode=3d 保留圆柱 3D 模式可选"
+    },
+    {
+      "version": "2026.10.24.2",
+      "date": "2026-10-24",
+      "text": "按反馈修正 3D 全景观感：①方向修正确立（圆柱底部顶点 uv.v 原为 0，而纹理 v=0 是图片顶部 ⇒ 画面上下颠倒；静态 quad 同样修正）；②按原图比例消除垂直拉伸（圆柱高改由 πR×bgH/bgW 计算，原来固定 H=24 把 2:1 图拉了 27%）；③减速反向（6°/s → 1.2°/s 反向环绕，pitch 摆动 ±5° → ±2.5° 周期 157s）；④画面更满（垂直 fov 70→60，相机基准下俯 6° 使地形占屏 59%、天空 41%）；新增 6 条源码级观感断言（正立/比例/反向/速度/fov）锁死参数"
+    },
+    {
+      "version": "2026.10.24.1",
+      "date": "2026-10-24",
+      "text": "应用户要求：把指定风景图做成 3D 全景滚动背景——图片贴在圆柱内壁（R=12/H=24/64 段），相机在中心以 6°/s 环绕 + ±5° 俯仰轻摆，零生成零等待；素材修复：原图两块白色未渲染区已用纯天空区镜像重建、地形带裁切重构为 1024×512 标准 2:1 全景（无白块无接缝线），MIRRORED_REPEAT 180° 镜像拼接无缝环绕；保留三档可逆开关（roll=0 静态封面 / titlebg.on=0 动态天空 / panorama.on=1 引擎全景）；着色器创建全程 try/catch 兜底；离线 numpy 复算圆柱投影做构图校验（横屏天空 50%、竖屏 56%）"
+    },
+    {
+      "version": "2026.10.24",
+      "date": "2026-10-24",
+      "text": "修复真机（Android Chrome）标题屏背景图着色器编译失败致游戏无法启动：GLSL 语句补分号（titlebg VS/FS 各缺一个 ;，沙箱 WebGL 桩不编译着色器故本地全绿真机即崩）；renderImage 增加着色器创建 try/catch 兜底（失败清 bgTex 回退动态天空，不再中断启动流程）；顺带修复 __PAN_VS/__PAN_FS 同样缺分号（全景路径外层有 try 故仅静默回退天空，真机全景从未真正渲染）；新增 tests/test_shader_compile.py：glslangValidator 对 bundle 全部 29 个 GLSL ES 3.00 源码真编译回归"
+    },
+    {
+      "version": "2026.10.23.2",
+      "date": "2026-10-23",
+      "text": "应用户要求：以指定风景图作为主界面背景（assets/title-bg.png 1024×768，后台异步加载不阻塞启动，封面适配 uv 裁切不变形，就绪前动态天空兜底）；保留可逆开关：mc.titlebg.on=0 回退动态天空、mc.panorama.on=1 恢复滚动全景；图片加载修复 createImageBitmap close 后宽高归零导致 uv NaN 的问题"
+    },
+    {
+      "version": "2026.10.23.1",
+      "date": "2026-10-23",
+      "text": "应用户要求：主界面默认关闭滚动全景（进游戏零等待，标题屏改动态天空背景），全景能力保留并加可逆开关 localStorage mc.panorama.on=1（开启后生成+IndexedDB 六面 PNG 缓存，二次启动 0.2s 就绪，看门狗 30s→60s，遮罩加「点击跳过等待」）；根治网页容器导出/导入卡死：根因为 base.js 桥接 postMessage 无人应答致 Promise 永不 settle，现桥接 6s 超时→标记损坏（mc.lgFile.v1）→<a download> 兜底，脱离手势时提示「请再次点击」，启动探针预标记；导出/导入阶段文案改为「正在保存文件…」/「正在导入世界…」"
+    },
+    {
+      "version": "2026.10.23",
+      "date": "2026-10-22",
+      "text": "存档导出/导入（手机端与应用端均弹文件选择）；主界面滚动全景背景（后台生成113区块+六面FBO捕获+启动进度遮罩+30s看门狗兜底）；修复标题屏偶发闪烁旧品牌字样（logo注册门控+品牌统一为方域纪元）；新增超级流畅画质选项（低配设备保45帧，默认关闭）"
+    },
+    {
+      "version": "2026.10.22",
+      "date": "2026-10-22",
+      "text": "修复退出登录后重新打开账号面板会刷新整个游戏的问题：就地恢复登录表单并切回登录模式，刷新会导致游戏中断；同时回滚引擎入口文件至 2026.10.21.1 良好版本"
+    },
+    {
+      "version": "2026.10.21.1",
+      "date": "2026-10-21",
+      "text": "修复 npm start 入口（根 server.js）缺少账号/好友 API 路由导致网页端登录报'服务端响应异常'；HTML 响应时提示明确化为'当前服务器未提供账号服务'"
+    },
+    {
+      "version": "2026.10.21",
+      "date": "2026-10-20",
+      "text": "账号/好友/邀请系统上线（注册登录、好友搜索添加、在线状态、房间邀请码弹窗）；修复七项实测问题：①登录后账号面板可再进入②好友搜索框可点击输入③已登录好友面板无登录按钮残留④账号/好友面板显示本人编号+复制按钮⑤设置屏邀请对话框不再闪现（根因：服务端token未持久化，重启即失效被静默登出）⑥多人游戏支持中文用户名⑦加入游戏默认名取账号用户名"
+    },
+    {
+      "version": "2026.10.19.1",
+      "date": "2026-10-19",
+      "text": "论坛大厅恢复全屏，按钮改用与单人/多人模式界面同款的引擎灰钮设计；修复 Windows 版启动闪退（端口占用自动顺延+异常弹窗+启动日志）"
+    },
+    {
+      "version": "2026.10.19",
+      "date": "2026-10-19",
+      "text": "修复手机版黑屏（WebViewAssetLoader 本地虚拟源加载，根治 file:// CORS 拦截）；新增启动图标（自适应+传统全密度）"
+    },
+    {
+      "version": "2026.10.18.3",
+      "date": "2026-10-18",
+      "text": "论坛大厅尺寸减小 30%；版本号改为日期记数法"
+    },
+    {
+      "version": "2026.10.18.2",
+      "date": "2026-10-18",
+      "text": "恢复中文 give/enchant 指令（联机增强补丁）"
+    },
+    {
+      "version": "2026.10.18.1",
+      "date": "2026-10-18",
+      "text": "撤销语言选择功能，恢复纯简体中文版"
+    },
+    {
+      "version": "2026.10.17",
+      "date": "2026-10-17",
+      "text": "多语言系统（简体/繁體/English/文言文）——已撤销"
+    }
+  ]
 }

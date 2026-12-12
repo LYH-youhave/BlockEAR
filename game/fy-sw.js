@@ -13,7 +13,7 @@
  */
 "use strict";
 
-var VERSION = "20261212-1";
+var VERSION = "20261212-4";
 var CACHE = "fy-static-" + VERSION;
 var MAX_ENTRIES = 220;          // 上限，防止长期积累撑爆配额
 var CORE = ["./public/icon-192.png", "./public/icon-512.png"];

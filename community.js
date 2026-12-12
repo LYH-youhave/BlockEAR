@@ -1,7 +1,7 @@
 "use strict";
 /* 方域纪元 · 社区功能服务端（独立权威机版）
  * 覆盖前端 fy-music / fy-mods / fy-feedback / 皮肤代理 所需的全部接口。
- * 所有数据落本机 DATA_DIR；音乐与皮肤通过公开接口代理，不依赖任何第三方私有服务。
+ * 所有数据落本机 DATA_DIR，音乐与皮肤通过官方公开源代理，绝不连接作者主服务器。
  *
  * 提供的 HTTP 接口：
  *   POST /api/music/search      {name,limit}       -> {ok,songs:[{id,name,artists,album,duration,picUrl}]}
@@ -29,6 +29,8 @@ const DATA_DIR = process.env.FANGYU_DATA_DIR || path.join(__dirname, "data");
 const MODS_DIR = path.join(__dirname, "game", "assets", "mods");
 const FEEDBACK_FILE = path.join(DATA_DIR, "feedback.json");
 const MODS_FILE = path.join(DATA_DIR, "mods.json");
+const PERSONAL_MODS_FILE = path.join(DATA_DIR, "personal-mods.json");
+const PERSONAL_MODS_DIR = path.join(__dirname, "game", "assets", "personal-mods");
 
 /* account 模块：复用其 auth / isAuthor 做管理员鉴权（可选注入） */
 let account = null;
@@ -290,6 +292,95 @@ function modsCode(res, url) {
   res.end(code);
 }
 
+/* ================= 个人私有 Mod 空间 =================
+ * 每个玩家把自己的 mod JS 存在账号私有空间，不进公共广场、不经管理员审核。
+ * 隔离键用账号 code（玩家唯一编号）；文件落 game/assets/personal-mods/<code>__<id>.js。
+ * shared=1 的 mod 允许同房间其他人按 code+id 读取，用于联机时分享自己做的 mod。
+ */
+function acctOf(token) {
+  if (!account) return null;
+  try {
+    const a = account.auth(String(token || ""));
+    if (!a) return null;
+    return { code: String(a.code || a.id || ""), username: String(a.username || "") };
+  } catch (e) { return null; }
+}
+function readPersonal() {
+  const db = loadJson(PERSONAL_MODS_FILE, { owners: {} });
+  if (!db.owners || typeof db.owners !== "object") db.owners = {};
+  return db;
+}
+function personalFileName(code, id) {
+  return safeId(code) + "__" + safeId(id) + ".js";
+}
+function personalList(res, url) {
+  const who = acctOf(url.searchParams.get("token") || "");
+  if (!who) return sendJson(res, 200, { ok: false, error: "未登录" });
+  const db = readPersonal();
+  const arr = db.owners[who.code] || [];
+  const mods = arr.map((m) => ({
+    id: m.id, name: m.name || m.id, version: m.version || "1.0.0",
+    desc: m.desc || "", shared: !!m.shared, updatedAt: m.updatedAt || 0,
+  })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  sendJson(res, 200, { ok: true, account: who, mods });
+}
+function personalUpload(res, body) {
+  if (!body || body.__bad || body.__tooBig) return sendJson(res, 200, { ok: false, error: "请求无效" });
+  const who = acctOf(body.token || "");
+  if (!who) return sendJson(res, 200, { ok: false, error: "未登录" });
+  const id = safeId(body.id);
+  if (!id) return sendJson(res, 200, { ok: false, error: "mod id 无效" });
+  const code = String(body.code || "").slice(0, 200000);
+  if (!code.trim()) return sendJson(res, 200, { ok: false, error: "mod 源码为空" });
+  const db = readPersonal();
+  if (!Array.isArray(db.owners[who.code])) db.owners[who.code] = [];
+  const arr = db.owners[who.code];
+  const meta = {
+    id, name: String(body.name || id).slice(0, 60),
+    version: String(body.version || "1.0.0").slice(0, 20),
+    desc: String(body.desc || "").slice(0, 200),
+    shared: !!body.shared, updatedAt: Date.now(),
+  };
+  const at = arr.findIndex((m) => m && m.id === id);
+  if (at >= 0) arr[at] = meta; else arr.push(meta);
+  saveJson(PERSONAL_MODS_FILE, db);
+  try {
+    fs.mkdirSync(PERSONAL_MODS_DIR, { recursive: true });
+    fs.writeFileSync(path.join(PERSONAL_MODS_DIR, personalFileName(who.code, id)), code);
+  } catch (e) { return sendJson(res, 200, { ok: false, error: "源码保存失败" }); }
+  sendJson(res, 200, { ok: true, id, shared: meta.shared });
+}
+function personalDelete(res, url) {
+  const who = acctOf(url.searchParams.get("token") || "");
+  if (!who) return sendJson(res, 200, { ok: false, error: "未登录" });
+  const id = safeId(url.searchParams.get("id") || "");
+  if (!id) return sendJson(res, 200, { ok: false, error: "mod id 无效" });
+  const db = readPersonal();
+  const arr = db.owners[who.code] || [];
+  db.owners[who.code] = arr.filter((m) => m && m.id !== id);
+  saveJson(PERSONAL_MODS_FILE, db);
+  try { fs.unlinkSync(path.join(PERSONAL_MODS_DIR, personalFileName(who.code, id))); } catch (e) {}
+  sendJson(res, 200, { ok: true });
+}
+function personalCode(res, url) {
+  const who = acctOf(url.searchParams.get("token") || "");
+  if (!who) return sendJson(res, 200, { ok: false, error: "未登录" });
+  const owner = safeId(url.searchParams.get("owner") || who.code);
+  const id = safeId(url.searchParams.get("id") || "");
+  if (!id) return sendJson(res, 200, { ok: false, error: "mod id 无效" });
+  const db = readPersonal();
+  const arr = db.owners[owner] || [];
+  const m = arr.find((x) => x && x.id === id);
+  if (!m) return sendJson(res, 404, { ok: false, error: "mod 不存在" });
+  if (owner !== safeId(who.code) && !m.shared)
+    return sendJson(res, 403, { ok: false, error: "该 mod 未分享" });
+  let code;
+  try { code = fs.readFileSync(path.join(PERSONAL_MODS_DIR, personalFileName(owner, id)), "utf8"); }
+  catch (e) { return sendJson(res, 404, { ok: false, error: "源码丢失" }); }
+  res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(code);
+}
+
 /* ================= 皮肤查询代理 ================= */
 // playerdb.co -> uuid -> crafatar.com 取 PNG -> pngjs 解码 -> 64x64 RGBA base64
 function skinQuery(res, url) {
@@ -333,6 +424,64 @@ function skinQuery(res, url) {
 
 /* ================= HTTP 路由入口 ================= */
 // 返回 true 表示已处理
+/* ================= OAuth 设备授权流程（供 AI 模组 CLI 登录）=================
+ * 参考 OAuth 2.0 Device Authorization Grant：
+ *   1) CLI 请求 /api/oauth/device 拿到 user_code + device_code；
+ *   2) 用户在浏览器打开 verification_uri，用已登录的管理员账号输入 user_code 授权；
+ *   3) CLI 轮询 /api/oauth/token，授权成功后拿到该管理员的 account token。
+ * 全程 CLI 不接触管理员密码；token 仅内存态，进程重启即失效（需重新授权）。
+ */
+const OAUTH_TTL = 10 * 60 * 1000;             // 授权请求 10 分钟有效
+const OAUTH_POLL_MIN = 2000;                  // CLI 轮询间隔下限（毫秒）
+const oauthDevices = new Map();               // device_code -> {user_code,status,token,account,exp}
+const oauthByUser = new Map();                // user_code -> device_code
+function randCode(n) {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = "";
+  const b = require("crypto").randomBytes(n);
+  for (let i = 0; i < n; i++) s += A[b[i] % A.length];
+  return s;
+}
+function oauthCleanup() {
+  const now = Date.now();
+  for (const [dc, d] of oauthDevices) if (d.exp < now) {
+    oauthDevices.delete(dc);
+    if (d.user_code) oauthByUser.delete(d.user_code);
+  }
+}
+function oauthDevice(res) {
+  oauthCleanup();
+  const device_code = require("crypto").randomBytes(24).toString("hex");
+  let user_code = randCode(8);
+  while (oauthByUser.has(user_code)) user_code = randCode(8);
+  const rec = { user_code, status: "pending", token: null, account: null, exp: Date.now() + OAUTH_TTL };
+  oauthDevices.set(device_code, rec);
+  oauthByUser.set(user_code, device_code);
+  const base = OAUTH_BASE_URL || "";
+  sendJson(res, 200, {
+    ok: true, device_code, user_code,
+    verification_uri: base + "/oauth.html?user_code=" + encodeURIComponent(user_code),
+    expires_in: Math.floor(OAUTH_TTL / 1000), interval: OAUTH_POLL_MIN,
+  });
+}
+function oauthApprove(res, body) {
+  const uc = String((body && body.user_code) || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const token = String((body && body.token) || "");
+  if (!uc || !token) return sendJson(res, 200, { ok: false, error: "缺少授权码或登录态" });
+  const acc = account && account.auth ? account.auth(token) : null;
+  if (!acc || !account.isAuthor(acc)) return sendJson(res, 200, { ok: false, error: "需要用管理员账号授权" });
+  oauthCleanup();
+  const dc = oauthByUser.get(uc);
+  if (!dc) return sendJson(res, 200, { ok: false, error: "授权码无效或已过期" });
+  const rec = oauthDevices.get(dc);
+  if (!rec) return sendJson(res, 200, { ok: false, error: "授权请求已失效" });
+  rec.status = "approved"; rec.token = token;
+  rec.account = { code: acc.code, username: acc.username, isAuthor: true };
+  return sendJson(res, 200, { ok: true, username: acc.username, code: acc.code });
+}
+/* 授权页/CLI 需要拼出可点击的完整地址；由 server 注入公网前缀（可选）。 */
+let OAUTH_BASE_URL = "";
+function setOAuthBase(base) { OAUTH_BASE_URL = String(base || "").replace(/\/$/, ""); }
+
 function handle(req, res, url) {
   const p = url.pathname;
   const m = req.method;
@@ -350,8 +499,33 @@ function handle(req, res, url) {
   if (p === "/api/mods/pending" && m === "GET") return modsPending(res, url), true;
   if (p === "/api/mods/review" && m === "POST")
     return readBody(req, 8 * 1024, (b) => modsReview(res, b)), true;
+  if (p === "/api/mymods" && m === "GET") return personalList(res, url), true;
+  if (p === "/api/mymods" && m === "POST")
+    return readBody(req, 256 * 1024, (b) => personalUpload(res, b)), true;
+  if (p === "/api/mymods" && m === "DELETE") return personalDelete(res, url), true;
+  if (p === "/api/mymods/code" && m === "GET") return personalCode(res, url), true;
+  if (p === "/api/oauth/device" && m === "POST") return oauthDevice(res), true;
+  if (p === "/api/oauth/approve" && m === "POST")
+    return readBody(req, 8 * 1024, (b) => oauthApprove(res, b)), true;
+  if (p === "/api/oauth/token" && m === "POST")
+    return readBody(req, 8 * 1024, (b) => oauthToken(res, b)), true;
   if (p === "/api/skin/query" && m === "GET") return skinQuery(res, url), true;
   return false;
+}
+function oauthToken(res, body) {
+  const dc = String((body && body.device_code) || "");
+  const rec = oauthDevices.get(dc);
+  if (!rec) return sendJson(res, 200, { ok: false, error: "expired", error_description: "授权请求不存在或已过期，请重新登录" });
+  if (rec.exp < Date.now()) {
+    oauthDevices.delete(dc); if (rec.user_code) oauthByUser.delete(rec.user_code);
+    return sendJson(res, 200, { ok: false, error: "expired", error_description: "授权已过期，请重新登录" });
+  }
+  if (rec.status === "pending") return sendJson(res, 200, { ok: false, error: "authorization_pending", error_description: "等待用户在浏览器授权…" });
+  if (rec.status === "denied") return sendJson(res, 200, { ok: false, error: "access_denied", error_description: "用户拒绝了授权" });
+  /* approved：一次性交出 token 后失效，避免长期暴露在轮询接口 */
+  const out = { ok: true, token: rec.token, account: rec.account };
+  oauthDevices.delete(dc); if (rec.user_code) oauthByUser.delete(rec.user_code);
+  return sendJson(res, 200, out);
 }
 
 /* ================= 房间同听 WebSocket（/__music）================= */
@@ -412,8 +586,10 @@ function handleMusicUpgrade(req, socket, head) {
 }
 
 module.exports = {
-  handle, setAccount,
+  handle, setAccount, setOAuthBase,
   initMusicWs, isMusicPath, handleMusicUpgrade,
   _paths: ["/api/music/search", "/api/music/url", "/api/feedback", "/api/mods",
-    "/api/mods/code", "/api/mods/pending", "/api/mods/review", "/api/skin/query"],
+    "/api/mods/code", "/api/mods/pending", "/api/mods/review", "/api/skin/query",
+    "/api/oauth/device", "/api/oauth/approve", "/api/oauth/token",
+    "/api/mymods", "/api/mymods/code"],
 };
