@@ -585,8 +585,8 @@
   /* #7：多人游戏玩家名默认取账号用户名。
    * 引擎加入屏通过 N9t("mc-mp-name")（sessionStorage 优先，再 localStorage）读默认名，
    * 且仅当通过名字正则才采用。这里在登录成功后把账号用户名写入两处存储。 */
-  /* 管理员专属标识：以服务端 /api/account 返回的 isAuthor 为准（不硬编码编号） */
-  function isAdminAcc(a) { return !!(a && (a.isAuthor === true)); }
+  /* 管理员专属标识：以服务端返回的 isAuthor 为准（不硬编码编号） */
+  function isAdminAcc(a) { return !!(a && a.isAuthor === true); }
   function starSpan(a) {
     return isAdminAcc(a)
       ? ' <span style="color:#ffd700;text-shadow:0 0 6px #ffb300;font-size:1.05em" title="网站作者 · 管理员">★</span>'
@@ -731,6 +731,8 @@
     $("#mpx-acct-gofr", win).addEventListener("click", function () { closeAccount(); openFriends(); });
     $("#mpx-acct-copy", win).addEventListener("click", function () { copyText(account.code); });
     $("#mpx-acct-logout", win).addEventListener("click", function () {
+      /* 主动退出：本次会话不再自动用 B站 身份登回去（下次重新进入游戏恢复自动登录） */
+      try { sessionStorage.setItem("fy-toy-auto-off", "1"); } catch (e) {}
       api("/api/account/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       saveSession("", null);
       closeWs();
@@ -1444,5 +1446,27 @@
       }).catch(function () { resolve(jrRooms); });
     });
   };
+
+  /* 账号缓存自愈：账号合并/换编号后，localStorage 里缓存的编号可能过期，
+     导致作者控制台按钮、金星、满级槽位等权限 UI 不显示。启动时用当前
+     token 向服务端核对一次，编号不一致就写回缓存并刷新页面。 */
+  (function fySyncAccount() {
+    if (!token) return;
+    var mark = "mpx-account-synced";
+    try { if (sessionStorage.getItem(mark) === token) return; } catch (e) {}
+    try { sessionStorage.setItem(mark, token); } catch (e) {}
+    api("/api/account/me").then(function (j) {
+      if (!j || !j.ok || !j.account) return;
+      var oldCode = account && account.code;
+      account = j.account;
+      try { localStorage.setItem("mpx-account", JSON.stringify(account)); } catch (e) {}
+      if (String(oldCode || "") !== String(j.account.code || "")) {
+        try { location.reload(); } catch (e) {}
+        return;
+      }
+      try { window.__fyAdmin && window.__fyAdmin.onAuth && window.__fyAdmin.onAuth(); } catch (e) {}
+      try { window.__fyCommunity && window.__fyCommunity.onAuth && window.__fyCommunity.onAuth(); } catch (e) {}
+    }).catch(function () {});
+  })();
 
 })();

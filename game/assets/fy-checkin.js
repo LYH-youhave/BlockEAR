@@ -760,7 +760,7 @@
     if (s === "login") sub = "登录后签到，换设备也在";
     else if (ss === "got") { sub = "已领取"; col = "#55FF55"; }
     else if (ss === "today") { sub = "今天签到就能领"; col = "#FFD24A"; }
-    else if (s === "all") { sub = "奖励已全部领取"; col = "#55FF55"; }
+    else if (s === "all") { sub = info && info.state && info.state.full ? "已全部签满 · 无需签到" : "奖励已全部领取"; col = "#55FF55"; }
     else if (s === "today") sub = "明天就能领";
     else sub = "再签 " + Math.max(1, fs + 1 - (info && info.state ? info.state.days : 0)) + " 天就能领";
     line(sub, 1, col);

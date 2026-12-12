@@ -705,6 +705,16 @@ function effectiveOwned(a) {
   return out;
 }
 function checkinInfo(a) {
+  /* 管理员签到恒为圆满：不占用每日签到、不写盘，直接按七日全签展示 */
+  if (isAuthor(a)) {
+    var _c = a.checkin && typeof a.checkin === "object" ? a.checkin : {};
+    var _full = CHECKIN_REWARDS.length;
+    return {
+      days: _full, total: Math.max(_full, _c.total | 0), lastDay: bjDay(Date.now()),
+      today: true, canClaim: false, full: true,
+      nextReward: CHECKIN_REWARDS[_full - 1], dayKey: bjDay(Date.now())
+    };
+  }
   var c = a && a.checkin && typeof a.checkin === "object"
     ? a.checkin : { days: 0, lastDay: "", total: 0 };
   var days = Math.max(0, Math.min(CHECKIN_REWARDS.length, c.days | 0));
@@ -728,6 +738,13 @@ function communityInfo(a) {
 function checkinClaim(token) {
   var a = auth(token);
   if (!a) return { status: 401, json: { ok: false, error: "请先登录账号" } };
+  /* 管理员签到恒圆满：再点也只回一句提示，不改数据 */
+  if (isAuthor(a)) {
+    var _st = checkinInfo(a);
+    return { json: { ok: true, full: true, days: _st.days, total: _st.total,
+      reward: "", rewardName: "签到已圆满", state: _st,
+      owned: effectiveOwned(a), look: lookOf(a), account: publicAccount(a) } };
+  }
   var info = checkinInfo(a);
   if (info.today) return { status: 409, json: { ok: false, error: "今天已经签到过了，明天再来吧" } };
   if (info.days >= CHECKIN_REWARDS.length)

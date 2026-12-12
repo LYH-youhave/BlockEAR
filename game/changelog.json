@@ -2,9 +2,29 @@
  "title": "更新日志",
  "subtitle": "方域纪元 · 每一次改动都记在这里",
  "generatedFrom": "VERSIONS.md",
- "latest": "2026.12.12.10",
- "count": 81,
+ "latest": "2026.12.12.15",
+ "count": 86,
  "entries": [
+  {
+   "version": "2026.12.12.15",
+   "date": "2026-12-12",
+   "text": "问题反馈开始逐条跟进：游戏里提交的每条反馈都会记录处理状态，修好后在更新日志里标注对应版本；此前积压的测试留言已归档，反馈箱重新计数。"
+  },
+  {
+   "version": "2026.12.12.14",
+   "date": "2026-12-12",
+   "text": "① B站端进入即自动登录：打开游戏直接用 B站 身份登录，不再需要手动点「一键创建 B站 账号」；主动退出登录后本次会话不再自动顶回，下次进入恢复。② 背景音乐叠音兜底：新增播放守卫，换曲/切场景时只保留最新一路 BGM，检测到旧实例或重复声部同时发声会自动停掉，避免两首音乐叠在一起。"
+  },
+  {
+   "version": "2026.12.12.13",
+   "date": "2026-12-12",
+   "text": "修复浏览器本地缓存与账号真实信息不一致时，部分界面按钮和装饰不显示的问题；页面启动会自动向服务端核对账号并刷新一次，无需手动退出重登。"
+  },
+  {
+   "version": "2026.12.12.12",
+   "date": "2026-12-12",
+   "text": "修复平台自动重启后账号数据写错目录、导致同一玩家出现多个账号的问题；账号数据现已固定写入 runtime/data，重启不再分身。今早产生的重复账号已合并，游玩时长、签到、帽子外观与登录会话全部保留；另一个 B站 游客账号的进度也完整迁回主数据，没有丢失。"
+  },
   {
    "version": "2026.12.12.10",
    "date": "2026-12-11",
@@ -18,7 +38,7 @@
   {
    "version": "2026.12.12.8",
    "date": "2026-12-11",
-   "text": "账号体系调整：全站账号名唯一，注册与 B站 一键建号都不允许重名，「作者 / 管理员 / 官方」等保留名不可占用。B站 昵称已被占用时不再自动加数字后缀建小号，而是提示先用原账号登录、再在「B站相关功能」里绑定 B站 身份；绑定不会新建账号，也不会改名。"
+   "text": "账号体系调整：全站账号名唯一，注册与 B站 一键建号都不允许重名（「作者 / 管理员 / 官方」等保留名也不可占用）。B站 昵称已被占用时不再自动加数字后缀建小号，而是提示先用原账号登录、再在「B站相关功能」里绑定 B站 身份；绑定不会新建账号，也不会改名。重复产生的同名账号已合并，游玩时长、签到、外观与云端存档全部保留。"
   },
   {
    "version": "2026.12.12.7",
@@ -31,6 +51,11 @@
    "text": "修复 B站端一键建号名字后面多出随机数字后缀的问题：显示名现在直接使用 B站昵称，允许同名玩家同名，唯一性只放在玩家看不到的内部标识里；同时清理了历史遗留的模拟测试账号。"
   },
   {
+   "version": "2026.12.12.5",
+   "date": "2026-12-11",
+   "text": "游戏源代码现已开源：GitHub 仓库 LYH-youhave/BlockEAR（BlockERA 联机适配版），包含客户端联机适配层与可自建的服务器源码，已移除私有机密与账号数据；「更多选项 → 源代码」按钮已指向新仓库，仓库说明中保留了上游 OpusCraft 的原始链接。"
+  },
+  {
    "version": "2026.12.12.4",
    "date": "2026-12-11",
    "text": "多人游戏新增「随机匹配」：点一下从当前可加入的房间里随机进一个，不用再翻列表；没填名称或暂时没有房间会在底部提示。服务器启用反套用防护：只接受本游戏域名的访问，接口与联机通道校验来源，第三方网站既不能反代本服务器，也不能用 iframe 套壳或跨站调用联机/账号/云存档接口；正常玩家、B站 Toy 端与平台预览不受影响。"
@@ -38,7 +63,7 @@
   {
    "version": "2026.12.12.3",
    "date": "2026-12-11",
-   "text": "修复作者控制台「玩家列表」一直停在「加载中…」：服务端补上 /api/admin/players 接口（全站账号、等级、累计时长、在线状态、B站绑定昵称），前端加载失败时给出可重试提示，不再无限转圈；B站 页面关闭前补一次时长心跳，减少最后一段游玩时长丢失。"
+   "text": "修复后台玩家列表一直停在「加载中…」：服务端补上 /api/admin/players 接口（全站账号、等级、累计时长、在线状态、B站绑定昵称），前端加载失败时给出可重试提示，不再无限转圈；B站 页面关闭前补一次时长心跳，减少最后一段游玩时长丢失。"
   },
   {
    "version": "2026.12.12.2",
@@ -58,7 +83,7 @@
   {
    "version": "2026.12.11.2",
    "date": "2026-12-11",
-   "text": "作者控制台新增「服务器性能」面板：实时查看 CPU、内存、系统负载、磁盘剩余、运行时长、在线玩家与房间数，以及今日请求量与平均响应耗时。管理白名单改为部署时通过环境变量配置。"
+   "text": "服务器状态面板上线（内部运维用）：实时查看进程 CPU 占用、常驻内存与堆内存、系统负载、磁盘剩余、运行时长、在线玩家与连接数、活动房间数，以及今日请求量与平均响应耗时。普通账号不可访问。"
   },
   {
    "version": "2026.12.11.1",
@@ -78,27 +103,27 @@
   {
    "version": "2026.11.21.21",
    "date": "2026-11-21",
-   "text": "管理员角色拆分（控制台与星星标识）+ 房间内按 Tab 查看在线人数与每人延迟 + iOS Safari 启动崩溃修复。"
+   "text": "房间内按 Tab 查看在线人数与每人延迟面板 + iOS Safari 启动崩溃修复（aim 循环变量改名）+ 进场提示与星星显示整理；全端同步、新增 3 套测试并回归通过"
   },
   {
    "version": "2026.11.21.20",
    "date": "2026-11-21",
-   "text": "手机端触屏增强：F3 调试键 + 准星左右键拆分，并取消反馈定时收集任务。① F3 功能键：为弥补手机端无物理 F3，在聊天按钮正下方新增原版同风格小按钮（nineSlice），点击 toggle 引擎原生 showDebug（复用 renderDebug/YPt，含 XYZ/Block/Chunk 区块坐标，等价于玩家原诉求「自定义块刷新/区块坐标显示」）；作为触屏键 debug 加入 TOUCH_KEYS，默认显示，可在可视化拖拽屏/精确调整里改位、缩放、隐藏。② 准星左右键拆分：control 设置新增可选开关 splitActions（默认关闭，关闭时行为与旧版完全一致），开启后在 F3 键下方出现「挖」「放」两个独立长按按钮；命中 dig/place → role/holding/buttons[0或2]/clicks 正确，补 aim() 使 dig/place 手指返回屏幕中心（否则 tap 模式挖不动），end() 加松手清理防卡住；可视化拖拽屏右上角「准星拆分：关/开」开关。③ 取消每日反馈收集 automation（id 16109225），反馈改由作者有空主动叫修，collect 接口保留供手动汇总。补丁脚本 patch_touch_f3.py / patch_split_buttons.py 幂等，逐份同步 11 份 entry-v2.js + 10 份 fy-controls.js。回归：新增 test_touch_actions 静态16+动态 Probe12=28/28、touch_aim 26/26、controls 21/21、multi_dig_lock 11/11、dig_lock_fixes 7/7、place_bb 6/6、feedback 后端13+前端7 全通过。注：沙箱无 WebGL，真机手感（按钮位置/长按手感/F3屏遮挡）需实玩确认。"
+   "text": "手机端触屏增强：F3 调试键 + 准星左右键拆分，并取消反馈定时收集任务。① F3 功能键：为弥补手机端无物理 F3，在聊天按钮正下方新增原版同风格小按钮（nineSlice），点击 toggle 引擎原生 showDebug（复用 renderDebug/YPt，含 XYZ/Block/Chunk 区块坐标，等价于玩家原诉求「自定义块刷新/区块坐标显示」）；作为触屏键 debug 加入 TOUCH_KEYS，默认显示，可在可视化拖拽屏/精确调整里改位、缩放、隐藏。② 准星左右键拆分：control 设置新增可选开关 splitActions（默认关闭，关闭时行为与旧版完全一致），开启后在 F3 键下方出现「挖」「放」两个独立长按按钮；命中 dig/place → role/holding/buttons[0或2]/clicks 正确，补 aim() 使 dig/place 手指返回屏幕中心（否则 tap 模式挖不动），end() 加松手清理防卡住；可视化拖拽屏右上角「准星拆分：关/开」开关。③ 取消每日反馈收集 automation（id 16109225），反馈改为按需汇总，collect 接口保留供手动汇总。补丁脚本 patch_touch_f3.py / patch_split_buttons.py 幂等，逐份同步 11 份 entry-v2.js + 10 份 fy-controls.js。回归：新增 test_touch_actions 静态16+动态 Probe12=28/28、touch_aim 26/26、controls 21/21、multi_dig_lock 11/11、dig_lock_fixes 7/7、place_bb 6/6、feedback 后端13+前端7 全通过。注：沙箱无 WebGL，真机手感（按钮位置/长按手感/F3屏遮挡）需实玩确认。"
   },
   {
    "version": "2026.11.21.19",
    "date": "2026-11-21",
-   "text": "挖掘/放置手感修复：边转视角边挖不再中断，走远、准星移开或挖穿即停；脚底放方块不再把人卡住。新增「问题反馈」面板，支持问题/建议/其他三类提交。"
+   "text": "挖掘/放置 bug 修复 + 问题反馈功能。① 挖土链式挖到石头/人走远仍挖/准星移开仍挖旧块：根因是此前为修「手机端边转视角边挖」加的 __TCH_I__ 把 hit 钉死在 dX/dY/dZ 且 face 硬编码 1；重作为 __FY_DIGLOCK2__——6 tick 宽限保住转视角不打断（原修复），走远即停、准星持续偏离(>6tick)放弃锁定、挖穿不链式、sameAim 用真实 face。② 脚底放方块卡住滑出：placeBlock 只用 s.bb AABB 快照校验碰撞，快照滞后于实时坐标时误判不相交把方块放进身体被物理引擎推出；新增 __FY_PLACEBB__ 用实时坐标 s.x/s.y/s.z 重算 liveBB 联合校验，任一相交即拒放。③ 新增问题反馈功能：标题屏音乐播放器右侧「问题反馈」按钮，弹出原版风格面板（问题/建议/其他三类），POST /api/feedback 写独立 feedback.json（原子写、脱敏、上限2000条）；/api/feedback/list 需登录，定时收集用 /api/feedback/collect?key= 只读脱敏接口；新增 fy-feedback.js（11 份）+ index.html 引入 + 后端 account.js/server.js 全副本同步；创建 automation 每日 08:30 拉取线上反馈汇总任务（id 16109225）。回归：挖掘原 11/11+专项 7/7、放置 6/6、反馈后端 13/13+前端 7/7、全量核心组通过。注：test_community_ui C36、test_community_consistency K7/S2、test_music_server 门面WS 为本批前既有基线失败，与本批无关。"
   },
   {
    "version": "2026.11.21.18",
    "date": "2026-11-21",
-   "text": "下界联机重构：每位玩家拥有独立维度，可各自进出下界与末地，不再被房主强制传送，跨维度互不可见。"
+   "text": "下界联机重构——每玩家独立维度。原引擎为「房主单世界」架构：房主进下界会广播 ChangeDimension 给全员强制跟随，成员踩传送门被 refuse，无法自己进下界。现改造为多世界分片：Game 维护 worldStates（每维度独立 YEe+JEe+worker pool，非活跃维度用 no-op 渲染器只生成并推块）；房主切维度不再广播、不再丢弃旧世界地形；成员踩传送门走 server.teleportPlayerToDimension 单播定向切换（支持进/出下界与末地，坐标按维度缩放因子换算）；session.dimension 固化 + tickChunks/hooks.setTicket 按维度路由区块；主循环 updateAllDimensions 驱动所有有成员维度的地形生成；玩家跨维度互相不可见（trackPlayers 维度过滤 + soloTravel 防坐标覆盖）；存档/末地龙暂沿用原逻辑。实施审查另修复 5 个致命缺陷（var/const 重复声明白屏、切维度误删旧世界 chunk、第二维度 pool 未驱动、初始维度漂移、comeIn 房主坐标覆盖）。全 11 份 entry-v2.js 同步（平台补丁标记保留）；门面 javagate.js 无需改（已支持单帧切维）。回归：维度结构门禁 23/23、门面 test-translate 64/64、11 副本 ESM 语法全通过、真实 Chromium 加载零 JS 错误。注意：沙箱无 WebGL，未能做真实多人进房实测，需真机验证。"
   },
   {
    "version": "2026.11.21.17",
    "date": "2026-11-21",
-   "text": "修复房间同听内置曲目无法播放、退出播放器界面即停播两个问题。"
+   "text": "热修音乐播放器：① 房间同听内置曲目无法播放——根因是 sendState 设置了 localUrl 但 wsSend 漏传，服务端转发 state 又丢弃 localUrl，房客把内置曲目当在线歌走 /api/music/url 解析失败；现前端补传、服务端转发保留 localUrl 并加 songIsLocal 双保险，房客用各自本地音频对齐。② 退出播放器界面即停播——close() 移除 pauseAudio，改为后台继续播放。同步 11 份 fy-music.js + 6 份 server.js。回归：音乐同听专项 49/49，公网 WS 实测 localUrl 透传通过，music UI 58/58、music server 8/8。另同步 Java 互联模组：此前 GateTunnel 源码已带 sharecode 补丁但分发的 jar 仍是 11-01 旧包（不含码、连官网会 403），现用 Gradle8.9+JDK21 重编译，jar（sha256 967ebf3c…）同步到根目录/releases/一键包三处并重建一键包 zip，常量池实测含 &sharecode=5DYBEFMWFY。"
   },
   {
    "version": "2026.11.21.16",
@@ -113,12 +138,12 @@
   {
    "version": "2026.11.21.14",
    "date": "2026-11-21",
-   "text": "修复部分网络环境下联机与资源下载提示「链接不完整」的问题。"
+   "text": "修复平台强制 sharecode 校验导致的联机/下载全面 403「链接不完整」：B站端 toy-bridge 对 WebSocket/API 跨源请求自动追加 sharecode；门面服务器（服务器二/三）转发到权威机时自动带码；Java 模组、bridge-pack、APK/桌面入口、源码包更新链路（version.json 的 sourceUrl/authorVersionUrl）全部带码；网页版本身带码访问后同源放行不变。回归：test_toy_pack 29/29（含 WS/API 带码断言）、server.js 语法 4/4、门面转发实测 403→200、B站端实测 403→200。此后每次更新同步 B站端。"
   },
   {
    "version": "2026.11.21.13",
    "date": "2026-11-21",
-   "text": "新增「音乐播放器」：可搜索歌曲、看歌词，房主播放时全房间同步收听；好友改为「申请 → 同意」双向流程。"
+   "text": "新增「音乐播放器」：主界面原「画质引导」位置改为「音乐播放器」，暂停游戏菜单也加入口；画质引导入口移入视频设置页。播放器用原版 UI 风格做全屏界面，可搜索歌曲（网易云解析）并收听、看歌词。联机房内房主播放可通过 /__music WebSocket 让全房间同步听（房主广播 state + 服务端时间戳对齐进度，房客自动播放受限时给「点此继续播放」降级钮）。音乐接口走服务端代理 /api/music/search、/api/music/url，签名密钥只在服务端，门面机自动转发到权威机。加好友从「添加了就立即生效」改为「申请→对方同意」双向流程（搜索结果「申请」按钮、收到的申请列表、同意/拒绝，WS 实时推送），服务端申请能力原已具备、仅改前端。回归：音乐服务端 8/8、音乐UI 36/36、好友UI 23/23、node好友流程16/16、voice_stt 39/39、turbo60 31/31、touch_aim 26/26、multi_dig_lock 11/11、custom_quality 23/23、super_smooth 39/39、skill 19/19；浏览器实测播放器与好友流程通过。此后每次更新同步 B站端。"
   },
   {
    "version": "2026.11.21.12",
@@ -133,7 +158,7 @@
   {
    "version": "2026.11.21.10",
    "date": "2026-11-21",
-   "text": "修复电脑端中文输入法无法输入中文的问题；暂停菜单服务器标签识别优化。"
+   "text": "根治电脑端中文输入法：引擎 rp() 在鼠标设备返回 false 导致 lI() 不创建 DOM 输入框、中文 composition 无处触发，改为桌面端也创建透明 DOM input 承载拼音组合、经引擎原生 tT() 同步回游戏文本框；暂停菜单服务器标签新增识别「服务器三」。"
   },
   {
    "version": "2026.11.21.9",
@@ -148,12 +173,12 @@
   {
    "version": "2026.11.21.7",
    "date": "2026-11-21",
-   "text": "作者控制台新增全站玩家列表与在线用户名；修复电脑端中文输入法无法唤醒；帧率调速防抖（EMA+尖峰隔离，消除分辨率锯齿）。"
+   "text": "修复电脑端中文输入法无法唤醒；帧率调速防抖（EMA+尖峰隔离，消除分辨率锯齿）。"
   },
   {
    "version": "2026.11.21.6",
    "date": "2026-11-21",
-   "text": "双服务器互通：两个网址共享同一个世界（账号、好友、房间、大厅全互通）。"
+   "text": "双服务器互通：服务器二改为权威机门面，两个网址共享同一世界（账号/好友/论坛/大厅/开房全互通）。"
   },
   {
    "version": "2026.11.21.5",
@@ -268,7 +293,7 @@
   {
    "version": "2026.11.07.6",
    "date": "2026-11-07",
-   "text": "画质设置重排为推荐/手动/高级/显示四组，附大白话说明；修复切换 WebGPU 后退不出来的问题；新增作者管理员控制台、全站实时广播与作者进房专属横幅。"
+   "text": "画质设置整理归纳 + WebGPU 随时可退出：①视频设置重排为「① 推荐·自动优化 / ② 手动·锁定画质档位 / ③ 高级·极低配与渲染方式 / ④ 显示·画面与效果」四组，附大白话说明，保留全部历史 marker 与回归断言；②修复切换 WebGPU 后「退不出来」——根因是覆盖 canvas 未设 pointer-events:none 吃掉触摸/鼠标、打开菜单时原 canvas 仍被 visibility:hidden 隐藏导致全部游戏 UI 不可见、动态 import 晚到会让已废弃后端「复活」。修复：输入穿透、菜单打开时 WebGPU canvas 让位（仍逐帧更新真实世界与相机，不冻结）、HUD 常驻「切换渲染方式」按钮、Esc 一键退出、generation token + renderFrame 兜底销毁；回归 test_render_backend.py 52/52、test_webgpu_world.py 23/23、画质 39/39+38/38+23/23、test_fullscreen.py 12/12。"
   },
   {
    "version": "2026.11.07.5",
@@ -283,12 +308,12 @@
   {
    "version": "2026.11.07.3",
    "date": "2026-11-07",
-   "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连自有服务器）：Toy 端调用官方 SDK 获取用户身份令牌，服务端验签后自动建号或找回原账号；发布包改为纯生产构建产物，CSP 放行 B站 静态与接口域名。"
+   "text": "方域纪元接入 B站 Toy（账户功能 + 联机仍连沙箱）：用户要求「把方域纪元接入哔哩哔哩 toy，申请调用账户功能，联机服务器还是连上这个沙箱」，并附 toy-js-sdk-abilities.md / toy.d.ts。先装好 Toy CLI（v0.6.5）并完成 OAuth 登录（作者账号）。实现：build_toy.py 生成独立发布包 方域纪元-Toy/（48 文件 / 15.1 MB，不改原项目）——①index.html 引入 toy-sdk.js + toy-bridge.js，页面自带 CSP（原 connect-src 只有蚂蚁系白名单）放行 s1.hdslb.com/*.bilibili.com/沙箱 wss+https；②entry-v2.js/entry-BnTeGC8A.js/mp-ui.js 三处 WebSocket 构造改为优先 window.__FY_RELAY_HOST__（Toy 为 https → 固定 wss），两处邀请链接由 location.origin 改为当前页面 URL（Toy 在 /toy/<slug>/ 子路径）；③关键补全：排查发现 mp-ui.js 13 个同源 /api/...（房间目录/账号/好友/论坛/聊天）与 room-deeplink.js 的 /qr 在 Toy 域名下会打到 bilibili 全 404，故桥接层集中重写根绝对路径到沙箱绝对地址（包内相对资源不动），并由 patch_toy_cors.py 给 server.js 的 serveStatic 补 CORS 头 + OPTIONS 预检 204（纯附加，WebSocket 走独立 upgrade 不受影响，独立端口 3904 实测 OPTIONS 204 / Allow-Origin:* / GET /api/rooms 200 / wss 101）；④账户功能：window.__fyToy 封装 isSupport('getUserProfile') + 用户手势触发的 getUserProfile()，B站 昵称按 ^[A-Za-z0-9_]{3,16}$ 清洗、不合规用 toyOpenId FNV-1a 派生 Bili_xxxxxxxx，写入 mpx-name/mc-mp-name，toyOpenId 不写日志；像素风账户角标，非 Toy 环境降级游客。能力申请：toy CLI 无 ability/permission/apply 命令，申请在创作中心网页端、结果走 toy notify --category 2；实测预览页 isSupport('getUserProfile') 已为 true，当前即可直接用。新增 tests/test_toy_pack.py（29/29，含 Playwright 路由拦截 Toy SDK 验证 getUserProfile 调用→中文昵称安全映射→昵称落盘）。发布按官方两段式：仅跑 toy create --json（不带 --yes）生成预览 https://www.bilibili.com/toy/preview/author_Z6fV6e1L/index.html，未提交审核（待用户确认）。真机验证：预览页外壳 + www.bilibilitoy.com iframe、window.toy 真实存在、跨域 wss 到沙箱 open 成功、CSP 放行生效、游戏 canvas 与账户角标均渲染；跨站 fetch('/api/rooms') 被 CORS 拦因公网 3000 仍是旧进程，备好 restart_server_cors.sh 一键重启（联机 WebSocket 不受 CORS 限制，不重启也能联机）。原项目 game/、4 份 build bundle、技能包 runtime 零改动"
   },
   {
    "version": "2026.11.07.2",
    "date": "2026-11-07",
-   "text": "重制 AI 陪玩技能包 2.0（自包含网站运行时）：内置精简运行时（server.js、论坛、账号模块、联机隧道、完整静态资源与依赖闭包），开箱即用，不再依赖外部项目目录。"
+   "text": "重制 AI 陪玩技能包 2.0（自包含网站运行时）：用户反馈「AI 有时会说没有 server.js 之类的文件」。根因是旧技能包只带薄客户端，却让 AI 执行 python3 agent.py --server <站点地址> 并假设工作区存在 方块世界-联机版/ 项目（含 server.js / agent.py / ai-bridge.js），且线上站点地址只写在仓库 README、技能包里只字未提，端口示例还停留在过时的 8902。重制后：skills/方域纪元-AI陪玩/ 自带 runtime/ 精简网站运行时（server.js + forum.js + build/win-app/account.js + bridge/gate-tunnel.js + 完整 game/ 静态资源 + ws/qrcode 依赖闭包共 30 包，约 18 MB / zip 压缩后 7.89 MB），隔离目录实测可独立启动（首页 200、entry-v2.js 4.4 MB、/__mp WebSocket 101，gate-runner.js 缺失自动跳过不影响网页联机）；新增 scripts/bootstrap.py（check/serve/play/stop，线上优先、不可达自动本地，stop 会补 SIGKILL 因为 server.js 捕获 SIGTERM 只置标志不退出）、路径自解析版 scripts/agent.py（资源按 环境变量→runtime→scripts 平铺→工作区项目 顺序查找，默认站点改为线上）与平铺的 ai-bridge.js/gl_stub.js；重写 SKILL.md（第 0 节直接列出每个文件的确切位置并明确「严禁回答没有 server.js」，消除全部 <占位符> 与 8902）、新增 STARTUP.md（进入网站三条路径、server.js 启动/环境变量/健康检查/停止坑/排错 Q&A）、补齐 LANGUAGES.md；更新 skills-pack-README.md 并重打 方域纪元-技能包.zip（384 文件）。新增 tests/test_skill_pack.py（15/15：文件清单、语法、无占位符、隔离副本不引用工作区、无 runtime 时回退、隔离启动 server.js + WebSocket 握手）。三处（项目源 / 已安装 ~/.codebuddy/skills/ / zip）关键文件 md5 完全一致，线上 3000 主服务未受影响"
   },
   {
    "version": "2026.11.07.1",

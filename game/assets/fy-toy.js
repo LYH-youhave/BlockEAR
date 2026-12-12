@@ -178,11 +178,11 @@
     return '获取 B站 身份失败：' + (t || '未知错误');
   }
   var switchAt = 0;
-  function bindAccount() {
+  function bindAccount(auto) {
     if (busy) return;
-    if (!enabled()) { toast('B站 功能仅在 B站 端可用'); return; }
+    if (!enabled()) { if (!auto) toast('B站 功能仅在 B站 端可用'); return; }
     /* 已登录网页端账号时，二次确认再切换，避免误把存档账号顶掉 */
-    if (logged() && !isBound()) {
+    if (!auto && logged() && !isBound()) {
       if (Date.now() - switchAt > 6000) {
         switchAt = Date.now();
         var cur = (acc() && acc().username) || '当前账号';
@@ -191,7 +191,8 @@
       }
     }
     busy = true;
-    toast('正在读取 B站 账号…');
+    if (auto) toast('正在自动登录 B站 账号…', 1800);
+    else toast('正在读取 B站 账号…');
     ensureSdk().then(function (T) {
       return T.getUserProfile().then(function (p) {
         var tokenP = null;
@@ -227,9 +228,38 @@
         });
       });
     }).catch(function (e) {
-      /* 业务错误（重名、保留名、已绑定别的账号）原样展示，SDK 错误再翻译 */
-      toast(e && e.biz ? e.message : sdkErr(e), e && e.biz ? 5600 : 3200);
+      /* 业务错误（重名、保留名、已绑定别的账号）原样展示，SDK 错误再翻译；
+         自动登录时 SDK 失败不打扰（保留手动入口），业务错误仍然提示。 */
+      if (e && e.biz) toast(e.message, 5600);
+      else if (!auto) toast(sdkErr(e), 3200);
     }).then(function () { busy = false; });
+  }
+
+  /* ---------------- 进入即自动登录 ----------------
+   * B站 端每次进入游戏都直接用 B站 身份登录，不再要求手动点「一键创建」。
+   * 每个页面会话只尝试一次；用户主动退出登录后本次会话不再自动顶回去。 */
+  function autoLogin() {
+    if (!enabled() || logged()) return;
+    var k = 'fy-toy-auto-login';
+    try {
+      if (sessionStorage.getItem(k) === '1') return;
+      if (sessionStorage.getItem('fy-toy-auto-off') === '1') return;
+      sessionStorage.setItem(k, '1');
+    } catch (e) { }
+    setTimeout(function () {
+      if (!enabled() || logged() || busy) return;
+      bindAccount(true);
+    }, 600);
+    /* 少数 B站 版本要求「有用户手势」才给身份：首次点屏幕时再补一次，
+       仍然不需要玩家去点「一键创建」。 */
+    var once = function () {
+      D.removeEventListener('pointerdown', once, true);
+      setTimeout(function () {
+        if (!enabled() || logged() || busy) return;
+        bindAccount(true);
+      }, 120);
+    };
+    D.addEventListener('pointerdown', once, true);
   }
 
   /* ---------------- 评分同步 ---------------- */
@@ -472,7 +502,7 @@
     if (!enabled()) return;
     hookAccountEntry(0);
     ensureStyle();
-    if (!logged()) return;
+    if (!logged()) { autoLogin(); return; }
     loadMe();
     setTimeout(function () { submitScore(false); }, 8000);
     setInterval(function () { submitScore(false); }, 10 * 60 * 1000);
