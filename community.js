@@ -23,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 const http = require("http");
+const zlib = require("zlib");
 const { PNG } = (() => { try { return require("pngjs"); } catch { return { PNG: null }; } })();
 
 const DATA_DIR = process.env.FANGYU_DATA_DIR || path.join(__dirname, "data");
@@ -38,6 +39,30 @@ function setAccount(mod) { account = mod; }
 function isAdmin(token) {
   if (!account) return false;
   try { return !!account.isAuthor(account.auth(token)); } catch { return false; }
+}
+
+/* 令牌取值统一：x-token 头 → ?token= → body.token（三处等价，避免各接口各认一种） */
+function tokenOf(req, url, body) {
+  let t = "";
+  try {
+    const h = req && req.headers ? (req.headers["x-token"] || req.headers["x-author-token"] || "") : "";
+    t = String(Array.isArray(h) ? h[0] : (h || "")).replace(/^Bearer\s+/i, "").trim();
+  } catch (e) { t = ""; }
+  if (!t && url) t = String(url.searchParams.get("token") || "").trim();
+  if (!t && body) t = String(body.token || "").trim();
+  return t;
+}
+/* 版本号比较：按数字段比，1.0.10 > 1.0.9；非数字段按字符串兜底 */
+function verParts(v) {
+  return String(v || "0").split(/[.\-+_]/).map(function (x) { return parseInt(x, 10) || 0; });
+}
+function verCmp(a, b) {
+  const x = verParts(a), y = verParts(b), n = Math.max(x.length, y.length);
+  for (let i = 0; i < n; i++) {
+    const p = x[i] || 0, q = y[i] || 0;
+    if (p !== q) return p < q ? -1 : 1;
+  }
+  return 0;
 }
 
 /* ---------- 通用小工具 ---------- */
@@ -216,8 +241,8 @@ function modsList(res, url) {
     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   sendJson(res, 200, { ok: true, mods });
 }
-function modsPending(res, url) {
-  if (!isAdmin(url.searchParams.get("token") || ""))
+function modsPending(res, url, req) {
+  if (!isAdmin(tokenOf(req, url)))
     return sendJson(res, 200, { ok: false, error: "无权限" });
   const db = readMods();
   const mods = Object.keys(db.mods).map((id) => Object.assign({ id }, db.mods[id]))
@@ -227,19 +252,54 @@ function modsPending(res, url) {
       updatedAt: m.updatedAt || 0 }));
   sendJson(res, 200, { ok: true, mods });
 }
-function modsUpload(res, body) {
-  if (!body || body.__bad || body.__tooBig) return sendJson(res, 200, { ok: false, error: "请求无效" });
+function modsUpload(res, body, req, url) {
+  if (!body || body.__bad) return sendJson(res, 200, { ok: false, error: "请求无效" });
+  if (body.__tooBig) return sendJson(res, 200, { ok: false, error: "请求体过大（服务端上限 256KB，公网 WAF 约 30KB，超大请用 codeGz 压缩上传）" });
   const id = safeId(body.id);
   if (!id) return sendJson(res, 200, { ok: false, error: "模组 id 无效" });
-  const code = String(body.code || "").slice(0, 200000);
+  /* 源码支持两种传法：code（明文）或 codeGz（gzip 后 base64），后者用于绕开公网 WAF 的体积上限 */
+  let code = String(body.code || "");
+  if (!code && body.codeGz) {
+    try { code = zlib.gunzipSync(Buffer.from(String(body.codeGz), "base64")).toString("utf8"); }
+    catch (e) { return sendJson(res, 200, { ok: false, error: "codeGz 解压失败：" + e.message }); }
+  }
+  code = code.slice(0, 200000);
   if (!code.trim()) return sendJson(res, 200, { ok: false, error: "模组源码为空" });
+
+  const tok = tokenOf(req, url, body);
+  const adm = isAdmin(tok);
+  const ver = String(body.version || "1.0.0").slice(0, 20);
   const db = readMods();
+  const prev = db.mods[id];
+  const force = body.force === true && String(body.confirm || "") === id;
+
+  /* 覆盖保护：已上架模组只允许作者更新，且默认要求版本递增、体积不骤降 */
+  if (prev && (prev.status || "") === "approved") {
+    if (!adm) return sendJson(res, 200, { ok: false, error: "该模组已上架，只有作者可覆盖更新" });
+    if (!force) {
+      if (verCmp(ver, prev.version) <= 0) {
+        return sendJson(res, 200, { ok: false, error:
+          "版本号必须递增（线上 " + prev.version + "，本次 " + ver + "）。确认覆盖请传 force:true 且 confirm:\"" + id + "\"" });
+      }
+      if (prev.bytes >= 2048 && code.length < prev.bytes * 0.25) {
+        return sendJson(res, 200, { ok: false, error:
+          "代码体积骤降（" + prev.bytes + " → " + code.length + " 字节），疑似误覆盖。确认覆盖请传 force:true 且 confirm:\"" + id + "\"" });
+      }
+    }
+  }
+  /* 管理员上传默认做一次语法检查，坏代码不进线上（force 可跳过） */
+  if (adm && !force) {
+    try { new Function(code); }
+    catch (e) { return sendJson(res, 200, { ok: false, error: "代码有语法错误：" + e.message }); }
+  }
+
   db.mods[id] = {
     name: String(body.name || id).slice(0, 60),
-    version: String(body.version || "1.0.0").slice(0, 20),
+    version: ver,
     desc: String(body.desc || "").slice(0, 200),
     author: String(body.author || "").slice(0, 40),
-    status: isAdmin(body.token || "") ? "approved" : "pending",
+    status: adm ? "approved" : "pending",
+    bytes: code.length,
     downloads: (db.mods[id] && db.mods[id].downloads) || 0,
     updatedAt: Date.now(),
   };
@@ -250,9 +310,9 @@ function modsUpload(res, body) {
   } catch (e) { return sendJson(res, 200, { ok: false, error: "源码保存失败" }); }
   sendJson(res, 200, { ok: true, id, status: db.mods[id].status });
 }
-function modsDelete(res, url) {
+function modsDelete(res, url, req) {
   const id = safeId(url.searchParams.get("id") || "");
-  if (!isAdmin(url.searchParams.get("token") || ""))
+  if (!isAdmin(tokenOf(req, url)))
     return sendJson(res, 200, { ok: false, error: "无权限" });
   const db = readMods();
   delete db.mods[id];
@@ -260,8 +320,8 @@ function modsDelete(res, url) {
   try { fs.unlinkSync(path.join(MODS_DIR, id + ".js")); } catch {}
   sendJson(res, 200, { ok: true });
 }
-function modsReview(res, body) {
-  if (!isAdmin(body && body.token || "")) return sendJson(res, 200, { ok: false, error: "无权限" });
+function modsReview(res, body, req, url) {
+  if (!isAdmin(tokenOf(req, url, body))) return sendJson(res, 200, { ok: false, error: "无权限" });
   const id = safeId(body && body.id || "");
   const action = String(body && body.action || "");
   const db = readMods();
@@ -273,12 +333,12 @@ function modsReview(res, body) {
   saveJson(MODS_FILE, db);
   sendJson(res, 200, { ok: true });
 }
-function modsCode(res, url) {
+function modsCode(res, url, req) {
   const id = safeId(url.searchParams.get("id") || "");
   const db = readMods();
   const m = db.mods[id];
   if (!m || m.status !== "approved") {
-    if (!isAdmin(url.searchParams.get("token") || "") || !m)
+    if (!isAdmin(tokenOf(req, url)) || !m)
       return sendJson(res, 404, { ok: false, error: "模组不存在或未审核" });
   }
   const f = path.join(MODS_DIR, id + ".js");
@@ -493,12 +553,12 @@ function handle(req, res, url) {
     return readBody(req, 16 * 1024, (b) => feedback(res, b)), true;
   if (p === "/api/mods" && m === "GET") return modsList(res, url), true;
   if (p === "/api/mods" && m === "POST")
-    return readBody(req, 256 * 1024, (b) => modsUpload(res, b)), true;
-  if (p === "/api/mods" && m === "DELETE") return modsDelete(res, url), true;
-  if (p === "/api/mods/code" && m === "GET") return modsCode(res, url), true;
-  if (p === "/api/mods/pending" && m === "GET") return modsPending(res, url), true;
+    return readBody(req, 256 * 1024, (b) => modsUpload(res, b, req, url)), true;
+  if (p === "/api/mods" && m === "DELETE") return modsDelete(res, url, req), true;
+  if (p === "/api/mods/code" && m === "GET") return modsCode(res, url, req), true;
+  if (p === "/api/mods/pending" && m === "GET") return modsPending(res, url, req), true;
   if (p === "/api/mods/review" && m === "POST")
-    return readBody(req, 8 * 1024, (b) => modsReview(res, b)), true;
+    return readBody(req, 8 * 1024, (b) => modsReview(res, b, req, url)), true;
   if (p === "/api/mymods" && m === "GET") return personalList(res, url), true;
   if (p === "/api/mymods" && m === "POST")
     return readBody(req, 256 * 1024, (b) => personalUpload(res, b)), true;

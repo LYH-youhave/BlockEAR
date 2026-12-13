@@ -145,21 +145,56 @@
   }
 
   /* ---------- 注入模组列表（安装后在模组选择界面显示） ---------- */
-  function injectInstalledInto(bg) {
-    if (!bg || !bg.modList) return;
+  // 模组列表控件 YTt 每次构造都从模块内常量 x_ 深拷贝一份 entries，
+  // 所以往控件实例上 push 只会临时生效、重进界面就没了 —— 必须写回注册表本身。
+  function syncRegistry() {
+    var reg = W.__fyModRegistry;
+    if (!reg || !reg.length) return false;
     var inst = readInstalled();
     Object.keys(inst).forEach(function (id) {
-      var e = inst[id];
-      // entries 去重注入
-      if (!bg.modList.entries.some(function (x) { return x.id === id; })) {
-        bg.modList.entries.push({ id: id, name: e.name || id, reference: (e.version ? "v" + e.version : "模组广场"),
-                                  summary: e.desc || "来自模组广场（已安装到本地）" });
+      var e = inst[id], hit = null;
+      for (var i = 0; i < reg.length; i++) if (reg[i].id === id) { hit = reg[i]; break; }
+      if (!hit) {
+        reg.push({ id: id, name: e.name || id,
+                   reference: e.version ? "v" + e.version : "本地安装",
+                   summary: e.desc || "来自模组广场 / 我的模组（本机安装）",
+                   __fyInstalled: true });
+      } else if (hit.__fyInstalled) {          // 已装模组改名/改简介后同步
+        hit.name = e.name || id;
+        if (e.desc) hit.summary = e.desc;
       }
-      if (!(id in bg.modList.flags)) bg.modList.flags[id] = false;
-      if (!(id in bg.modDraft.enabled)) bg.modDraft.enabled[id] = false;
-      // 动态加载模组 JS（只注入一次）
-      if (!loaded[id]) loadScript(id, e.code);
     });
+    for (var j = reg.length - 1; j >= 0; j--) {  // 卸载后从列表移除
+      if (reg[j].__fyInstalled && !inst[reg[j].id]) reg.splice(j, 1);
+    }
+    return true;
+  }
+  // 粗判「创世界 / 选模组」屏：不依赖混淆类名（constructor.name 会随构建变）
+  function isWorldCreateScreen(sc) {
+    return !!(sc && (sc.modDraft || (sc.modList && sc.modList.entries)));
+  }
+  function injectInstalledInto(bg) {
+    if (!bg) return;
+    syncRegistry();
+    if (bg.modList && bg.modList.entries) {      // 当前开着模组页：顺手刷新这一份拷贝
+      var inst = readInstalled();
+      Object.keys(inst).forEach(function (id) {
+        var e = inst[id];
+        if (!bg.modList.entries.some(function (x) { return x.id === id; })) {
+          bg.modList.entries.push({ id: id, name: e.name || id, reference: (e.version ? "v" + e.version : "本地安装"),
+                                    summary: e.desc || "来自模组广场 / 我的模组（本机安装）" });
+        }
+        if (bg.modList.flags && !(id in bg.modList.flags)) bg.modList.flags[id] = false;
+        if (bg.modDraft && bg.modDraft.enabled && !(id in bg.modDraft.enabled)) bg.modDraft.enabled[id] = false;
+        if (!loaded[id]) loadScript(id, e.code);
+      });
+      return;
+    }
+    if (bg.modDraft && bg.modDraft.enabled) {
+      Object.keys(readInstalled()).forEach(function (id) {
+        if (!(id in bg.modDraft.enabled)) bg.modDraft.enabled[id] = false;
+      });
+    }
   }
   var loaded = {};
   function loadScript(id, inlineCode) {
@@ -312,9 +347,9 @@
                    desc: meta.desc || "", author: meta.author || "", at: Date.now() };
       writeInstalled(inst);
       loaded[id] = false; loadScript(id, code);
-      // 注入到当前模组选择界面（若开着）
+      syncRegistry();                       // 写回注册表：重进模组列表也在
       var sc = W.__game && W.__game.screen;
-      if (sc && sc.constructor.name === "BG") injectInstalledInto(sc);
+      if (isWorldCreateScreen(sc)) injectInstalledInto(sc);
       msg("已安装 " + id + "，请到模组列表勾选启用", false);
       render();
     });
@@ -322,7 +357,9 @@
   function toggleInstalled(id) {
     if (!confirm("卸载本地模组 " + id + "？")) return;
     var inst = readInstalled(); delete inst[id]; writeInstalled(inst);
-    msg("已卸载 " + id + "（重启后从模组列表移除）");
+    syncRegistry();                        // 立即从模组列表注册表里摘掉
+    if (loaded[id]) { delete loaded[id]; }
+    msg("已卸载 " + id + "（已从模组列表移除）");
     render();
   }
   function doReview(id, action) {
@@ -375,8 +412,9 @@
                     desc: meta.desc || "", src: "mine:" + (owner || "me") };
       writeInstalled(inst);
       loaded[key] = false; loadScript(key, code);
+      syncRegistry();
       var sc = W.__game && W.__game.screen;
-      if (sc && sc.constructor.name === "BG") injectInstalledInto(sc);
+      if (isWorldCreateScreen(sc)) injectInstalledInto(sc);
       msg("已安装 " + id + "，到模组列表勾选启用", false);
       refresh();
     });
@@ -451,7 +489,10 @@
   }
 
   // 启动：加载已安装模组
-  function boot() { if (W.__game) { loadAllInstalled(); ensureTokenInput(); } else setTimeout(boot, 500); }
+  function boot() {
+    if (W.__game) { syncRegistry(); loadAllInstalled(); ensureTokenInput(); }
+    else setTimeout(boot, 500);
+  }
   boot();
   // 面板首次打开时补 token 输入框
   var _open = open;
