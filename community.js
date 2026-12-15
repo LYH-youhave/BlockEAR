@@ -465,11 +465,13 @@ function skinQuery(res, url) {
         const size = 64;
         const out = Buffer.alloc(size * size * 4);
         const w = image.width, h = image.height;
-        const sx = (w / size) | 0 || 1, sy = (h / 64) | 0 || 1; // 宽可能是高的2倍(64x32/64x64)
+        /*__FY_SKIN_NORM_FIX__*/const sx = Math.max(1, (w / size) | 0), sy = Math.max(1, (h / size) | 0);
+        /* 64x32 老式皮肤：下半 32 行在源图里不存在，留透明（与前端 drawImage 一致） */
         for (let y = 0; y < size; y++) {
+          const srcY = y * sy;
+          if (srcY >= h) continue;
           for (let x = 0; x < size; x++) {
             const srcX = Math.min(w - 1, x * sx);
-            const srcY = Math.min(h - 1, y * sy);
             const si = (image.width * srcY + srcX) * 4;
             const di = (y * size + x) * 4;
             out[di] = image.data[si]; out[di + 1] = image.data[si + 1];

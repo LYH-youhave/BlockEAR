@@ -1074,7 +1074,7 @@ function buildTex(g,i){var p=pixels(i);return Ge(g,p.w,p.h,new Uint8Array(p.data
 function ensure(g){if(!g)return;gl=g;for(var i=0;i<=maxIdx();i++)if(!T[i]){try{T[i]=buildTex(g,i)}catch(e){}}}
 function tex(i){/*__FY_SKIN_BLANK_V3__*/try{var cg=W.__game&&W.__game.gl;var lost=gl&&gl.isContextLost&&gl.isContextLost();if(cg&&cg!==gl&&!lost)heal(cg)}catch(_){}var _t=T[i];if(_t){try{var lost2=gl&&gl.isContextLost&&gl.isContextLost();if(!lost2&&gl&&gl.isTexture&&!gl.isTexture(_t)){T[i]=null;_t=null}}catch(_){}}if(_t)return _t;if(gl&&i>=0&&i<=maxIdx()){try{var l3=gl.isContextLost&&gl.isContextLost();if(!l3)T[i]=buildTex(gl,i)}catch(e){}}if(T[i])return T[i];if(i&&T[0])return T[0];if(!T[0])T[0]=fallbackTex();return T[0]||T[i]||FALLBACK||fallbackTex()||T.find(Boolean)||null}
 var lu="";
-function meUuid(){if(lu)return lu;try{var g=W.__game,p=g&&(g.player||(g.level&&g.level.player)),u=p&&p.uuid?String(p.uuid).toLowerCase():"";if(u)lu=u;return u}catch(e){return ""}}
+/*__FY_SKIN_ROOM_FIX__*/function meUuid(){try{var g=W.__game,p=g&&(g.player||(g.level&&g.level.player)),u=p&&p.uuid?String(p.uuid).toLowerCase():"";if(u){lu=u;return u}}catch(e){}return lu}
 /*__SD_UUID__*/function setLocalUuid(u){lu=u?String(u).toLowerCase():""}
 function remoteTex(u){
   var b=CU.get(u);if(!b)return null;/*__FY_SKIN_BLANK_V3__*/if(RU.has(u)){var _r=RU.get(u);try{var rl=gl&&gl.isContextLost&&gl.isContextLost();if(rl)return _r;if(gl&&gl.isTexture&&gl.isTexture(_r))return _r}catch(_){return _r}RU.delete(u)}if(!gl)return null;
@@ -1091,7 +1091,8 @@ function skinFor(e){
   if(e&&e.__skinPreviewIdx!=null)return tex(e.__skinPreviewIdx);
   if(!e||!e.uuid)return tex(0);
   var u=String(e.uuid).toLowerCase(),r=remoteTex(u);
-  return r||tex(map.get(u)||0);
+  /*__FY_SKIN_ROOM_FIX__*/
+  var li=map.get(u)||0; return r||tex(li<4?li:0);
 }
 function setRemote(u,i){if(!u)return;map.set(String(u).toLowerCase(),Math.max(0,Math.min(NMAX,i|0)))}
 function setCustomRemote(u,b){if(!u)return;u=String(u).toLowerCase();if(b)CU.set(u,b);else CU.delete(u);RU.delete(u)}
@@ -1102,7 +1103,7 @@ function set(i){
   try{var g=W.__game;if(g&&g.opts){g.opts.skinChoice=i;g.saveOptions()}}catch(e){}
   var d=dataForMe(),u=meUuid();
   try{if(cli){cli.send([ee.Skin,i]);cli.send([ee.SkinData,d])}}catch(e){}
-  if(u){if(d)CU.set(u,d);else CU.delete(u);RU.delete(u)}
+  /*__FY_SKIN_ROOM_FIX__*/if(u){map.set(u,idx);if(d)CU.set(u,d);else CU.delete(u);RU.delete(u)}
   try{if(srv&&srv.broadcastSkin)srv.broadcastSkin(u,i)}catch(e){}
   try{if(srv&&srv.broadcastSkinData)srv.broadcastSkinData(u,d)}catch(e){}
 }
@@ -1121,9 +1122,9 @@ function removeCustom(i){
 function onGuestSkin(sess,server,i){
   srv=server;setRemote(sess.uuid,i);
   try{server.broadcastSkin(sess.uuid,i)}catch(e){}
-  var hu=meUuid();if(hu&&!map.has(hu))map.set(hu,idx);
+  /*__FY_SKIN_ROOM_FIX__*/var hu=meUuid();if(hu)map.set(hu,idx);
   try{for(var kv of map)sess.send([ft.Skin,kv[0],kv[1]])}catch(e){}
-  var d=dataForMe();if(hu&&d)CU.set(hu,d);
+  /*__FY_SKIN_ROOM_FIX__*/var d=dataForMe();if(hu){if(d)CU.set(hu,d);else CU.delete(hu);RU.delete(hu)}
   try{for(var kv2 of CU)sess.send([ft.SkinData,kv2[0],kv2[1]])}catch(e){}
 }
 function onGuestSkinData(sess,server,b){
