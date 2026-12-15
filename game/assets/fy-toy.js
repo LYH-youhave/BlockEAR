@@ -497,10 +497,49 @@
     if ((tries || 0) < 20) setTimeout(function () { hookAccountEntry((tries || 0) + 1); }, 150);
   }
 
+  /* ---------------- 进入游戏自动横屏（B站容器能力） ----------------
+   * toy.setContainerMode({orientation:'landscape', immersive:true}) 是原子更新，
+   * 手机上横屏必须同时开沉浸；回标题恢复竖屏。Web 端 / 旧客户端调用会抛错，
+   * 全部静默。用 onContainerChange 确认生效（文档建议先挂监听再请求）。 */
+  var oriPending = null;
+  function requestMode(mode) {
+    var s = sdk();
+    if (!s || typeof s.setContainerMode !== 'function') return;
+    oriPending = mode;
+    try {
+      var p = s.setContainerMode(mode);
+      if (p && p.catch) p.catch(function () { oriPending = null; });
+    } catch (e) { oriPending = null; }
+  }
+  var lastInWorld = null;
+  function watchOrientation() {
+    setInterval(function () {
+      var g = W.__game;
+      var inWorld = !!(g && g.inWorld);
+      if (inWorld === lastInWorld) return;
+      lastInWorld = inWorld;
+      if (inWorld) {
+        requestMode({ orientation: 'landscape', immersive: true });
+      } else if (lastInWorld === true) {
+        /* 刚从世界退回标题：恢复竖屏、退出沉浸（进游戏前多半是竖屏） */
+        requestMode({ orientation: 'portrait', immersive: false });
+      }
+    }, 1000);
+    var s = sdk();
+    if (s && typeof s.onContainerChange === 'function') {
+      try {
+        s.onContainerChange(function (state) {
+          if (oriPending && state && state.orientation === oriPending.orientation) oriPending = null;
+        });
+      } catch (e) {}
+    }
+  }
+
   /* ---------------- 启动 ---------------- */
   function boot() {
     if (!enabled()) return;
     hookAccountEntry(0);
+    watchOrientation();
     ensureStyle();
     if (!logged()) { autoLogin(); return; }
     loadMe();

@@ -360,7 +360,11 @@
   }
 
   function openBoard() {
-    if (!el || !rect) return;
+    if (!el) return;
+    /* 从「更多选项 → 公告」菜单进入时，吊牌可能从未在标题屏定位过（rect 为空）。
+       用当前视口宽度算一个默认 rect 作为掉落动画起点，保证菜单入口随时能打开。 */
+    if (!rect) rect = layout({ screen: { width: W.innerWidth } }, W.innerWidth);
+    ensureCanvas();
     var br = el.getBoundingClientRect(), p = signPose(performance.now());
     from = { x: br.left + p.cx, y: br.top + p.cy, w: p.w, h: p.h, ang: p.ang, chain: p.chain };
     toFull();
@@ -740,7 +744,7 @@
     el.style.top = Math.round(cr.top + r.top * s2) + "px";
     el.style.right = "auto";
     if (hidden) {
-      /* 尺寸/位置/画布内容都换好后再显示，避免旧的全屏画布与新牌子同帧叠影 */
+      /* 尺寸/位置/画布内容都换好后再显示，避免旧的全屏画布与新牌子同帧叠影。 */
       hidden = false;
       el.style.display = "none";
       W.requestAnimationFrame(function () { if (!hidden && mode === "sign") el.style.display = "block"; });

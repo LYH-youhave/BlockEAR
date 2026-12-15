@@ -487,11 +487,37 @@
     tutBox.classList.add("open");
   }
 
-  /** 顶屏「教程」按钮入口：直达简洁教程（去掉易误触的二级选择页）。 */
+  /** 「更多选项 → 教程」原生按钮入口：打开新手引导 + 联机教程附录的融合全文。 */
   window.__openTutorial = function () {
-    ensureTutorial();
     try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {}
-    openTutorialSimple();
+    var intro = (typeof window.__TUTORIAL_INTRO_HTML === "string") ? window.__TUTORIAL_INTRO_HTML : "";
+    var simple = (typeof window.__TUTORIAL_SIMPLE_HTML === "string") ? window.__TUTORIAL_SIMPLE_HTML : "";
+    if (!intro && !simple) {
+      /* 内容脚本还没就绪（弱网 defer 未跑完）：动态补一次再打开 */
+      var s2 = document.createElement("script");
+      s2.src = "./assets/tutorial-intro.js?v=20261212c";
+      s2.onload = window.__openTutorial;
+      document.head.appendChild(s2);
+      return;
+    }
+    var html = intro;
+    if (simple) html += '<div class="fy-tut-divider" id="fy-tut-link-section"><h1>附录 · 怎样联机（图文）</h1></div>' + simple;
+    if (!window.__openTutorialHtml) return;
+    window.__openTutorialHtml("新手引导", html, function (root) {
+      var jump = root.querySelector("#tintro-goto-link");
+      var close = root.querySelector("#tintro-close");
+      var full = root.querySelector("#tintro-goto-full");
+      if (jump) jump.addEventListener("click", function () {
+        var sec = root.querySelector("#fy-tut-link-section");
+        var sc = root.querySelector(".tsimple") || root;
+        if (sec && sc) {
+          var y = sec.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 8;
+          if (sc.scrollTo) sc.scrollTo({ top: y, behavior: "smooth" }); else sc.scrollTop = y;
+        }
+      });
+      if (close) close.addEventListener("click", function () { var b = document.getElementById("ttut-close"); if (b) b.click(); });
+      if (full) full.addEventListener("click", function () { if (window.__openTutorialFull) window.__openTutorialFull(); });
+    });
   };
   window.__openTutorialSimple = openTutorialSimple;
   window.__openTutorialFull = openTutorialFull;
@@ -600,7 +626,7 @@
    * 引擎加入屏通过 N9t("mc-mp-name")（sessionStorage 优先，再 localStorage）读默认名，
    * 且仅当通过名字正则才采用。这里在登录成功后把账号用户名写入两处存储。 */
   /* 管理员专属标识：作者/管理员编号（与服务端 AUTHOR_CODES 白名单一致）都加黄色星星 */
-  var ADMIN_STARS = String(window.__FY_ADMIN_CODES__ || "").split(",").map(function (v) { return v.trim(); }).filter(Boolean);
+  var ADMIN_STARS = ["109972", "889697", "632068", "208556"];
   function starSpan(a) {
     return a && ADMIN_STARS.indexOf(String(a.code)) >= 0
       ? ' <span style="color:#ffd700;text-shadow:0 0 6px #ffb300;font-size:1.05em" title="网站作者 · 管理员">★</span>'

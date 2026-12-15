@@ -1,9 +1,9 @@
 /* fy-admin.js — 方域纪元 · 作者管理员控制台 + 全站实时广播
  * ------------------------------------------------------------------
- * 管理员身份以服务端返回的账号字段 isAuthor 为准（编号白名单由服务端
- * 环境变量 FY_AUTHOR_CODES 配置，前端不硬编码任何编号）。
+ * 作者/管理员编号白名单：109972（原作者）、889697、632068、208556，
+ * 与服务端 AUTHOR_CODES 保持一致（本部署的管理号是 632068、208556）。
  * 前端只负责"是否显示按钮"的乐观判断；所有管理接口与广播都在服务端
- * 用 token 重新校验，前端伪造 localStorage 无效。
+ * 用 token 重新校验编号，前端伪造 localStorage 无效。
  *
  * 功能：
  *  1. 标题屏「皮肤」右侧的「控制台」按钮（仅作者可见，登录/登出实时刷新）
@@ -16,9 +16,8 @@
 (function () {
   "use strict";
   var W = window, D = document;
-  var ADMIN_CODES = String(W.__FY_ADMIN_CODES__ || "").split(",")
-    .map(function (v) { return v.trim(); }).filter(Boolean);
-  var AUTHOR_CODE = ADMIN_CODES[0] || "";
+  var ADMIN_CODES = ["109972", "889697", "632068", "208556"];/*__FY_ADMIN_ROLE__*/
+  var AUTHOR_CODE = ADMIN_CODES[0];
   var $ = function (s, r) { return (r || D).querySelector(s); };
   var token = "", account = null, verified = null; // null=未验证 / true / false
 
@@ -27,11 +26,7 @@
     try { account = JSON.parse(localStorage.getItem("mpx-account") || "null"); } catch (e) { account = null; }
   }
   function isAuthor() {
-    if (verified === true) return true;
-    if (verified === false) return false;
-    if (!account) return false;
-    if (account.isAuthor === true) return true;
-    return ADMIN_CODES.indexOf(String(account.code)) >= 0;
+    return !!account && ADMIN_CODES.indexOf(String(account.code)) >= 0 && verified !== false;
   }
   function api(path, opts) {
     opts = opts || {};

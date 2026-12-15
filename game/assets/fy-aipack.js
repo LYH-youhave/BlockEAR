@@ -157,7 +157,7 @@
           '<p class="fyap-note">依赖：Python 3.9+、Playwright + Chromium；仅当需要本地起服务器时才要 Node.js 18+。' +
           " 技能包内已写入本服地址，下载即用；线上站点无需启动任何服务。若当前浏览器不支持直接下载，点按钮后在新页面里保存即可。</p>" +
           '<div class="fyap-foot">' +
-            '<a class="fyap-btn primary" href="' + ZIP + '" download="方域纪元-技能包2.4.zip" target="_blank" rel="noopener">下载技能包（8.0 MB）</a>' +
+            '<a class="fyap-btn primary" href="' + ZIP + '" download="方域纪元-技能包2.6.zip" target="_blank" rel="noopener">下载技能包（8.0 MB）</a>' +
             '<button class="fyap-btn" data-copy="1">复制安装命令</button>' +
             '<span class="fyap-msg"></span>' +
           "</div>" +
@@ -181,5 +181,5 @@
     if (host) host.classList.remove("open");
   }
 
-  W.__fyAiPack = { open: open, close: close, zip: ZIP, version: "2.4" };
+  W.__fyAiPack = { open: open, close: close, zip: ZIP, version: "2.6" };
 })();
