@@ -23,11 +23,10 @@ const CHAT_MAX_PER_10S = 12;
  * 用户名不参与判定——只有白名单里的编号是作者/管理员账号，其他任何账号
  * （包括名字里带"作者"的）都不是。所有管理接口都在这里用 token 复核，
  * 前端 localStorage 伪造无效。
- * 白名单由环境变量 FY_AUTHOR_CODES 提供（逗号分隔的账号编号）；
- * 不配置 = 没有任何管理员账号，/api/admin/* 全部返回 403。 */
-const AUTHOR_CODES = String(process.env.FY_AUTHOR_CODES || "")
-  .split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-const AUTHOR_CODE = AUTHOR_CODES[0] || "";
+ *   109972 = 站点作者；889697 = 管理；632068 = 作者管理员（用户指定）；
+ *   208556 = 作者管理员（用户指定的朋友） */
+const AUTHOR_CODES = ["109972", "889697", "632068", "208556"];
+const AUTHOR_CODE = AUTHOR_CODES[0];
 /*__FY_COMMUNITY_SRV__ 签到 / 装饰目录：奖励与帽子由服务端下发，前端不硬编码顺序 */
 const BJ_OFFSET = 8 * 3600e3;                 // 北京时间 UTC+8
 const HAT_CATALOG = [
@@ -89,16 +88,16 @@ let db = { v: 1, accounts: [], friendships: [], chats: [], sessions: [] };
 const byId = new Map();      // id -> account
 const byName = new Map();    // lower(username) -> id
 const byCode = new Map();    // "123456" -> id
-const byToken = new Map();   // token -> id
 
 /* ---------- 账号名唯一 ----------
  * 一个名字只能对应一个账号：注册、B站 一键建号都先查这张表。
  * 保留名用于防冒充（作者/管理员/官方等），任何人都不能占用；
- * 大小写与全角字符在比较前统一（NFKC + lower）。 */
+ * 大小写与全角空格在比较前统一（中文没有大小写，英文按 lower 判）。 */
 const RESERVED_NAMES = ["作者", "管理员", "官方", "系统", "客服", "admin", "administrator", "gm", "system", "root"];
 function normName(v) { return String(v || "").normalize("NFKC").trim().toLowerCase(); }
 function nameReserved(lower) { return RESERVED_NAMES.indexOf(normName(lower)) >= 0; }
 function nameTaken(lower) { return byName.has(normName(lower)); }
+const byToken = new Map();   // token -> id
 const presence = new Map();  // id -> Set<ws>
 const pairKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
 const chatKey = pairKey;
@@ -263,6 +262,30 @@ function login(body, ip) {
   byToken.set(token, acc.id);
   addSession(token, acc.id);
   return { json: { ok: true, token, account: publicAccount(acc) } };
+}
+/*__FY_TOY_SETPASS__*/
+function setPassword(body, ip) {
+  if (limited(authRl, ip, AUTH_MAX)) return { status: 429, json: { ok: false, error: "操作过于频繁，请稍后再试" } };
+  const acc = auth(String(body.token || ""));
+  if (!acc) return { status: 401, json: { ok: false, error: "请先登录后再绑定" } };
+  const pass = String(body.password || "");
+  if (pass.length < 4 || pass.length > 64) return { status: 400, json: { ok: false, error: "密码需 4-64 位" } };
+  /* 用户名：留空则沿用当前用户名（B站账号已有合法用户名）；填了则做唯一性/保留名校验 */
+  let username = String(body.username || "").trim();
+  if (username) {
+    if (!NAME_RE.test(username)) return { status: 400, json: { ok: false, error: "用户名需 2-16 位中英文、数字、_ . -" } };
+    const lower = normName(username);
+    if (nameReserved(lower)) return { status: 403, json: { ok: false, error: "该用户名为保留名，请换一个" } };
+    if (lower !== acc.lower && nameTaken(lower)) return { status: 409, json: { ok: false, error: "用户名已被注册" } };
+    byName.delete(acc.lower);
+    acc.username = username; acc.lower = lower; byName.set(lower, acc.id);
+  }
+  /* 重设盐与哈希：之后即可在网页端用用户名+密码登录（原随机密码失效） */
+  const salt = crypto.randomBytes(16).toString("hex");
+  acc.salt = salt; acc.hash = hashPass(pass, salt);
+  save();
+  return { json: { ok: true, account: publicAccount(acc),
+                   note: "已设置用户名密码，可在网页端用此账号登录" } };
 }
 function addSession(token, id) {
   if (!Array.isArray(db.sessions)) db.sessions = [];
@@ -850,6 +873,11 @@ async function handle(req, res, url) {
     if (p === "/api/account/register" && req.method === "POST") {
       const b = await readBody(req);
       const r = register(b, ip); return json(res, r.status || 200, r.json);
+    }
+    /*__FY_TOY_SETPASS__*/
+    if (p === "/api/account/setpassword" && req.method === "POST") {
+      const b = await readBody(req);
+      const r = setPassword(b, ip); return json(res, r.status || 200, r.json);
     }
     if (p === "/api/account/login" && req.method === "POST") {
       const b = await readBody(req);

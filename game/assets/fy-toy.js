@@ -327,7 +327,8 @@
       '榜单分数 = <b>累计游玩分钟数</b>。</div>' +
       '<div class="fyt-acts"><button class="fyt-btn pri" id="fyt-sync">同步到 B站 排行榜</button>' +
       '<button class="fyt-btn" id="fyt-rank">查看排行榜</button>' +
-      '<button class="fyt-btn" id="fyt-switch">切换 / 登录其他账号</button></div></div>';
+      '<button class="fyt-btn" id="fyt-switch">切换 / 登录其他账号</button>' +
+      /*__FY_TOY_BIND_PASS__*/'<button class="fyt-btn" id="fyt-bindpass">绑定网页端账号（设密码）</button></div></div>';
   }
   function rankRows(list) {
     var myName = (acc() && acc().username) || '';
@@ -392,6 +393,11 @@
     on('#fyt-bind', bindAccount); on('#fyt-bind2', bindAccount);
     on('#fyt-weblogin', openWebLogin);
     on('#fyt-switch', openWebLogin);
+    /*__FY_TOY_BIND_PASS__*/
+    on('#fyt-bindpass', function () {
+      if (W.__fyToyBindPassword) W.__fyToyBindPassword();
+      else toast('绑定功能未加载，请刷新页面');
+    });
     on('#fyt-sync', function () { submitScore(true); });
     on('#fyt-sync2', function () { submitScore(true).then(function (ok) { if (ok) loadRank(); }); });
     on('#fyt-rank', function () { setTab('rank'); });
