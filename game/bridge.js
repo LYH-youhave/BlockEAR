@@ -42,6 +42,19 @@
   }
   W.__fyWithCode = withCode;
 
+  /*__FY_TOY_MP_OFFLINE__ B站端联机总闸：平台未授予后台权限，联机类 WS/房间好友 API 不出网（账号 API 放行） */
+  var MP_OFF = !!W.__FY_TOY__;
+  var MP_WS_RE = /\/__(?:mp|voice|music)\b/;
+  var MP_API_RE = /^\/(?:api\/(?:rooms|friends)\b)/;
+  function offlineWS() {
+    return { readyState: 3, CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3,
+      bufferedAmount: 0, protocol: '', extensions: '', url: '', binaryType: 'blob',
+      send: function () {}, close: function () {},
+      addEventListener: function () {}, removeEventListener: function () {},
+      dispatchEvent: function () { return true; },
+      onopen: null, onmessage: null, onclose: null, onerror: null };
+  }
+  W.__FY_MP_OFFLINE__ = MP_OFF;
   /* WebSocket：Toy 端先把主机名搬回自有服务器，再统一补码
      （覆盖引擎里所有拼接点：联机 / 语音 / 好友 / 音乐同听） */
   function repoint(u) {
@@ -59,6 +72,8 @@
     var NativeWS = W.WebSocket;
     function FyWS(url, protocols) {
       var u = withCode(repoint(url));
+      /*__FY_TOY_MP_OFFLINE__ B站端联机/语音/音乐 WS 静默降级为空桩（不弹窗，后台探测不打扰） */
+      if (MP_OFF && MP_WS_RE.test(String(url))) return offlineWS();
       return protocols === undefined ? new NativeWS(u) : new NativeWS(u, protocols);
     }
     FyWS.prototype = NativeWS.prototype;
@@ -85,6 +100,17 @@
         else if (input && typeof input.url === 'string' && API_PREFIX.test(input.url))
           input = new Request(withCode(ORIGIN + input.url), input);
       } catch (e) {}
+      /*__FY_TOY_MP_OFFLINE__ B站端房间/好友 API 降级（按 pathname，改写绝对URL前判定）；账号 API 放行 */
+      if (MP_OFF) {
+        var raw = (typeof input === 'string') ? input : (input && input.url) || '';
+        var pn = raw;
+        try { pn = new URL(raw, ORIGIN).pathname; } catch (e) {}
+        if (MP_API_RE.test(pn)) {
+          var empty = { ok: true, rooms: [], friends: [], list: [], requests: [], offline: true };
+          return Promise.resolve(new Response(JSON.stringify(empty),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+      }
       return rawFetch(input, init);
     };
   }

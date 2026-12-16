@@ -750,11 +750,63 @@
         closeAccount();
         connectWs();
         refreshMe(true);
+        /*__FY_CODE_PASS_TIP__ 用 B站编号登录的账号，提示尽快改密码 */
+        if (j.viaToyCode) setTimeout(function () { showCodePassTip(); }, 400);
       } else {
         setAcctMsg((j && j.error) || "操作失败");
       }
     });
   }
+  /*__FY_CODE_PASS_TIP__ 用 B站编号登录后的改密码提示 + 改密码表单（网页端） */
+  function showCodePassTip() {
+    try {
+      var varbox = document.createElement("div");
+      varbox.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit");
+      varbox.innerHTML = '<div style="background:#c6c6c6;border:2px solid #000;box-shadow:inset 1px 1px 0 #fff,0 8px 30px rgba(0,0,0,.6);max-width:420px;width:100%;padding:0;color:#202020">' +
+        '<div style="padding:9px 14px;background:#6b8f3a;color:#fff;font-weight:bold;border-bottom:2px solid #000">安全提示 · 建议修改密码</div>' +
+        '<div style="padding:14px;font-size:13px;line-height:1.7">' +
+        '你是用<b>专属编号</b>登录的（B站账号初始没有密码，编号即临时密码）。' +
+        '编号好友可见，建议现在设置一个自己的密码，之后用「B站昵称 + 新密码」登录。</div>' +
+        '<div style="padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="mpx-btn primary" id="__fy_codepass_now">现在修改</button>' +
+        '<button class="mpx-btn" id="__fy_codepass_later">稍后再说</button></div></div>';
+      document.body.appendChild(varbox);
+      $("#__fy_codepass_now", varbox).onclick = function () { if (varbox.parentNode) varbox.parentNode.removeChild(varbox); showChangePass(); };
+      $("#__fy_codepass_later", varbox).onclick = function () { if (varbox.parentNode) varbox.parentNode.removeChild(varbox); };
+    } catch (e) {}
+  }
+  function showChangePass() {
+    try {
+      var box = document.createElement("div");
+      box.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit");
+      box.innerHTML = '<div style="background:#c6c6c6;border:2px solid #000;box-shadow:inset 1px 1px 0 #fff;max-width:420px;width:100%;padding:0;color:#202020">' +
+        '<div style="padding:9px 14px;background:#6b8f3a;color:#fff;font-weight:bold;border-bottom:2px solid #000">修改密码</div>' +
+        '<div style="padding:14px;font-size:13px">' +
+        '<div style="margin-bottom:8px">用户名（可留空沿用当前）：<input id="__fy_cp_user" style="width:100%;box-sizing:border-box;padding:6px;border:2px inset #fff" value="' + esc(account.username) + '"></div>' +
+        '<div style="margin-bottom:8px">新密码（4-64 位）：<input id="__fy_cp_pass" type="password" style="width:100%;box-sizing:border-box;padding:6px;border:2px inset #fff"></div>' +
+        '<div id="__fy_cp_msg" style="min-height:18px;color:#8a2b1b"></div></div>' +
+        '<div style="padding:0 14px 14px;display:flex;gap:8px">' +
+        '<button class="mpx-btn primary" id="__fy_cp_ok">确认修改</button>' +
+        '<button class="mpx-btn" id="__fy_cp_cancel">取消</button></div></div>';
+      document.body.appendChild(box);
+      $("#__fy_cp_cancel", box).onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+      $("#__fy_cp_ok", box).onclick = function () {
+        var u = $("#__fy_cp_user", box).value || "", p = $("#__fy_cp_pass", box).value || "";
+        var msg = $("#__fy_cp_msg", box);
+        if (p.length < 4 || p.length > 64) { msg.textContent = "密码需 4-64 位"; return; }
+        msg.textContent = "提交中…";
+        api("/api/account/setpassword", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: u, password: p }) })
+          .then(function (j) {
+            if (!j || !j.ok) { msg.textContent = (j && j.error) || "修改失败"; return; }
+            if (j.account) saveSession(token, j.account);
+            msg.textContent = "修改成功！以后用新密码登录。";
+            setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 1200);
+          }).catch(function () { msg.textContent = "网络异常"; });
+      };
+    } catch (e) {}
+  }
+
   function renderAccountMe() {
     var win = $(".mpx-acct-win", acctBox);
     win.innerHTML =
@@ -765,10 +817,14 @@
       '</div>' +
       '<div class="mpx-acct-ops">' +
       '  <button class="mpx-btn primary" id="mpx-acct-gofr">打开好友面板</button>' +
+      /*__FY_CODE_PASS_TIP__*/'  <button class="mpx-btn" id="mpx-acct-chpass">修改密码</button>' +
       '  <button class="mpx-btn danger" id="mpx-acct-logout">退出登录</button>' +
       '</div>' +
       '<div class="mpx-acct-note">存档与进度不受账号影响，退出后仍可正常游玩。</div>';
     $("#mpx-acct-gofr", win).addEventListener("click", function () { closeAccount(); openFriends(); });
+    /*__FY_CODE_PASS_TIP__*/
+    var chp = $("#mpx-acct-chpass", win);
+    if (chp) chp.addEventListener("click", function () { closeAccount(); showChangePass(); });
     $("#mpx-acct-copy", win).addEventListener("click", function () { copyText(account.code); });
     $("#mpx-acct-logout", win).addEventListener("click", function () {
       /* 主动退出：本次会话不再自动用 B站 身份登回去（下次重新进入游戏恢复自动登录） */

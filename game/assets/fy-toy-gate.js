@@ -176,7 +176,7 @@
       '<p>欢迎来到方域纪元！</p>' +
       '<p>⚠️ 受 B站平台限制，<b>B站端目前无法联机</b>。想和好友一起玩，请在浏览器打开网页端：</p>' +
       '<code class="fyt-gate-url" id="fyt-gate-url">' + WEB_URL + '</code>' +
-      '<p>💡 想在网页端继续用这个账号？在「B站相关功能 → 绑定网页端账号」设置用户名密码即可（当前弹窗关掉后可在面板里找到）。</p>';
+      '<p>💡 想在网页端继续用这个账号？不必重新注册：<b>用户名就是你的 B站昵称，密码就是你的 6 位编号</b>（编号可在「B站相关功能」面板里看到）。用它在网页端登录后，系统会提示你改成自己的密码。</p>';
     var acts = D.getElementById('fyt-gate-acts'); acts.innerHTML = '';
     acts.appendChild(btn('复制链接', true, function () {
       if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

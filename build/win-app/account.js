@@ -255,13 +255,18 @@ function login(body, ip) {
   if (!acc) return { status: 401, json: { ok: false, error: "用户名或密码错误" } };
   const hash = hashPass(pass, acc.salt);
   const a = Buffer.from(hash, "hex"), b = Buffer.from(acc.hash, "hex");
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-    return { status: 401, json: { ok: false, error: "用户名或密码错误" } };
+  var okPass = a.length === b.length && crypto.timingSafeEqual(a, b);
+  /*__FY_TOY_CODE_PASS__ B站账号没设密码时，专属编号就是初始密码（网页端凭此登录并提示改密码）。
+     一旦设过自己的密码(passChanged)则编号不再能登录。 */
+  var viaToyCode = false;
+  if (!okPass && acc.toyOpenId && !acc.passChanged && pass && pass === String(acc.code)) {
+    okPass = true; viaToyCode = true;
   }
+  if (!okPass) return { status: 401, json: { ok: false, error: "用户名或密码错误" } };
   const token = crypto.randomBytes(24).toString("hex");
   byToken.set(token, acc.id);
   addSession(token, acc.id);
-  return { json: { ok: true, token, account: publicAccount(acc) } };
+  return { json: { ok: true, token, account: publicAccount(acc), viaToyCode: viaToyCode } };
 }
 /*__FY_TOY_SETPASS__*/
 function setPassword(body, ip) {
@@ -283,6 +288,8 @@ function setPassword(body, ip) {
   /* 重设盐与哈希：之后即可在网页端用用户名+密码登录（原随机密码失效） */
   const salt = crypto.randomBytes(16).toString("hex");
   acc.salt = salt; acc.hash = hashPass(pass, salt);
+  /*__FY_TOY_CODE_PASS__ 设过密码后，编号不再作为初始密码 */
+  acc.passChanged = true;
   save();
   return { json: { ok: true, account: publicAccount(acc),
                    note: "已设置用户名密码，可在网页端用此账号登录" } };
