@@ -95,22 +95,36 @@
   W.__fyApiUrl = function (u) { return API_PREFIX.test(u) ? withCode(ORIGIN + u) : u; };
   if (rawFetch) {
     W.fetch = function (input, init) {
+      /*__FY_TOY_MP_OFFLINE__ B站端零后台请求：所有 /api/* 一律本地降级，绝不出网。
+         账号数据本就在服务端，玩家去网页端用「昵称+编号」认领；B站端只读本地缓存显示编号。
+         必须在改写绝对 URL 之前判定原始 path，否则绝对 URL 匹配不到 */
+      if (MP_OFF) {
+        var raw = (typeof input === 'string') ? input : (input && input.url) || '';
+        var pn = raw;
+        try { pn = new URL(raw, ORIGIN).pathname; } catch (e) {}
+        if (/^\/api\//.test(pn)) {
+          var localAcc = null;
+          try { localAcc = JSON.parse(localStorage.getItem('mpx-account') || 'null'); } catch (e) {}
+          var offlineBody;
+          if (/^\/api\/account\/me$/.test(pn)) {
+            offlineBody = localAcc ? { ok: true, account: localAcc, offline: true }
+                                   : { ok: false, error: '请在网页端登录', offline: true };
+          } else if (/^\/api\/toy\/login$/.test(pn)) {
+            offlineBody = localAcc ? { ok: true, token: (function(){try{return localStorage.getItem('mpx-token')||''}catch(e){return''}})(),
+                                        account: localAcc, offline: true }
+                                   : { ok: false, error: 'B站端暂不支持建号，请到网页端注册', offline: true };
+          } else {
+            offlineBody = { ok: true, rooms: [], friends: [], list: [], requests: [], offline: true };
+          }
+          return Promise.resolve(new Response(JSON.stringify(offlineBody),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+      }
       try {
         if (typeof input === 'string' && API_PREFIX.test(input)) input = withCode(ORIGIN + input);
         else if (input && typeof input.url === 'string' && API_PREFIX.test(input.url))
           input = new Request(withCode(ORIGIN + input.url), input);
       } catch (e) {}
-      /*__FY_TOY_MP_OFFLINE__ B站端房间/好友 API 降级（按 pathname，改写绝对URL前判定）；账号 API 放行 */
-      if (MP_OFF) {
-        var raw = (typeof input === 'string') ? input : (input && input.url) || '';
-        var pn = raw;
-        try { pn = new URL(raw, ORIGIN).pathname; } catch (e) {}
-        if (MP_API_RE.test(pn)) {
-          var empty = { ok: true, rooms: [], friends: [], list: [], requests: [], offline: true };
-          return Promise.resolve(new Response(JSON.stringify(empty),
-            { status: 200, headers: { 'Content-Type': 'application/json' } }));
-        }
-      }
       return rawFetch(input, init);
     };
   }

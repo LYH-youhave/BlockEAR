@@ -174,9 +174,10 @@
     D.getElementById('fyt-gate-title').textContent = '公告 · 关于联机与账号';
     D.getElementById('fyt-gate-body').innerHTML =
       '<p>欢迎来到方域纪元！</p>' +
-      '<p>⚠️ 受 B站平台限制，<b>B站端目前无法联机</b>。想和好友一起玩，请在浏览器打开网页端：</p>' +
+      '<p>⚠️ 受 B站平台限制，<b>B站端暂不支持联机与账号联网</b>。你的账号与游戏数据都已安全保存在服务器，不会丢失。</p>' +
+      '<p>请在浏览器打开网页端继续游玩、和好友联机：</p>' +
       '<code class="fyt-gate-url" id="fyt-gate-url">' + WEB_URL + '</code>' +
-      '<p>💡 想在网页端继续用这个账号？不必重新注册：<b>用户名就是你的 B站昵称，密码就是你的 6 位编号</b>（编号可在「B站相关功能」面板里看到）。用它在网页端登录后，系统会提示你改成自己的密码。</p>';
+      '<p>💡 网页端登录：<b>用户名 = 你的 B站昵称，密码 = 你的 6 位编号</b>（编号可在「B站相关功能」面板查看）。登录后系统会提示你改成自己的密码。新玩家直接在网页端注册即可。</p>';
     var acts = D.getElementById('fyt-gate-acts'); acts.innerHTML = '';
     acts.appendChild(btn('复制链接', true, function () {
       if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

@@ -24,6 +24,9 @@
      Toy 包托管在 bilibili.com 时，用 ?server=your-domain.com 或预先设置
      window.__FY_SERVER_HOST__ 指定接口/联机服务器；本仓库不含任何具体域名。 */
   W.__FY_SERVER_HOST__ = q.server || W.__FY_SERVER_HOST__ || location.host;
+  /* 网页端完整入口（含分享参数），供 B站端公告复制用；本仓库不内置具体域名/sharecode。
+     实际部署时由发布环境注入 window.__FY_WEB_URL__，或由 ?web= 参数指定。 */
+  W.__FY_WEB_URL__ = q.web || W.__FY_WEB_URL__ || (location.origin + '/?from=toy');
 
   if (isToy) {
     var relay = String(q.relay || W.__FY_SERVER_HOST__);

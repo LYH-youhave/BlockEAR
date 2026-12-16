@@ -239,6 +239,9 @@
    * B站 端每次进入游戏都直接用 B站 身份登录，不再要求手动点「一键创建」。
    * 每个页面会话只尝试一次；用户主动退出登录后本次会话不再自动顶回去。 */
   function autoLogin() {
+    /*__FY_TOY_ZERO_BACKEND__ B站端零后台请求：不自动建号/登录，账号数据留在服务端，
+       玩家去网页端用「B站昵称+编号」认领。本地已有缓存则照常显示，不发请求。 */
+    if (W.__FY_MP_OFFLINE__) return;
     if (!enabled() || logged()) return;
     var k = 'fy-toy-auto-login';
     try {

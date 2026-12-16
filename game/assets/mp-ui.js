@@ -1565,4 +1565,29 @@
     }).catch(function () {});
   })();
 
+  /*__FY_TOY_TRANSFER__ B站端转网页端的转移提醒：从 B站端公告链接(?from=toy)进来时弹一次 */
+  (function fyToyTransferNotice() {
+    var fromToy = false;
+    try { fromToy = /[?&]from=toy(?:&|$)/.test(location.search); } catch (e) {}
+    if (!fromToy) return;
+    var mark = 'fy.toy.transfer.seen';
+    try { if (localStorage.getItem(mark) === '1') return; localStorage.setItem(mark, '1'); } catch (e) {}
+    setTimeout(function () {
+      try {
+        var box = document.createElement("div");
+        box.setAttribute("style", "position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit");
+        box.innerHTML = '<div style="background:#c6c6c6;border:2px solid #000;box-shadow:inset 1px 1px 0 #fff,0 8px 30px rgba(0,0,0,.6);max-width:440px;width:100%;color:#202020">' +
+          '<div style="padding:9px 14px;background:#6b8f3a;color:#fff;font-weight:bold;border-bottom:2px solid #000">欢迎来到网页端</div>' +
+          '<div style="padding:14px;font-size:13px;line-height:1.7">' +
+          '你已从 B站端转移过来。你的账号与游戏数据都还在，不会丢失。<br>' +
+          '<b>如果你之前在 B站端玩过</b>：用「B站昵称 + 6 位编号」登录（编号即初始密码，登录后会提示改密码）。<br>' +
+          '<b>新玩家</b>：点「注册」创建账号即可。网页端支持联机，可以和好友一起玩。</div>' +
+          '<div style="padding:0 14px 14px"><button class="mpx-btn primary" id="__fy_transfer_ok" style="width:100%">知道了</button></div></div>';
+        document.body.appendChild(box);
+        var okb = $("#__fy_transfer_ok", box);
+        if (okb) okb.onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+      } catch (e) {}
+    }, 700);
+  })();
+
 })();
