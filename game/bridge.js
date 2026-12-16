@@ -102,6 +102,11 @@
         var raw = (typeof input === 'string') ? input : (input && input.url) || '';
         var pn = raw;
         try { pn = new URL(raw, ORIGIN).pathname; } catch (e) {}
+        /*__FY_TOY_CLOUDSAVE_KEEP__ 云存档是零后台总闸的唯一例外：保留上传/下载，数据不丢 */
+        if (/^\/api\/cloud-save\//.test(pn)) {
+          try { input = withCode(W.__FY_API_BASE__ + raw); } catch (e) {}
+          return rawFetch(input, init);
+        }
         if (/^\/api\//.test(pn)) {
           var localAcc = null;
           try { localAcc = JSON.parse(localStorage.getItem('mpx-account') || 'null'); } catch (e) {}
@@ -127,5 +132,16 @@
       } catch (e) {}
       return rawFetch(input, init);
     };
+  }
+  /*__FY_TOY_CLOUDSAVE_KEEP__ XHR：云存档上传走 XMLHttpRequest，B站端 repoint 到服务器+补sharecode */
+  if (MP_OFF && W.XMLHttpRequest) {
+    try {
+      var NativeXHR = W.XMLHttpRequest, XhrOpen = NativeXHR.prototype.open;
+      NativeXHR.prototype.open = function (method, url) {
+        try { var u = String(url); if (/^\/api\/cloud-save\//.test(u)) arguments[1] = withCode(W.__FY_API_BASE__ + u); } catch (e) {}
+        return XhrOpen.apply(this, arguments);
+      };
+      W.__FY_CLOUDSAVE_XHR_OK__ = true;
+    } catch (e) {}
   }
 })();
